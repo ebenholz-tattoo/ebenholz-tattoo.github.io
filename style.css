@@ -213,3 +213,4 @@ p{margin:0 0 1em}
 .anfrage-ok p:last-child{margin:0}
 @media (max-width:560px){.f-row{grid-template-columns:1fr}.anfrage-body{padding:16px}}
 .anfrage,.works{scrollbar-color:var(--gold) var(--bg2);scrollbar-width:thin}
+.works-empty{grid-column:1/-1;margin:8px 0;color:var(--muted)}.works-empty a{color:var(--gold)}

@@ -40,12 +40,16 @@ def artist_card(a):
                 f'{IG_ICON}<span class="ig-text"><span class="ig-label">Instagram</span>'
                 f'<span class="ig-handle">{e(ig_handle(a["instagram"]))}</span></span></a>')
     works_btn = works_dialog = ""
-    if a.get("works"):
+    if True:
         wid = "arbeiten-" + re.sub(r"[^a-z0-9]+", "-", a["short"].lower()).strip("-")
         works_btn = f'<button type="button" class="btn btn-outline" data-works="{wid}">Arbeiten von {e(a["short"])}</button>'
         imgs = "".join(
             f'<figure><img src="{e(w["image"])}" alt="{e(w["alt"])}" loading="lazy" width="{w.get("w", 1200)}" height="{w.get("h", 1500)}"></figure>'
-            for w in a["works"])
+            for w in a.get("works", []))
+        if not imgs:
+            ig_hint = (f' Bis dahin findest du sie auf Instagram: <a href="{e(a["instagram"])}" target="_blank" rel="noopener">{e(ig_handle(a["instagram"]))}</a>.'
+                       if a.get("instagram") else "")
+            imgs = f'<p class="works-empty">Die Arbeiten von {e(a["short"])} kommen bald hierher.{ig_hint}</p>'
         works_dialog = (f'<dialog class="works" id="{wid}" aria-label="Arbeiten von {e(a["name"])}">'
                         f'<div class="works-head"><div><p class="kicker">Arbeiten von</p><h3>{e(a["name"])}</h3></div>'
                         f'<button type="button" class="works-close" aria-label="Schließen">&times;</button></div>'
