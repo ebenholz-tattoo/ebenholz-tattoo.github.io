@@ -154,5 +154,52 @@
       "q": "Wie lange ist ein Gutschein gültig?",
       "a": "Unsere Tattoo-Gutscheine sind ohne zeitliche Einschränkung einlösbar."
     }
+  ],
+  "instagram_feed": [
+    {
+      "url": "https://www.instagram.com/ebenholz_tattoo/reel/DP_JZiSDJIC/",
+      "image": "media/insta/post-1.webp",
+      "alt": "Halloween im Shop: Polaroids vom Team"
+    },
+    {
+      "url": "https://www.instagram.com/ebenholz_tattoo/reel/DBuGfuJsKg3/",
+      "image": "media/insta/post-2.webp",
+      "alt": "Halloween-Party im Ebenholz"
+    },
+    {
+      "url": "https://www.instagram.com/liliaeffects/p/DgdJtR9kXd6/",
+      "image": "media/insta/post-3.webp",
+      "alt": "Ornamentales Blackwork-Tattoo an Schulter und Dekolleté"
+    },
+    {
+      "url": "https://www.instagram.com/eliza___bathory/p/DgdJWafjEES/",
+      "image": "media/insta/post-4.webp",
+      "alt": "Cover-up: Blüten-Tattoo in Fineline"
+    },
+    {
+      "url": "https://www.instagram.com/noirstreets/reel/DgYJp95zQ8c/",
+      "image": "media/insta/post-5.webp",
+      "alt": "Illustration im Anime-Stil"
+    },
+    {
+      "url": "https://www.instagram.com/iicedmintatts/p/DgVIJ0mjsK9/",
+      "image": "media/insta/post-6.webp",
+      "alt": "Laternen-Tattoo am Oberarm"
+    },
+    {
+      "url": "https://www.instagram.com/noirstreets/p/Df7xgwRkdoX/",
+      "image": "media/insta/post-7.webp",
+      "alt": "Schmetterling-Tattoo am Rücken"
+    },
+    {
+      "url": "https://www.instagram.com/stefanie_schreiter/p/DgNl1OCDUKX/",
+      "image": "media/insta/post-8.webp",
+      "alt": "Traditional-Flash-Sheet"
+    },
+    {
+      "url": "https://www.instagram.com/stefanie_schreiter/p/DgIbtbgisJv/",
+      "image": "media/insta/post-9.webp",
+      "alt": "Traditional-Tattoo: Katze mit Schleife"
+    }
   ]
 }

@@ -108,6 +108,7 @@ page = f'''<!doctype html>
   <a class="logo" href="#top" aria-label="Ebenholz – zur Startseite"><img src="media/logo-fraktur-240.webp" srcset="media/logo-fraktur-240.webp 1x, media/logo-fraktur-480.webp 2x" alt="Ebenholz – Atelier &amp; Tattookunst" width="140" height="80"></a>
   <nav aria-label="Hauptmenü">
     <a href="#artists">Artists</a>
+    <a href="#instagram">Instagram</a>
     <a href="#studio">Studio</a>
     <a href="#gutschein">Gutschein</a>
     <a href="#faq">FAQ</a>
@@ -146,6 +147,17 @@ page = f'''<!doctype html>
     </div>
     <p class="note center">Der Button öffnet WhatsApp mit einer vorbereiteten Anfrage an uns.</p>
   </div>
+</section>
+
+<section id="instagram" class="wrap insta">
+  <div class="insta-head">
+    <div>
+      <p class="kicker">Neu auf Instagram</p>
+      <h2>Frisch aus dem Atelier</h2>
+    </div>
+    <a class="ig-pill ig-pill-lg" href="{e(C["instagram"])}" target="_blank" rel="noopener">{IG_ICON}<span>{e(ig_handle(C["instagram"]))} folgen</span></a>
+  </div>
+  <div class="insta-grid">{"".join(f'<a class="insta-tile" href="{e(p["url"])}" target="_blank" rel="noopener" aria-label="Instagram-Beitrag: {e(p["alt"])}"><img src="{e(p["image"])}" alt="{e(p["alt"])}" loading="lazy" width="389" height="389"></a>' for p in C.get("instagram_feed", []))}</div>
 </section>
 
 <section id="studio" class="split wrap">
