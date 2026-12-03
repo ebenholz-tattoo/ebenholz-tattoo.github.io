@@ -113,7 +113,10 @@ page = f'''<!doctype html>
     <a href="#faq">FAQ</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
-  <a class="btn btn-gold header-cta" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
+  <div class="header-right">
+    <a class="ig-pill" href="{e(C["instagram"])}" target="_blank" rel="noopener" aria-label="Ebenholz auf Instagram: {e(ig_handle(C["instagram"]))}">{IG_ICON}<span class="ig-pill-handle">{e(ig_handle(C["instagram"]))}</span></a>
+    <a class="btn btn-gold header-cta" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
+  </div>
 </header>
 
 <main id="main">
@@ -126,7 +129,11 @@ page = f'''<!doctype html>
       <a class="btn btn-gold btn-lg" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
       <a class="btn btn-outline btn-lg" href="#gutschein">Gutschein kaufen</a>
     </div>
-    <p class="meta">{e(C["google_rating"])} · Anfragen per WhatsApp · <a href="{e(C["instagram"])}" target="_blank" rel="noopener">Instagram</a></p>
+    <a class="ig-hero" href="{e(C["instagram"])}" target="_blank" rel="noopener">
+      <span class="ig-hero-icon">{IG_ICON}</span>
+      <span class="ig-hero-text"><span class="ig-hero-title">Folge uns auf Instagram</span><span class="ig-hero-sub">{e(ig_handle(C["instagram"]))} · neue Arbeiten aus dem Atelier</span></span>
+    </a>
+    <p class="meta">{e(C["google_rating"])} · Anfragen per WhatsApp</p>
   </div>
   <div class="hero-img"><img src="media/eingang.webp" alt="Eingangsbereich des Ateliers mit Chesterfield-Sofas und Bilderwand" width="1024" height="576" fetchpriority="high"></div>
 </section>
