@@ -18,9 +18,17 @@
       "styles": "Blackwork · Dark Art · Neo-Traditional",
       "text": "Die Individualität jeder einzelnen Arbeit steht bei mir im Mittelpunkt. Jedes Motiv wird nach Absprache exklusiv für dich gezeichnet und in gemeinsamen Sitzungen auf die Haut gebracht.",
       "image": "media/eliza.webp",
-      "alt": "Facetattoo mit Blüten von Eliza Báthory",
+      "alt": "Porträt der Tätowiererin Eliza Báthory",
       "instagram": "https://www.instagram.com/eliza___bathory/",
-      "status": ""
+      "status": "",
+      "works": [
+        {
+          "image": "media/works/eliza-01.webp",
+          "alt": "Facetattoo mit Blüten an Schläfe und Wange, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1600
+        }
+      ]
     },
     {
       "name": "Lilia Effects",

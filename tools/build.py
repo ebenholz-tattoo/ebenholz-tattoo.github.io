@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Baut index.html aus content.json. Aufruf: python3 tools/build.py (im Repo-Ordner)."""
-import json, html, urllib.parse, pathlib
+import json, html, re, urllib.parse, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
@@ -39,6 +39,19 @@ def artist_card(a):
                 f'aria-label="{e(a["short"])} auf Instagram: {e(ig_handle(a["instagram"]))}">'
                 f'{IG_ICON}<span class="ig-text"><span class="ig-label">Instagram</span>'
                 f'<span class="ig-handle">{e(ig_handle(a["instagram"]))}</span></span></a>')
+    works_btn = works_dialog = ""
+    if a.get("works"):
+        wid = "arbeiten-" + re.sub(r"[^a-z0-9]+", "-", a["short"].lower()).strip("-")
+        works_btn = f'<button type="button" class="btn btn-outline" data-works="{wid}">Arbeiten von {e(a["short"])}</button>'
+        imgs = "".join(
+            f'<figure><img src="{e(w["image"])}" alt="{e(w["alt"])}" loading="lazy" width="{w.get("w", 1200)}" height="{w.get("h", 1500)}"></figure>'
+            for w in a["works"])
+        works_dialog = (f'<dialog class="works" id="{wid}" aria-label="Arbeiten von {e(a["name"])}">'
+                        f'<div class="works-head"><div><p class="kicker">Arbeiten von</p><h3>{e(a["name"])}</h3></div>'
+                        f'<button type="button" class="works-close" aria-label="Schließen">&times;</button></div>'
+                        f'<div class="works-grid">{imgs}</div>'
+                        f'<div class="works-foot"><a class="btn btn-gold" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a></div>'
+                        f'</dialog>')
     return f'''
       <article class="card">
         <div class="card-img"><img src="{e(a["image"])}" alt="{e(a["alt"])}" loading="lazy" width="600" height="600">{status}{band}</div>
@@ -47,9 +60,9 @@ def artist_card(a):
           <p class="styles">{e(a["styles"])}</p>
           <p>{e(a["text"])}</p>
           <div class="card-actions">
-            <a class="btn btn-gold" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a>
+            <a class="btn btn-gold" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a>{works_btn}
           </div>
-        </div>
+        </div>{works_dialog}
       </article>'''
 
 
@@ -226,6 +239,15 @@ page = f'''<!doctype html>
     <a href="datenschutz.html">Datenschutz</a>
   </div>
 </footer>
+<script>
+document.querySelectorAll('[data-works]').forEach(function(b){{
+  var d=document.getElementById(b.dataset.works); if(!d||!d.showModal) return;
+  b.addEventListener('click',function(){{d.showModal();}});
+  d.querySelector('.works-close').addEventListener('click',function(){{d.close();}});
+  d.addEventListener('click',function(ev){{if(ev.target===d) d.close();}});
+  d.querySelectorAll('figure').forEach(function(f){{f.addEventListener('click',function(){{f.classList.toggle('big');}});}});
+}});
+</script>
 </body>
 </html>
 '''
