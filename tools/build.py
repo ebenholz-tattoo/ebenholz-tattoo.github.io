@@ -115,7 +115,7 @@ page = f'''<!doctype html>
       <a class="btn btn-gold btn-lg" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
       <a class="btn btn-outline btn-lg" href="#gutschein">Gutschein kaufen</a>
     </div>
-    <p class="meta">{e(C["google_rating"])} · Anfragen per WhatsApp</p>
+    <p class="meta">{e(C["google_rating"])} · Anfragen per WhatsApp · <a href="{e(C["instagram"])}" target="_blank" rel="noopener">Instagram</a></p>
   </div>
   <div class="hero-img"><img src="media/eingang.webp" alt="Eingangsbereich des Ateliers mit Chesterfield-Sofas und Bilderwand" width="1024" height="576" fetchpriority="high"></div>
 </section>
