@@ -16,22 +16,33 @@ def wa_link(artist=None):
     return f"https://wa.me/{C['whatsapp']}?text={urllib.parse.quote(text)}"
 
 
+IG_ICON = '<svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>'
+
+
+def ig_handle(url):
+    return "@" + url.rstrip("/").split("/")[-1]
+
+
 def artist_card(a):
     status = ""
     if a.get("status"):
         cls = "open" if "open" in a["status"].lower() else "closed"
         status = f'<span class="status status-{cls}">{e(a["status"])}</span>'
-    insta = f'<a class="btn btn-ghost" href="{e(a["instagram"])}" target="_blank" rel="noopener">Instagram</a>' if a.get("instagram") else ""
+    band = ""
+    if a.get("instagram"):
+        band = (f'<a class="ig-band" href="{e(a["instagram"])}" target="_blank" rel="noopener" '
+                f'aria-label="{e(a["short"])} auf Instagram: {e(ig_handle(a["instagram"]))}">'
+                f'{IG_ICON}<span class="ig-text"><span class="ig-label">Instagram</span>'
+                f'<span class="ig-handle">{e(ig_handle(a["instagram"]))}</span></span></a>')
     return f'''
       <article class="card">
-        <div class="card-img"><img src="{e(a["image"])}" alt="{e(a["alt"])}" loading="lazy" width="600" height="600">{status}</div>
+        <div class="card-img"><img src="{e(a["image"])}" alt="{e(a["alt"])}" loading="lazy" width="600" height="600">{status}{band}</div>
         <div class="card-body">
           <h3>{e(a["name"])}</h3>
           <p class="styles">{e(a["styles"])}</p>
           <p>{e(a["text"])}</p>
           <div class="card-actions">
             <a class="btn btn-gold" href="{e(wa_link(a["short"]))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a>
-            {insta}
           </div>
         </div>
       </article>'''
@@ -124,7 +135,7 @@ page = f'''<!doctype html>
   <div class="wrap">
     <p class="kicker center">Resident Artists</p>
     <h2 class="center">Finde deinen Artist</h2>
-    <div class="cards">{"".join(artist_card(a) for a in C["artists"])}
+    <div class="cards">{"".join(artist_card(a) for a in C["artists"] if C.get("preview") or not a.get("placeholder"))}
     </div>
     <p class="note center">Der Button öffnet WhatsApp mit einer vorbereiteten Anfrage an uns.</p>
   </div>

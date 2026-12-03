@@ -117,3 +117,15 @@ p{margin:0 0 1em}
   .gold-band{padding:56px 0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Instagram-Bauchbinde auf den Artist-Bildern */
+.ig-band{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:30px 16px 14px;
+  background:linear-gradient(to top,rgba(14,12,11,.92) 0%,rgba(14,12,11,.7) 55%,rgba(14,12,11,0) 100%);
+  color:var(--text);text-decoration:none;transition:color .2s}
+.ig-band::before{content:"";position:absolute;left:16px;right:16px;bottom:0;height:2px;background:var(--gold);transform:scaleX(.18);transform-origin:left;transition:transform .35s ease}
+.ig-band:hover,.ig-band:focus-visible{color:var(--text)}
+.ig-band:hover::before,.ig-band:focus-visible::before{transform:scaleX(1)}
+.ig-band .ig{width:26px;height:26px;flex:none;color:var(--gold)}
+.ig-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.ig-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
+.ig-handle{font-family:var(--serif);font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
