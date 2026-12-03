@@ -15,7 +15,7 @@
     {
       "name": "Eliza Báthory",
       "short": "Eliza",
-      "styles": "Blackwork · Dark Art · Neo-Traditional",
+      "styles": "Blackwork",
       "text": "Die Individualität jeder einzelnen Arbeit steht bei mir im Mittelpunkt. Jedes Motiv wird nach Absprache exklusiv für dich gezeichnet und in gemeinsamen Sitzungen auf die Haut gebracht.",
       "image": "media/eliza.webp",
       "alt": "Porträt der Tätowiererin Eliza Báthory",
@@ -33,7 +33,7 @@
     {
       "name": "Lilia Effects",
       "short": "Lilia",
-      "styles": "Blackwork · Graphic · Fineline",
+      "styles": "Blackwork · Fineline",
       "text": "Im Vordergrund meiner Arbeit stehen die Individualität jedes Motivs und ein respektvolles Vertrauensverhältnis zwischen dir und mir.",
       "image": "media/lilia.webp",
       "alt": "Porträt der Tätowiererin Lilia Effects",
@@ -65,7 +65,7 @@
     {
       "name": "Marlen / Coppercat Ink",
       "short": "Marlen",
-      "styles": "[Stile folgen]",
+      "styles": "Whimsy Fineline",
       "text": "[2–3 Sätze folgen]",
       "image": "media/artist-platzhalter.webp",
       "alt": "Platzhalter für Marlen / Coppercat Ink",
@@ -76,7 +76,7 @@
     {
       "name": "Bigos Ink",
       "short": "Bigos Ink",
-      "styles": "[Stile folgen]",
+      "styles": "Illustrative",
       "text": "[2–3 Sätze folgen]",
       "image": "media/artist-platzhalter.webp",
       "alt": "Platzhalter für Bigos Ink",
@@ -87,7 +87,7 @@
     {
       "name": "Andi",
       "short": "Andi",
-      "styles": "[Stile folgen]",
+      "styles": "Illustrative",
       "text": "[2–3 Sätze folgen]",
       "image": "media/artist-platzhalter.webp",
       "alt": "Platzhalter für Andi",
@@ -109,7 +109,7 @@
     {
       "name": "Gabriela Gädke",
       "short": "Gabriela",
-      "styles": "[Stile folgen]",
+      "styles": "Colourful Botanicals",
       "text": "[2–3 Sätze folgen]",
       "image": "media/artist-platzhalter.webp",
       "alt": "Platzhalter für Gabriela Gädke",
