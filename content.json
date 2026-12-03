@@ -6,9 +6,9 @@
   "email": "info@ebenholz.shop",
   "google_rating": "5,0 ★ bei Google",
   "gutschein": {
-    "sumup": "",
+    "sumup": "https://giftcards.sumup.com/order/M2D6KRF4",
     "paypal": "",
-    "text": "Wert frei wählbar, ohne Ablaufdatum, bei allen Artists einlösbar."
+    "text": "50, 100, 150, 200 oder 300 €. Ohne Ablaufdatum, bei allen Artists einlösbar. Online bezahlt, der Gutschein kommt per Mail."
   },
   "anfrage_text": "Hallo Ebenholz! Ich interessiere mich für ein Tattoo{bei}.\n\nMotiv-Idee:\nStelle am Körper:\nGröße (ca. cm):\nFarbig oder Black/Grey:\nMein erstes Tattoo? (ja/nein)",
   "artists": [
