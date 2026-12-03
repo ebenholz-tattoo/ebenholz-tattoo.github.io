@@ -157,12 +157,12 @@ page = f'''<!doctype html>
 <section id="instagram" class="wrap insta">
   <div class="insta-head">
     <div>
-      <p class="kicker">Neu auf Instagram</p>
-      <h2>Frisch aus dem Atelier</h2>
+      <p class="kicker">Bleib auf dem Laufenden bei Instagram</p>
+      <h2>News aus dem Atelier</h2>
     </div>
-    <a class="ig-pill ig-pill-lg" href="{e(C["instagram"])}" target="_blank" rel="noopener">{IG_ICON}<span>{e(ig_handle(C["instagram"]))} folgen</span></a>
+    <a class="ig-follow" href="{e(C["instagram"])}" target="_blank" rel="noopener"><span class="ig-follow-icon">{IG_ICON}</span><span class="ig-follow-text"><strong>Folgen</strong><span>{e(ig_handle(C["instagram"]))}</span></span></a>
   </div>
-  <div class="insta-grid">{"".join(f'<a class="insta-tile" href="{e(p["url"])}" target="_blank" rel="noopener" aria-label="Instagram-Beitrag: {e(p["alt"])}"><img src="{e(p["image"])}" alt="{e(p["alt"])}" loading="lazy" width="389" height="389"></a>' for p in C.get("instagram_feed", []))}</div>
+  <div class="insta-grid">{"".join(f'<a class="insta-tile" href="{e(p["url"])}" target="_blank" rel="noopener" aria-label="Instagram-Beitrag: {e(p["alt"])}"><img src="{e(p["image"])}" alt="{e(p["alt"])}" loading="lazy" width="389" height="389"><span class="insta-tile-ig" aria-hidden="true">{IG_ICON}</span></a>' for p in C.get("instagram_feed", []))}</div>
 </section>
 
 <section id="studio" class="split wrap">
