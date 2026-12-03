@@ -44,7 +44,7 @@ def artist_card(a):
         wid = "arbeiten-" + re.sub(r"[^a-z0-9]+", "-", a["short"].lower()).strip("-")
         works_btn = f'<button type="button" class="btn btn-outline" data-works="{wid}">Arbeiten von {e(a["short"])}</button>'
         imgs = "".join(
-            f'<figure class="{"quer" if w.get("w", 1200) > w.get("h", 1500) else ""}"><img src="{e(w["image"])}" alt="{e(w["alt"])}" loading="lazy" width="{w.get("w", 1200)}" height="{w.get("h", 1500)}"></figure>'
+            f'<figure class="{"quer" if w.get("w", 1200) > w.get("h", 1500) * 1.1 else ""}"><img src="{e(w["image"])}" alt="{e(w["alt"])}" loading="lazy" width="{w.get("w", 1200)}" height="{w.get("h", 1500)}"></figure>'
             for w in a.get("works", []))
         if not imgs:
             ig_hint = (f' Bis dahin findest du sie auf Instagram: <a href="{e(a["instagram"])}" target="_blank" rel="noopener">{e(ig_handle(a["instagram"]))}</a>.'

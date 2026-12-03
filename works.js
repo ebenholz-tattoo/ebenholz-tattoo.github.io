@@ -8,7 +8,7 @@
     var colW = (grid.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - gap * (cols - 1)) / cols;
     grid.querySelectorAll('figure').forEach(function (f) {
       var img = f.querySelector('img');
-      var span = Math.min(cols, parseInt(getComputedStyle(f).gridColumnEnd.replace('span', ''), 10) || 1);
+      var span = Math.min(cols, (f.classList.contains('quer') ? 2 : 1));
       var w = colW * span + gap * (span - 1);
       var ratio = (img.naturalWidth && img.naturalHeight) ? img.naturalHeight / img.naturalWidth : (+img.getAttribute('height') / +img.getAttribute('width'));
       f.style.gridRowEnd = 'span ' + Math.ceil((w * ratio + 10) / row);
