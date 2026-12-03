@@ -8,11 +8,14 @@ V = (ROOT / "tools" / "version.txt").read_text().strip() if (ROOT / "tools" / "v
 e = lambda s: html.escape(s or "", quote=True)
 
 
-def wa_link(artist=None):
+def wa_link(artist=None, guest=False):
     if not C["whatsapp"]:
         return "#kontakt"
-    bei = f" bei {artist}" if artist else ""
-    text = C["anfrage_text"].replace("{bei}", bei)
+    if guest and C.get("anfrage_text_guest"):
+        text = C["anfrage_text_guest"].replace("{name}", artist)
+    else:
+        bei = f" bei {artist}" if artist else ""
+        text = C["anfrage_text"].replace("{bei}", bei)
     return f"https://wa.me/{C['whatsapp']}?text={urllib.parse.quote(text)}"
 
 
@@ -28,6 +31,8 @@ def artist_card(a):
     if a.get("status"):
         cls = "open" if "open" in a["status"].lower() else "closed"
         status = f'<span class="status status-{cls}">{e(a["status"])}</span>'
+    if a.get("guest"):
+        status = '<span class="status status-guest">Guest Artist</span>'
     band = ""
     if a.get("instagram"):
         band = (f'<a class="ig-band" href="{e(a["instagram"])}" target="_blank" rel="noopener" '
@@ -42,7 +47,7 @@ def artist_card(a):
           <p class="styles">{e(a["styles"])}</p>
           <p>{e(a["text"])}</p>
           <div class="card-actions">
-            <a class="btn btn-gold" href="{e(wa_link(a["short"]))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a>
+            <a class="btn btn-gold" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a>
           </div>
         </div>
       </article>'''

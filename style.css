@@ -157,3 +157,4 @@ p{margin:0 0 1em}
 .insta-tile:hover img{transform:scale(1.04)}
 .insta-tile:hover::after,.insta-tile:focus-visible::after{box-shadow:inset 0 0 0 3px var(--gold)}
 @media (max-width:720px){.insta{padding-top:64px}.insta-grid{gap:4px}}
+.status-guest{background:var(--gold);color:var(--bg)}

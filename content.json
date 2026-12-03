@@ -107,7 +107,8 @@
       "alt": "Platzhalter für Gabriela Gädke",
       "instagram": "https://www.instagram.com/thunderthestorm/",
       "status": "",
-      "placeholder": true
+      "placeholder": true,
+      "guest": true
     },
     {
       "name": "Roxy",
@@ -212,5 +213,6 @@
       "image": "media/insta/post-9.webp",
       "alt": "Traditional-Tattoo: Katze mit Schleife"
     }
-  ]
+  ],
+  "anfrage_text_guest": "Hallo Ebenholz! Ich interessiere mich für ein Tattoo bei {name} (Guest Artist). Wann ist sie das nächste Mal bei euch?\n\nMotiv-Idee:\nStelle am Körper:\nGröße (ca. cm):\nFarbig oder Black/Grey:\nMein erstes Tattoo? (ja/nein)"
 }
