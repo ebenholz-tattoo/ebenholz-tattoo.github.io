@@ -44,7 +44,7 @@ def artist_card(a):
         wid = "arbeiten-" + re.sub(r"[^a-z0-9]+", "-", a["short"].lower()).strip("-")
         works_btn = f'<button type="button" class="btn btn-outline" data-works="{wid}">Arbeiten von {e(a["short"])}</button>'
         imgs = "".join(
-            f'<figure><img src="{e(w["image"])}" alt="{e(w["alt"])}" loading="lazy" width="{w.get("w", 1200)}" height="{w.get("h", 1500)}"></figure>'
+            f'<figure class="{"quer" if w.get("w", 1200) > w.get("h", 1500) else ""}"><img src="{e(w["image"])}" alt="{e(w["alt"])}" loading="lazy" width="{w.get("w", 1200)}" height="{w.get("h", 1500)}"></figure>'
             for w in a.get("works", []))
         if not imgs:
             ig_hint = (f' Bis dahin findest du sie auf Instagram: <a href="{e(a["instagram"])}" target="_blank" rel="noopener">{e(ig_handle(a["instagram"]))}</a>.'
@@ -298,15 +298,7 @@ page = f'''<!doctype html>
   </div>
 </footer>
 {ANFRAGE_DIALOG}
-<script>
-document.querySelectorAll('[data-works]').forEach(function(b){{
-  var d=document.getElementById(b.dataset.works); if(!d||!d.showModal) return;
-  b.addEventListener('click',function(){{d.showModal();}});
-  d.querySelector('.works-close').addEventListener('click',function(){{d.close();}});
-  d.addEventListener('click',function(ev){{if(ev.target===d) d.close();}});
-  d.querySelectorAll('figure').forEach(function(f){{f.addEventListener('click',function(){{f.classList.toggle('big');}});}});
-}});
-</script>
+<script src="works.js?v={V}" defer></script>
 </body>
 </html>
 '''
