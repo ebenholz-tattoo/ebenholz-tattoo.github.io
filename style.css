@@ -33,7 +33,7 @@ p{margin:0 0 1em}
 
 /* Header */
 .site-header{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:12px 5%;background:rgba(14,12,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.logo img{width:72px;height:auto}
+.logo img{width:140px;height:auto}
 .site-header nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
 .site-header nav a{color:var(--text);text-decoration:none;padding:8px 0}
 .site-header nav a:hover{color:var(--gold-hi)}

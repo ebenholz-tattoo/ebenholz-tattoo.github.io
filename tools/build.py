@@ -94,7 +94,7 @@ page = f'''<!doctype html>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="site-header">
-  <a class="logo" href="#top" aria-label="Ebenholz – zur Startseite"><img src="media/logo-160.webp" srcset="media/logo-160.webp 1x, media/logo-320.webp 2x" alt="Ebenholz – Atelier und Tattookunst" width="72" height="69"></a>
+  <a class="logo" href="#top" aria-label="Ebenholz – zur Startseite"><img src="media/logo-fraktur-240.webp" srcset="media/logo-fraktur-240.webp 1x, media/logo-fraktur-480.webp 2x" alt="Ebenholz – Atelier &amp; Tattookunst" width="140" height="80"></a>
   <nav aria-label="Hauptmenü">
     <a href="#artists">Artists</a>
     <a href="#studio">Studio</a>
