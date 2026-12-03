@@ -50,7 +50,7 @@ def artist_card(a):
                         f'<div class="works-head"><div><p class="kicker">Arbeiten von</p><h3>{e(a["name"])}</h3></div>'
                         f'<button type="button" class="works-close" aria-label="Schließen">&times;</button></div>'
                         f'<div class="works-grid">{imgs}</div>'
-                        f'<div class="works-foot"><a class="btn btn-gold" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a></div>'
+                        f'<div class="works-foot"><a class="btn btn-gold js-anfrage" data-artist="{e(a["short"])}" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a></div>'
                         f'</dialog>')
     return f'''
       <article class="card">
@@ -60,7 +60,7 @@ def artist_card(a):
           <p class="styles">{e(a["styles"])}</p>
           <p>{e(a["text"])}</p>
           <div class="card-actions">
-            <a class="btn btn-gold" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a>{works_btn}
+            <a class="btn btn-gold js-anfrage" data-artist="{e(a["short"])}" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a>{works_btn}
           </div>
         </div>{works_dialog}
       </article>'''
@@ -73,6 +73,60 @@ def faq_item(f):
         <p>{e(f["a"])}</p>
       </details>'''
 
+
+
+SHOWN = [a for a in C["artists"] if C.get("preview") or not a.get("placeholder")]
+ANFRAGE_DATA = {
+    "key": C.get("web3forms_key", ""),
+    "email": C["email"],
+    "general": {"wa": wa_link(), "ig": "https://ig.me/m/" + ig_handle(C["instagram"])[1:], "ig_name": ig_handle(C["instagram"])},
+    "artists": {a["short"]: {"name": a["name"], "wa": wa_link(a["short"], a.get("guest", False)),
+                             "ig": ("https://ig.me/m/" + ig_handle(a["instagram"])[1:]) if a.get("instagram") else "",
+                             "ig_name": ig_handle(a["instagram"]) if a.get("instagram") else ""} for a in SHOWN},
+}
+WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>'
+MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+artist_opts = '<option value="">Egal / lasst mich beraten</option>' + "".join(f'<option value="{e(a["short"])}">{e(a["name"])}</option>' for a in SHOWN)
+ANFRAGE_DIALOG = f"""
+<dialog class="anfrage" id="anfrage" aria-labelledby="anfrage-title">
+  <div class="works-head"><div><p class="kicker">Tattoo-Anfrage</p><h3 id="anfrage-title">Anfrage ans Ebenholz</h3></div>
+  <button type="button" class="works-close" aria-label="Schließen">&times;</button></div>
+  <div class="anfrage-body">
+    <p class="muted anfrage-intro">Wie möchtest du uns erreichen?</p>
+    <div class="wege">
+      <a class="weg" id="weg-wa" href="{e(wa_link())}" target="_blank" rel="noopener">{WA_ICON}<span><strong>WhatsApp</strong><small>Am schnellsten, der Text ist schon vorbereitet</small></span></a>
+      <button type="button" class="weg" id="weg-mail">{MAIL_ICON}<span><strong>Formular per Mail</strong><small>Kommt bei {e(C["email"])} an</small></span></button>
+      <a class="weg" id="weg-ig" href="{e(ANFRAGE_DATA['general']['ig'])}" target="_blank" rel="noopener">{IG_ICON}<span><strong>Instagram-Nachricht</strong><small id="weg-ig-text">Schreib {e(ig_handle(C["instagram"]))} direkt an</small></span></a>
+    </div>
+    <form id="anfrage-form" class="anfrage-form" hidden novalidate>
+      <div class="f-row">
+        <label>Name*<input name="name" required autocomplete="name"></label>
+        <label>E-Mail*<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="f-row">
+        <label>Telefon (optional)<input name="telefon" type="tel" autocomplete="tel"></label>
+        <label>Bei wem?<select name="artist">{artist_opts}</select></label>
+      </div>
+      <label>Motiv-Idee*<textarea name="motiv" rows="3" required placeholder="Was schwebt dir vor? Stil, Elemente, Bedeutung …"></textarea></label>
+      <div class="f-row">
+        <label>Stelle am Körper<input name="stelle" placeholder="z. B. Unterarm innen"></label>
+        <label>Größe (ca. cm)<input name="groesse" placeholder="z. B. 10 × 15"></label>
+      </div>
+      <div class="f-row">
+        <label>Farbe<select name="farbe"><option value="">Weiß ich noch nicht</option><option>Farbig</option><option>Black/Grey</option></select></label>
+        <label>Dein erstes Tattoo?<select name="erstes"><option value="">Keine Angabe</option><option>Ja</option><option>Nein</option></select></label>
+      </div>
+      <label>Noch etwas?<textarea name="nachricht" rows="2" placeholder="Wunschzeitraum, Fragen …"></textarea></label>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="f-note">Referenzbilder kannst du uns nach dem Absenden per WhatsApp oder an {e(C["email"])} schicken. Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten (<a href="datenschutz.html">Datenschutz</a>).</p>
+      <p class="f-error" id="anfrage-error" hidden></p>
+      <button class="btn btn-gold" type="submit" id="anfrage-send">Anfrage absenden</button>
+    </form>
+    <div class="anfrage-ok" id="anfrage-ok" hidden><p class="kicker">Danke!</p><p>Deine Anfrage ist bei uns angekommen. Wir melden uns so bald wie möglich bei dir.</p></div>
+  </div>
+</dialog>
+<script type="application/json" id="anfrage-data">{json.dumps(ANFRAGE_DATA, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="anfrage.js?v={V}" defer></script>"""
 
 g = C["gutschein"]
 if g["sumup"] or g["paypal"]:
@@ -134,7 +188,7 @@ page = f'''<!doctype html>
   </nav>
   <div class="header-right">
     <a class="ig-pill" href="{e(C["instagram"])}" target="_blank" rel="noopener" aria-label="Ebenholz auf Instagram: {e(ig_handle(C["instagram"]))}">{IG_ICON}<span class="ig-pill-handle">{e(ig_handle(C["instagram"]))}</span></a>
-    <a class="btn btn-gold header-cta" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
+    <a class="btn btn-gold header-cta js-anfrage" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
   </div>
 </header>
 
@@ -145,7 +199,7 @@ page = f'''<!doctype html>
     <h1>Ein Studio, in dem du sein kannst, wie du bist.</h1>
     <p class="lead">Blackwork, Dark Art, Neo-Traditional, Fineline und mehr. Individuelle Motive, gestochen nach höchsten Hygienestandards.</p>
     <div class="actions">
-      <a class="btn btn-gold btn-lg" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
+      <a class="btn btn-gold btn-lg js-anfrage" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
       <a class="btn btn-outline btn-lg" href="#gutschein">Gutschein kaufen</a>
     </div>
     <a class="ig-hero" href="{e(C["instagram"])}" target="_blank" rel="noopener">
@@ -239,6 +293,7 @@ page = f'''<!doctype html>
     <a href="datenschutz.html">Datenschutz</a>
   </div>
 </footer>
+{ANFRAGE_DIALOG}
 <script>
 document.querySelectorAll('[data-works]').forEach(function(b){{
   var d=document.getElementById(b.dataset.works); if(!d||!d.showModal) return;

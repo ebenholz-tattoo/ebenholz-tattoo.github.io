@@ -1,0 +1,90 @@
+/* Tattoo-Anfrage: Auswahl WhatsApp / Formular per Mail / Instagram-Nachricht */
+(function () {
+  var dlg = document.getElementById('anfrage');
+  var dataEl = document.getElementById('anfrage-data');
+  if (!dlg || !dlg.showModal || !dataEl) return; // ohne Dialog-Support bleibt der WhatsApp-Link
+  var D = JSON.parse(dataEl.textContent);
+  var form = document.getElementById('anfrage-form');
+  var ok = document.getElementById('anfrage-ok');
+  var err = document.getElementById('anfrage-error');
+  var send = document.getElementById('anfrage-send');
+  var wa = document.getElementById('weg-wa');
+  var ig = document.getElementById('weg-ig');
+  var igText = document.getElementById('weg-ig-text');
+  var mailBtn = document.getElementById('weg-mail');
+  var title = document.getElementById('anfrage-title');
+
+  function open(artist) {
+    var a = artist && D.artists[artist];
+    title.textContent = a ? 'Anfrage an ' + artist : 'Anfrage ans Ebenholz';
+    wa.href = a ? a.wa : D.general.wa;
+    var igUrl = a ? a.ig : D.general.ig;
+    var igName = a ? a.ig_name : D.general.ig_name;
+    ig.hidden = !igUrl;
+    if (igUrl) { ig.href = igUrl; igText.textContent = 'Schreib ' + igName + ' direkt an'; }
+    form.hidden = true; ok.hidden = true; err.hidden = true;
+    mailBtn.classList.remove('active');
+    form.elements.artist.value = a ? artist : '';
+    document.querySelectorAll('dialog[open]').forEach(function (d) { if (d !== dlg) d.close(); });
+    dlg.showModal();
+  }
+
+  document.querySelectorAll('.js-anfrage').forEach(function (b) {
+    b.addEventListener('click', function (ev) { ev.preventDefault(); open(b.dataset.artist || ''); });
+  });
+  dlg.querySelector('.works-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+  mailBtn.addEventListener('click', function () {
+    form.hidden = !form.hidden;
+    mailBtn.classList.toggle('active', !form.hidden);
+    if (!form.hidden) form.elements.name.focus();
+  });
+
+  function text(f) {
+    var who = f.artist.value ? D.artists[f.artist.value].name : 'egal / Beratung';
+    return [
+      'Name: ' + f.name.value,
+      'E-Mail: ' + f.email.value,
+      'Telefon: ' + (f.telefon.value || '–'),
+      'Bei wem: ' + who,
+      'Motiv-Idee: ' + f.motiv.value,
+      'Stelle am Körper: ' + (f.stelle.value || '–'),
+      'Größe (ca. cm): ' + (f.groesse.value || '–'),
+      'Farbe: ' + (f.farbe.value || 'weiß ich noch nicht'),
+      'Erstes Tattoo: ' + (f.erstes.value || 'keine Angabe'),
+      'Nachricht: ' + (f.nachricht.value || '–')
+    ].join('\n');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = form.elements;
+    err.hidden = true;
+    if (!form.checkValidity()) {
+      err.textContent = 'Bitte fülle Name, eine gültige E-Mail-Adresse und deine Motiv-Idee aus.';
+      err.hidden = false;
+      return;
+    }
+    if (f.botcheck.checked) return;
+    var subject = 'Tattoo-Anfrage' + (f.artist.value ? ' an ' + f.artist.value : '') + ' – ' + f.name.value;
+    if (!D.key) { // noch kein Versanddienst eingerichtet: Mailprogramm öffnen
+      location.href = 'mailto:' + D.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text(f));
+      return;
+    }
+    send.disabled = true; send.textContent = 'Wird gesendet …';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: D.key, subject: subject, from_name: 'Ebenholz Website', replyto: f.email.value,
+        name: f.name.value, email: f.email.value, message: text(f), botcheck: false
+      })
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.success) throw new Error(r.message || 'Fehler');
+      form.hidden = true; form.reset(); ok.hidden = false;
+    }).catch(function () {
+      err.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte per WhatsApp oder an ' + D.email + '.';
+      err.hidden = false;
+    }).then(function () { send.disabled = false; send.textContent = 'Anfrage absenden'; });
+  });
+})();

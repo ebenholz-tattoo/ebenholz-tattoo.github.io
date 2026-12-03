@@ -187,3 +187,28 @@ p{margin:0 0 1em}
 .works-grid figure.big img{aspect-ratio:auto;max-height:80vh;object-fit:contain;width:100%}
 .works-foot{padding:4px 24px 24px;display:flex}
 .works-foot .btn{flex:1}
+/* Anfrage-Dialog */
+.anfrage{width:min(720px,94vw);max-height:92vh;padding:0;border:1px solid var(--gold);background:var(--bg);color:var(--text);overflow:auto}
+.anfrage::backdrop{background:rgba(8,7,6,.86);backdrop-filter:blur(3px)}
+.anfrage-body{padding:20px 24px 26px}
+.anfrage-intro{margin:0 0 14px}
+.wege{display:grid;gap:10px}
+.weg{display:flex;align-items:center;gap:16px;width:100%;padding:16px 18px;border:1px solid var(--line);background:var(--bg2);color:var(--text);text-align:left;text-decoration:none;font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.weg:hover,.weg.active{border-color:var(--gold);color:var(--text)}
+.weg svg{flex:none;width:30px;height:30px;color:var(--gold)}
+.weg .ig{width:30px;height:30px}
+.weg strong{display:block;font-size:17px}
+.weg small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.weg[hidden]{display:none}
+.anfrage-form{display:grid;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.anfrage-form[hidden]{display:none}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.anfrage-form label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.anfrage-form input,.anfrage-form select,.anfrage-form textarea{width:100%;padding:11px 12px;border:1px solid #3a3029;background:var(--bg2);color:var(--text);font:inherit;font-size:16px;border-radius:2px}
+.anfrage-form input:focus,.anfrage-form select:focus,.anfrage-form textarea:focus{outline:none;border-color:var(--gold)}
+.anfrage-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.f-note{font-size:13px;color:var(--soft);margin:0}
+.f-error{color:#e8a27a;font-size:14px;margin:0}
+.anfrage-ok{margin-top:18px;padding:18px;border:1px solid var(--gold)}
+.anfrage-ok p:last-child{margin:0}
+@media (max-width:560px){.f-row{grid-template-columns:1fr}.anfrage-body{padding:16px}}
