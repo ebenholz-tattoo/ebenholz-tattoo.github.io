@@ -168,49 +168,64 @@
   ],
   "instagram_feed": [
     {
-      "url": "https://www.instagram.com/ebenholz_tattoo/reel/DP_JZiSDJIC/",
+      "url": "https://www.instagram.com/p/DCFCDhTIV7l/",
       "image": "media/insta/post-1.webp",
-      "alt": "Halloween im Shop: Polaroids vom Team"
+      "alt": "Großes Rückenstück von Eliza Báthory"
     },
     {
-      "url": "https://www.instagram.com/ebenholz_tattoo/reel/DBuGfuJsKg3/",
+      "url": "https://www.instagram.com/reel/DBuGfuJsKg3/",
       "image": "media/insta/post-2.webp",
       "alt": "Halloween-Party im Ebenholz"
     },
     {
-      "url": "https://www.instagram.com/liliaeffects/p/DgdJtR9kXd6/",
+      "url": "https://www.instagram.com/p/DfC60ERjaSK/",
       "image": "media/insta/post-3.webp",
-      "alt": "Ornamentales Blackwork-Tattoo an Schulter und Dekolleté"
+      "alt": "Traditional-Drache mit GRL PWR von Stefanie Schreiter"
     },
     {
-      "url": "https://www.instagram.com/eliza___bathory/p/DgdJWafjEES/",
+      "url": "https://www.instagram.com/p/DeE9JgvjO2x/",
       "image": "media/insta/post-4.webp",
-      "alt": "Cover-up: Blüten-Tattoo in Fineline"
+      "alt": "Lilia Effects im roten Schleier"
     },
     {
-      "url": "https://www.instagram.com/noirstreets/reel/DgYJp95zQ8c/",
+      "url": "https://www.instagram.com/p/Dc1PZ-Bo23m/",
       "image": "media/insta/post-5.webp",
-      "alt": "Illustration im Anime-Stil"
+      "alt": "Fineline-Tattoo am Oberarm"
     },
     {
-      "url": "https://www.instagram.com/iicedmintatts/p/DgVIJ0mjsK9/",
+      "url": "https://www.instagram.com/p/DbGi71XMCz1/",
       "image": "media/insta/post-6.webp",
-      "alt": "Laternen-Tattoo am Oberarm"
+      "alt": "Illustration einer Frau mit Maske von Eliza Báthory"
     },
     {
-      "url": "https://www.instagram.com/noirstreets/p/Df7xgwRkdoX/",
+      "url": "https://www.instagram.com/reel/DfRnf77BtqK/",
       "image": "media/insta/post-7.webp",
-      "alt": "Schmetterling-Tattoo am Rücken"
+      "alt": "Halloween 2026 im Ebenholz"
     },
     {
-      "url": "https://www.instagram.com/stefanie_schreiter/p/DgNl1OCDUKX/",
+      "url": "https://www.instagram.com/reel/De3-Nkashhm/",
       "image": "media/insta/post-8.webp",
-      "alt": "Traditional-Flash-Sheet"
+      "alt": "Facetattoo-Stencil von Eliza Báthory"
     },
     {
-      "url": "https://www.instagram.com/stefanie_schreiter/p/DgIbtbgisJv/",
+      "url": "https://www.instagram.com/reel/Dd4I6SKB5A9/",
       "image": "media/insta/post-9.webp",
-      "alt": "Traditional-Tattoo: Katze mit Schleife"
+      "alt": "Steps of a Tattoo Session mit Stefanie Schreiter"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DXUbfAuDNhW/",
+      "image": "media/insta/post-10.webp",
+      "alt": "Wildblumen-Strauß in Farbe von Gabriela Gädke"
+    },
+    {
+      "url": "https://www.instagram.com/p/DcyoB85jSki/",
+      "image": "media/insta/post-11.webp",
+      "alt": "Ansteck-Pin von Stefanie Schreiter auf einer Blüte"
+    },
+    {
+      "url": "https://www.instagram.com/p/DOl9CGvDGkQ/",
+      "image": "media/insta/post-12.webp",
+      "alt": "Design mit Vogelfrau und Schlangen von Eliza Báthory"
     }
   ],
   "anfrage_text_guest": "Hallo Ebenholz! Ich interessiere mich für ein Tattoo bei {name} (Guest Artist). Wann ist sie das nächste Mal bei euch?\n\nMotiv-Idee:\nStelle am Körper:\nGröße (ca. cm):\nFarbig oder Black/Grey:\nMein erstes Tattoo? (ja/nein)"
