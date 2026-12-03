@@ -1,0 +1,70 @@
+{
+  "_hinweis": "Alle Inhalte der Startseite. Nach jeder Änderung tools/build.py ausführen, das schreibt index.html neu.",
+  "preview": true,
+  "whatsapp": "",
+  "instagram": "https://www.instagram.com/ebenholz_tattoo/",
+  "email": "info@ebenholz.shop",
+  "google_rating": "5,0 ★ bei Google",
+  "gutschein": {
+    "sumup": "",
+    "paypal": "",
+    "text": "Wert frei wählbar, ohne Ablaufdatum, bei allen Artists einlösbar."
+  },
+  "anfrage_text": "Hallo Ebenholz! Ich interessiere mich für ein Tattoo{bei}.\n\nMotiv-Idee:\nStelle am Körper:\nGröße (ca. cm):\nFarbig oder Black/Grey:\nMein erstes Tattoo? (ja/nein)",
+  "artists": [
+    {
+      "name": "Eliza Báthory",
+      "short": "Eliza",
+      "styles": "Blackwork · Dark Art · Neo-Traditional",
+      "text": "Die Individualität jeder einzelnen Arbeit steht bei mir im Mittelpunkt. Jedes Motiv wird nach Absprache exklusiv für dich gezeichnet und in gemeinsamen Sitzungen auf die Haut gebracht.",
+      "image": "media/eliza.webp",
+      "alt": "Porträt der Tätowiererin Eliza Báthory",
+      "instagram": "",
+      "status": ""
+    },
+    {
+      "name": "Lilia Effects",
+      "short": "Lilia",
+      "styles": "Blackwork · Graphic · Fineline",
+      "text": "Im Vordergrund meiner Arbeit stehen die Individualität jedes Motivs und ein respektvolles Vertrauensverhältnis zwischen dir und mir.",
+      "image": "media/lilia.webp",
+      "alt": "Porträt der Tätowiererin Lilia Effects",
+      "instagram": "",
+      "status": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie frage ich ein Tattoo an?",
+      "a": "Am schnellsten per WhatsApp: Klick bei deinem Wunsch-Artist auf „Anfrage“. Schreib uns, wo das Tattoo hin soll, wie groß es ungefähr wird, ob farbig oder Black/Grey und ob es dein erstes ist. Wir melden uns und machen mit dir einen Beratungstermin aus."
+    },
+    {
+      "q": "Wie lange warte ich auf einen Termin?",
+      "a": "Das hängt vom Projekt und vom Artist ab. Ein kleines Motiv geht oft schneller als ein Großprojekt mit Halb- oder Ganztagessitzungen. Rechne mit zwei bis sechs Monaten."
+    },
+    {
+      "q": "Nehmt ihr eine Anzahlung?",
+      "a": "Ja. Sagst du rechtzeitig ab, bekommst du sie zurück. Hat dein Artist schon einen Entwurf gezeichnet oder erscheinst du nicht zum Termin, behalten wir sie ein. Verschiebst du rechtzeitig, bleibt die Anzahlung für den neuen Termin bestehen."
+    },
+    {
+      "q": "Tätowiert ihr unter 18?",
+      "a": "Nein. Wir tätowieren nur Volljährige, auch nicht mit Einverständnis der Eltern."
+    },
+    {
+      "q": "Darf ich jemanden mitbringen?",
+      "a": "Wir sind ein offenes Atelier und wollen allen eine ruhige, private Tattoo-Erfahrung ermöglichen. Deshalb kommst du zu Beratung und Termin bitte allein. Sprich uns an, wenn du Begleitung brauchst, dann suchen wir eine Lösung."
+    },
+    {
+      "q": "Was kostet ein Tattoo?",
+      "a": "Das richtet sich nach Artist, Größe und Aufwand. Den Preis bekommst du nach der Beratung."
+    },
+    {
+      "q": "Wie pflege ich mein frisches Tattoo?",
+      "a": "Dein Artist erklärt dir nach dem Termin genau, wie du dein Tattoo pflegst. [Pflegeanleitung von Ebenholz folgt]"
+    },
+    {
+      "q": "Wie lange ist ein Gutschein gültig?",
+      "a": "Unsere Tattoo-Gutscheine sind ohne zeitliche Einschränkung einlösbar."
+    }
+  ]
+}
