@@ -212,3 +212,4 @@ p{margin:0 0 1em}
 .anfrage-ok{margin-top:18px;padding:18px;border:1px solid var(--gold)}
 .anfrage-ok p:last-child{margin:0}
 @media (max-width:560px){.f-row{grid-template-columns:1fr}.anfrage-body{padding:16px}}
+.anfrage,.works{scrollbar-color:var(--gold) var(--bg2);scrollbar-width:thin}
