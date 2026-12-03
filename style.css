@@ -184,7 +184,7 @@ p{margin:0 0 1em}
 .works-grid figure{margin:0 0 10px;overflow:hidden;border-radius:4px;cursor:zoom-in;background:var(--bg2);grid-row-end:span 60}
 .works-grid figure.quer{grid-column:span 2}
 .works-grid img{width:100%;height:auto;display:block;transition:transform .6s}
-.works-grid figure:hover img{transform:scale(1.04)}
+.works-grid figure:hover{box-shadow:0 0 0 2px var(--gold)}
 @media (max-width:700px){.works-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 16px}}
 /* Lightbox in der Galerie */
 .wlb{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:24px}
