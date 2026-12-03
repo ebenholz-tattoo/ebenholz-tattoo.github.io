@@ -24,9 +24,69 @@
       "works": [
         {
           "image": "media/works/eliza-01.webp",
+          "alt": "Großes Rückenstück, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1500
+        },
+        {
+          "image": "media/works/eliza-02.webp",
+          "alt": "Frauenporträt am Oberschenkel, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1597
+        },
+        {
+          "image": "media/works/eliza-03.webp",
+          "alt": "Figur mit Helm am Oberschenkel, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "image": "media/works/eliza-04.webp",
+          "alt": "Blüten und Stern auf Brust und Schultern, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1199
+        },
+        {
+          "image": "media/works/eliza-05.webp",
           "alt": "Facetattoo mit Blüten an Schläfe und Wange, gestochen von Eliza Báthory",
           "w": 1200,
           "h": 1600
+        },
+        {
+          "image": "media/works/eliza-06.webp",
+          "alt": "Zwei Porträts an den Waden, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1489
+        },
+        {
+          "image": "media/works/eliza-07.webp",
+          "alt": "Figur mit Fledermausflügeln am Oberschenkel, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1592
+        },
+        {
+          "image": "media/works/eliza-08.webp",
+          "alt": "Rüstungshand am Oberarm, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1497
+        },
+        {
+          "image": "media/works/eliza-09.webp",
+          "alt": "Frauenporträt am Unterarm, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "image": "media/works/eliza-10.webp",
+          "alt": "Sonne mit Auge auf dem Brustbein, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1497
+        },
+        {
+          "image": "media/works/eliza-11.webp",
+          "alt": "Ornamentales Tattoo auf Brust und Bauch, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1500
         }
       ]
     },
