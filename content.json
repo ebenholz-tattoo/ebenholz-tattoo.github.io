@@ -38,7 +38,69 @@
       "image": "media/lilia.webp",
       "alt": "Porträt der Tätowiererin Lilia Effects",
       "instagram": "https://www.instagram.com/liliaeffects/",
-      "status": ""
+      "status": "",
+      "works": [
+        {
+          "image": "media/works/lilia-01.webp",
+          "alt": "Ornamentales Tattoo auf Brust und Schulter, gestochen von Lilia Effects",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "image": "media/works/lilia-02.webp",
+          "alt": "Reiher auf dem Rücken, gestochen von Lilia Effects",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "image": "media/works/lilia-03.webp",
+          "alt": "Planchette mit Auge, gestochen von Lilia Effects",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "image": "media/works/lilia-04.webp",
+          "alt": "Blumenranke an der Hüfte, gestochen von Lilia Effects",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "image": "media/works/lilia-05.webp",
+          "alt": "Blumenranke am Unterarm, gestochen von Lilia Effects",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "image": "media/works/lilia-06.webp",
+          "alt": "Blackwork-Tattoo am Arm, gestochen von Lilia Effects",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "image": "media/works/lilia-07.webp",
+          "alt": "Käfer mit Skelett-Linien, gestochen von Lilia Effects",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "image": "media/works/lilia-08.webp",
+          "alt": "Drache in Blackwork, gestochen von Lilia Effects",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "image": "media/works/lilia-09.webp",
+          "alt": "Ornament-Sleeve mit Mandalas und Waage, gestochen von Lilia Effects",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "image": "media/works/lilia-10.webp",
+          "alt": "Katze im Fineline-Stil, gestochen von Lilia Effects",
+          "w": 1200,
+          "h": 1500
+        }
+      ]
     },
     {
       "name": "Coco",
