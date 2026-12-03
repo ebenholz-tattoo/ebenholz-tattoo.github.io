@@ -105,13 +105,69 @@
     {
       "name": "Coco",
       "short": "Coco",
-      "styles": "Fineline",
+      "styles": "Fineline · Floral · Abstract",
       "text": "[2–3 Sätze folgen]",
       "image": "media/coco.webp",
       "alt": "Coco beim Tätowieren",
       "instagram": "https://www.instagram.com/noirstreets/",
       "status": "",
-      "placeholder": true
+      "placeholder": true,
+      "works": [
+        {
+          "image": "media/works/coco-01.webp",
+          "alt": "Abstraktes Fineline-Tattoo an Schulter und Nacken, gestochen von Coco",
+          "w": 1200,
+          "h": 800
+        },
+        {
+          "image": "media/works/coco-02.webp",
+          "alt": "Quietscheente, gestochen von Coco",
+          "w": 1184,
+          "h": 1577
+        },
+        {
+          "image": "media/works/coco-03.webp",
+          "alt": "Fledermäuse an der Schulter, gestochen von Coco",
+          "w": 1184,
+          "h": 1578
+        },
+        {
+          "image": "media/works/coco-04.webp",
+          "alt": "Kolibri mit Schriftzug Honesty, gestochen von Coco",
+          "w": 1184,
+          "h": 1578
+        },
+        {
+          "image": "media/works/coco-05.webp",
+          "alt": "Hand mit geometrischen Elementen, gestochen von Coco",
+          "w": 1184,
+          "h": 1578
+        },
+        {
+          "image": "media/works/coco-06.webp",
+          "alt": "Weltkugel mit Schriftzug It’s fine, gestochen von Coco",
+          "w": 1184,
+          "h": 1577
+        },
+        {
+          "image": "media/works/coco-07.webp",
+          "alt": "Abstrakte Linie am Nacken, gestochen von Coco",
+          "w": 1184,
+          "h": 1578
+        },
+        {
+          "image": "media/works/coco-08.webp",
+          "alt": "Ornament mit Blüten auf dem Rücken, gestochen von Coco",
+          "w": 1184,
+          "h": 1578
+        },
+        {
+          "image": "media/works/coco-09.webp",
+          "alt": "Wal am Oberarm, gestochen von Coco",
+          "w": 1200,
+          "h": 1500
+        }
+      ]
     },
     {
       "name": "Silvia",
