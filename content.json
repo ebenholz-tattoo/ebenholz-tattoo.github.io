@@ -493,7 +493,75 @@
       "alt": "Porträt von Andi mit Hund",
       "instagram": "https://www.instagram.com/plantbvn/",
       "status": "",
-      "placeholder": true
+      "placeholder": true,
+      "works": [
+        {
+          "image": "media/works/andi-01.webp",
+          "alt": "Lamm im Kreis in Blackwork, gestochen von Andi",
+          "w": 720,
+          "h": 960
+        },
+        {
+          "image": "media/works/andi-02.webp",
+          "alt": "Frauenporträt mit Krone, gestochen von Andi",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/andi-03.webp",
+          "alt": "Dolch am Unterarm, gestochen von Andi",
+          "w": 1199,
+          "h": 1600
+        },
+        {
+          "image": "media/works/andi-04.webp",
+          "alt": "Anglerfisch mit Flügeln, gestochen von Andi",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/andi-05.webp",
+          "alt": "Figur mit Hut und Fledermäusen, gestochen von Andi",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/andi-06.webp",
+          "alt": "Einhorn an der Hüfte, gestochen von Andi",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/andi-07.webp",
+          "alt": "Biene mit Stern, gestochen von Andi",
+          "w": 1200,
+          "h": 1449
+        },
+        {
+          "image": "media/works/andi-08.webp",
+          "alt": "Fisch und Tintenfisch mit Sternen, gestochen von Andi",
+          "w": 1200,
+          "h": 1231
+        },
+        {
+          "image": "media/works/andi-09.webp",
+          "alt": "Spiegel mit Figur, gestochen von Andi",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/andi-10.webp",
+          "alt": "Katze mit Stern, gestochen von Andi",
+          "w": 1200,
+          "h": 1596
+        },
+        {
+          "image": "media/works/andi-11.webp",
+          "alt": "Hase mit Stern am Unterarm, gestochen von Andi",
+          "w": 1200,
+          "h": 1506
+        }
+      ]
     },
     {
       "name": "Stefanie Schreiter",
