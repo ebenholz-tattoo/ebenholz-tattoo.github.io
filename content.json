@@ -4,7 +4,6 @@
   "whatsapp": "491778033553",
   "instagram": "https://www.instagram.com/ebenholz_tattoo/",
   "email": "info@ebenholz.shop",
-  "google_rating": "5,0 ★ bei Google",
   "gutschein": {
     "sumup": "https://giftcards.sumup.com/order/M2D6KRF4",
     "paypal": "https://www.paypal.com/ncp/payment/DQUKPZ7ZNM5WY",
@@ -1060,5 +1059,26 @@
     }
   ],
   "anfrage_text_guest": "Hallo Ebenholz! Ich interessiere mich für ein Tattoo bei {name} (Guest Artist). Wann ist sie das nächste Mal bei euch?\n\nMotiv-Idee:\nStelle am Körper:\nGröße (ca. cm):\nFarbig oder Black/Grey:\nMein erstes Tattoo? (ja/nein)",
-  "web3forms_key": "68c903ed-2a4d-43c1-9225-bc5a7f380213"
+  "web3forms_key": "68c903ed-2a4d-43c1-9225-bc5a7f380213",
+  "google_score": "5,0",
+  "google_note": "bei Google · über 80 Bewertungen",
+  "google_reviews_url": "https://www.google.com/maps/place/?q=place_id:ChIJoYIlekz5pkcRrb6WsxMe3LM",
+  "impressionen": [
+    {
+      "image": "media/galerie.webp",
+      "alt": "Bilderwand im Atelier mit Kunst in Goldrahmen"
+    },
+    {
+      "image": "media/print.webp",
+      "alt": "Kunstdruck mit Frauengesicht und Chrysanthemen auf einem bemalten Tisch"
+    },
+    {
+      "image": "media/tee.webp",
+      "alt": "Kerzen und Teeservice im Atelier"
+    },
+    {
+      "image": "media/eingang.webp",
+      "alt": "Eingangsbereich des Ateliers mit Chesterfield-Sofas und Bilderwand"
+    }
+  ]
 }

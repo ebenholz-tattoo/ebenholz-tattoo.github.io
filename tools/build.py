@@ -89,6 +89,7 @@ ANFRAGE_DATA = {
                              "ig_name": ig_handle(a["instagram"]) if a.get("instagram") else ""} for a in SHOWN},
 }
 WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>'
+STARS = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
 MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
 artist_opts = '<option value="">Egal / lasst mich beraten</option>' + "".join(f'<option value="{e(a["short"])}">{e(a["name"])}</option>' for a in SHOWN)
 ANFRAGE_DIALOG = f"""
@@ -201,8 +202,8 @@ page = f'''<!doctype html>
 <section id="top" class="hero wrap">
   <div class="hero-text">
     <p class="kicker">Atelier &amp; Tattookunst · Leipzig-Stötteritz</p>
-    <h1>Ein Studio, in dem du sein kannst, wie du bist.</h1>
-    <p class="lead">Blackwork, Dark Art, Neo-Traditional, Fineline und mehr. Individuelle Motive, gestochen nach höchsten Hygienestandards.</p>
+    <h1>Willkommen im Ebenholz. Hier kannst du sein, wie du bist.</h1>
+    <p class="lead">Blackwork, Realismus, Dark Art, Neo-Traditional, Fineline und vieles mehr. Individuelle Motive, gestochen nach höchsten Hygienestandards.</p>
     <div class="actions">
       <a class="btn btn-gold btn-lg js-anfrage" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
       <a class="btn btn-outline btn-lg" href="#gutschein">Gutschein kaufen</a>
@@ -211,18 +212,26 @@ page = f'''<!doctype html>
       <span class="ig-hero-icon">{IG_ICON}</span>
       <span class="ig-hero-text"><span class="ig-hero-title">Folge uns auf Instagram</span><span class="ig-hero-sub">{e(ig_handle(C["instagram"]))} · neue Arbeiten aus dem Atelier</span></span>
     </a>
-    <p class="meta">{e(C["google_rating"])} · Anfragen per WhatsApp</p>
+    <a class="g-badge" href="{e(C["google_reviews_url"])}" target="_blank" rel="noopener" aria-label="Unsere Bewertungen auf Google ansehen">
+      <span class="g-score">{e(C["google_score"])}</span>
+      <span class="g-text"><span class="g-stars" aria-hidden="true">{STARS}</span><span class="g-sub">{e(C["google_note"])}</span></span>
+      <span class="g-arrow" aria-hidden="true">&#8599;</span>
+    </a>
   </div>
   <div class="hero-img"><img src="media/eingang.webp" alt="Eingangsbereich des Ateliers mit Chesterfield-Sofas und Bilderwand" width="1024" height="576" fetchpriority="high"></div>
+</section>
+
+<section class="impressionen" aria-label="Eindrücke aus dem Atelier">
+  <div class="imp-track">{"".join(f'<figure class="imp-slide{" on" if i == 0 else ""}"><img src="{e(x["image"])}" alt="{e(x["alt"])}" {"" if i == 0 else 'loading="lazy" '}width="1600" height="700"></figure>' for i, x in enumerate(C.get("impressionen", [])))}</div>
+  <div class="imp-dots" role="tablist" aria-label="Bild wählen">{"".join(f'<button type="button" aria-label="Bild {i+1}"{" aria-current=\"true\"" if i == 0 else ""}></button>' for i, _ in enumerate(C.get("impressionen", [])))}</div>
 </section>
 
 <section id="artists" class="band">
   <div class="wrap">
     <p class="kicker center">Resident Artists</p>
-    <h2 class="center">Finde deinen Artist</h2>
+    <h2 class="center">Finde den Artist, der zu dir passt</h2>
     <div class="cards">{"".join(artist_card(a) for a in C["artists"] if C.get("preview") or not a.get("placeholder"))}
     </div>
-    <p class="note center">Über „Anfrage an …“ erreichst du die Artists per Instagram, WhatsApp oder Mail.</p>
   </div>
 </section>
 
@@ -344,6 +353,7 @@ page = f'''<!doctype html>
 {ANFRAGE_DIALOG}
 <script src="works.js?v={V}" defer></script>
 <script src="anfahrt.js?v={V}" defer></script>
+<script src="impressionen.js?v={V}" defer></script>
 </body>
 </html>
 '''
