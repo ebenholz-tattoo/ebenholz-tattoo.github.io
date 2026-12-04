@@ -17,7 +17,7 @@
       "short": "Eliza",
       "styles": "Blackwork",
       "text": "Die Individualität jeder einzelnen Arbeit steht bei mir im Mittelpunkt. Jedes Motiv wird nach Absprache exklusiv für dich gezeichnet und in gemeinsamen Sitzungen auf die Haut gebracht.",
-      "image": "media/eliza.webp",
+      "image": "media/portrait/eliza.webp",
       "alt": "Porträt von Eliza Báthory im Kimono mit Schirm und Blüten",
       "instagram": "https://www.instagram.com/eliza___bathory/",
       "status": "",
@@ -88,14 +88,15 @@
           "w": 1200,
           "h": 1500
         }
-      ]
+      ],
+      "focus": "50% 30%"
     },
     {
       "name": "Lilia Effects",
       "short": "Lilia",
       "styles": "Blackwork · Fineline",
       "text": "Im Vordergrund meiner Arbeit stehen die Individualität jedes Motivs und ein respektvolles Vertrauensverhältnis zwischen dir und mir.",
-      "image": "media/lilia.webp",
+      "image": "media/portrait/lilia.webp",
       "alt": "Porträt der Tätowiererin Lilia Effects",
       "instagram": "https://www.instagram.com/liliaeffects/",
       "status": "",
@@ -160,14 +161,15 @@
           "w": 1200,
           "h": 1500
         }
-      ]
+      ],
+      "focus": "50% 50%"
     },
     {
       "name": "Coco",
       "short": "Coco",
       "styles": "Fineline · Floral · Abstract",
       "text": "Feine Linien, florale Motive und abstrakte Formen sind mein Ding, von der kleinen Quietscheente bis zum Ornament über den halben Rücken. Schreib mir mit deiner Idee, dann zeichnen wir gemeinsam ein Motiv daraus, das wirklich zu dir passt.",
-      "image": "media/coco.webp",
+      "image": "media/portrait/coco.webp",
       "alt": "Coco beim Tätowieren",
       "instagram": "https://www.instagram.com/noirstreets/",
       "status": "",
@@ -227,14 +229,15 @@
           "w": 1200,
           "h": 1500
         }
-      ]
+      ],
+      "focus": "40% 50%"
     },
     {
       "name": "Silvia",
       "short": "Silvia",
       "styles": "Realism",
       "text": "Ich steche realistische Tattoos: Porträts von Menschen und Tieren, Fantasy-Szenen und alles, was durch Licht, Schatten und Tiefe lebendig wird. Schick mir gern ein Foto von deinem Liebling, ob Mensch oder Haustier, und wir machen daraus dein Tattoo.",
-      "image": "media/silvia.webp",
+      "image": "media/portrait/silvia.webp",
       "alt": "Porträt von Silvia",
       "instagram": "https://www.instagram.com/lcf.tattoos/",
       "status": "",
@@ -312,14 +315,15 @@
           "w": 720,
           "h": 1280
         }
-      ]
+      ],
+      "focus": "45% 30%"
     },
     {
       "name": "Marlen / Coppercat Ink",
       "short": "Marlen",
       "styles": "Whimsy Fineline",
       "text": "Ich liebe Fantasy, Magie und kleine verwunschene Wesen, deshalb sind meine Tattoos verspielt, fein und ein bisschen hexig. Ich steche mit veganen Farben, und alles zu Terminen findest du in meinem Booking-Post auf Instagram.",
-      "image": "media/marlen.webp",
+      "image": "media/portrait/marlen.webp",
       "alt": "Porträt von Marlen (Coppercat Ink) im Wald",
       "instagram": "https://www.instagram.com/coppercatink/",
       "status": "",
@@ -391,14 +395,15 @@
           "w": 1200,
           "h": 1600
         }
-      ]
+      ],
+      "focus": "50% 40%"
     },
     {
       "name": "Bigos Ink",
       "short": "Bigos Ink",
       "styles": "Illustrative",
       "text": "Meine Tattoos sind illustrativ, kräftig und haben oft ein Augenzwinkern, von kleinen Figuren bis zu Tieren mit Charakter. Ich arbeite vegan und spreche Deutsch, Englisch und Polnisch. Frag mich gern nach meinen aktuellen Flash-Motiven.",
-      "image": "media/iza.webp",
+      "image": "media/portrait/iza.webp",
       "alt": "Porträt von Iza (Bigos Ink)",
       "instagram": "https://www.instagram.com/bigos_ink/",
       "status": "",
@@ -482,14 +487,15 @@
           "w": 1200,
           "h": 1200
         }
-      ]
+      ],
+      "focus": "50% 35%"
     },
     {
       "name": "Andi",
       "short": "Andi",
       "styles": "Illustrative",
       "text": "Ich bin Tätowierer und Illustrator und zeichne meine Motive mit klaren Linien und kleinen Details: Tiere, Fabelwesen und Figuren, oft mit ein paar Sternen dazu. Meine Designs und freien Termine findest du auf Instagram.",
-      "image": "media/andi.webp",
+      "image": "media/portrait/andi.webp",
       "alt": "Porträt von Andi mit Hund",
       "instagram": "https://www.instagram.com/plantbvn/",
       "status": "",
@@ -561,14 +567,15 @@
           "w": 1200,
           "h": 1506
         }
-      ]
+      ],
+      "focus": "60% 50%"
     },
     {
       "name": "Stefanie Schreiter",
       "short": "Stefanie",
       "styles": "Traditional",
       "text": "Ich tätowiere Traditional: kräftige Linien, satte Farben und klassische Motive wie Pin-ups, Panther, Dolche und Blumen. Viele meiner Designs findest du als Wannados und in meinem Flashbook auf Instagram.",
-      "image": "media/stefanie.webp",
+      "image": "media/portrait/stefanie.webp",
       "alt": "Porträt von Stefanie Schreiter",
       "instagram": "https://www.instagram.com/stefanie_schreiter/",
       "status": "",
@@ -664,14 +671,15 @@
           "w": 1200,
           "h": 1100
         }
-      ]
+      ],
+      "focus": "45% 40%"
     },
     {
       "name": "Gabriela Gädke",
       "short": "Gabriela",
       "styles": "Colourful Botanicals",
       "text": "Ich steche Botanicals in kräftigen Farben: Blumen, Früchte und kleine Tiere, fein im Detail. Ich lebe inzwischen in Italien und arbeite dort in Bergamo und Mailand, komme aber regelmäßig ins Ebenholz. Wann ich wieder in Leipzig bin, erfährst du auf Instagram oder direkt im Studio.",
-      "image": "media/gabriela.webp",
+      "image": "media/portrait/gabriela.webp",
       "alt": "Porträt von Gabriela Gädke",
       "instagram": "https://www.instagram.com/thunderthestorm/",
       "status": "",
@@ -761,14 +769,15 @@
           "w": 1200,
           "h": 1600
         }
-      ]
+      ],
+      "focus": "60% 30%"
     },
     {
       "name": "Roxy",
       "short": "Roxy",
       "styles": "[Stile folgen]",
       "text": "Ich arbeite mit feinen Linien und vielen kleinen Punkten, daraus entstehen zarte Pflanzen, Symbole und auch mal eine Katze oder drei Affen. Neben dem Ebenholz bin ich regelmäßig zu Gast in Berlin.",
-      "image": "media/roxy.webp",
+      "image": "media/portrait/roxy.webp",
       "alt": "Porträt von Roxy",
       "instagram": "https://www.instagram.com/kidmapu/",
       "status": "",
@@ -870,14 +879,15 @@
           "w": 1200,
           "h": 1200
         }
-      ]
+      ],
+      "focus": "60% 30%"
     },
     {
       "name": "Xia",
       "short": "Xia",
       "styles": "[Stile folgen]",
       "text": "Meine Tattoos sind fließende Ornamente mit scharfen Kanten, ganz in Schwarz oder mit roten und blauen Akzenten. Ich arbeite in Leipzig und Berlin und spreche Deutsch und Englisch. Wer mag, kann mich sogar im Cosplay buchen.",
-      "image": "media/xia.webp",
+      "image": "media/portrait/xia.webp",
       "alt": "Porträt von Xia",
       "instagram": "https://www.instagram.com/poet.tattoo/",
       "status": "",
@@ -949,7 +959,8 @@
           "w": 1200,
           "h": 1200
         }
-      ]
+      ],
+      "focus": "40% 35%"
     }
   ],
   "faq": [

@@ -53,7 +53,7 @@ p{margin:0 0 1em}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px}
 .card{background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column}
 .card-img{position:relative}
-.card-img img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.card-img img{display:block;width:100%;height:auto;aspect-ratio:3/5;object-fit:cover}
 .status{position:absolute;top:14px;left:14px;background:var(--bg);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px}
 .status-open{color:#9fd3a8}.status-closed{color:#e6b17a}
 .card-body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}

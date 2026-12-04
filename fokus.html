@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Bildausschnitt der Artist-Karten</title>
+<link rel="stylesheet" href="style.css?v=30">
+<style>
+body{padding:32px 20px 80px}.fk-head{max-width:1200px;margin:0 auto 24px}.fk-head p{color:var(--muted);max-width:760px}
+.fk-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.fk-item{background:var(--bg2);border:1px solid var(--line);padding:10px}
+.fk-frame{position:relative;width:100%;aspect-ratio:3/5;overflow:hidden;cursor:grab;touch-action:none;border:1px solid #3a3029}
+.fk-frame.drag{cursor:grabbing}.fk-frame img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.fk-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 82%,rgba(0,0,0,.55))}
+.fk-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px}
+.fk-meta b{font-family:var(--serif);font-size:18px}.fk-meta code{color:var(--gold)}
+.fk-reset{background:none;border:0;color:var(--soft);cursor:pointer;font:inherit;font-size:12px;text-decoration:underline}
+.fk-out{max-width:1200px;margin:28px auto 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.fk-out textarea{flex:1 1 420px;min-height:110px;background:var(--bg2);color:var(--text);border:1px solid var(--line);padding:12px;font:13px/1.5 monospace}
+</style></head><body>
+<div class="fk-head"><p class="kicker">Werkzeug</p><h1>Bildausschnitt der Artist-Karten</h1>
+<p>Zieh jedes Bild mit der Maus (oder dem Finger) nach links, rechts, oben oder unten, bis das Gesicht so sitzt, wie es auf der Karte sein soll. Der Rahmen hat genau das Format der Karten. Die Werte werden in diesem Browser gespeichert; wenn du fertig bist, sag Claude einfach Bescheid oder kopiere den Text unten in den Chat.</p></div>
+<div class="fk-grid" id="fk"></div>
+<div class="fk-out"><textarea id="fk-text" readonly></textarea><button class="btn btn-gold" id="fk-copy" type="button">Werte kopieren</button></div>
+<script>
+var DATA=[{"name": "Eliza", "img": "media/portrait/eliza.webp", "focus": "50% 30%"}, {"name": "Lilia", "img": "media/portrait/lilia.webp", "focus": "50% 50%"}, {"name": "Coco", "img": "media/portrait/coco.webp", "focus": "40% 50%"}, {"name": "Silvia", "img": "media/portrait/silvia.webp", "focus": "45% 30%"}, {"name": "Marlen", "img": "media/portrait/marlen.webp", "focus": "50% 40%"}, {"name": "Bigos Ink", "img": "media/portrait/iza.webp", "focus": "50% 35%"}, {"name": "Andi", "img": "media/portrait/andi.webp", "focus": "60% 50%"}, {"name": "Stefanie", "img": "media/portrait/stefanie.webp", "focus": "45% 40%"}, {"name": "Gabriela", "img": "media/portrait/gabriela.webp", "focus": "60% 30%"}, {"name": "Roxy", "img": "media/portrait/roxy.webp", "focus": "60% 30%"}, {"name": "Xia", "img": "media/portrait/xia.webp", "focus": "40% 35%"}];
+var store={};try{store=JSON.parse(localStorage.getItem('ebenholzFokus')||'{}')}catch(e){}
+var grid=document.getElementById('fk'),out=document.getElementById('fk-text');
+function txt(){out.value=DATA.map(function(d){return d.name+': '+(store[d.name]||d.focus)}).join('\n');try{localStorage.setItem('ebenholzFokus',JSON.stringify(store))}catch(e){}}
+DATA.forEach(function(d){
+  var it=document.createElement('div');it.className='fk-item';
+  it.innerHTML='<div class="fk-frame"><img alt=""></div><div class="fk-meta"><b></b><code></code><button class="fk-reset" type="button">zurücksetzen</button></div>';
+  var fr=it.querySelector('.fk-frame'),im=it.querySelector('img'),code=it.querySelector('code');
+  it.querySelector('b').textContent=d.name;im.src=d.img;
+  var pos=(store[d.name]||d.focus).split(' ').map(parseFloat);
+  function apply(){var v=Math.round(pos[0])+'% '+Math.round(pos[1])+'%';im.style.objectPosition=v;code.textContent=v;store[d.name]=v;txt();}
+  var start=null;
+  fr.addEventListener('pointerdown',function(e){fr.setPointerCapture(e.pointerId);fr.classList.add('drag');start={x:e.clientX,y:e.clientY,p:pos.slice()};});
+  fr.addEventListener('pointermove',function(e){if(!start)return;
+    var r=fr.getBoundingClientRect(),nw=im.naturalWidth||1,nh=im.naturalHeight||1,sc=Math.max(r.width/nw,r.height/nh);
+    var ox=nw*sc-r.width,oy=nh*sc-r.height;
+    if(ox>1)pos[0]=Math.min(100,Math.max(0,start.p[0]-(e.clientX-start.x)/ox*100));
+    if(oy>1)pos[1]=Math.min(100,Math.max(0,start.p[1]-(e.clientY-start.y)/oy*100));
+    apply();});
+  ['pointerup','pointercancel'].forEach(function(t){fr.addEventListener(t,function(){start=null;fr.classList.remove('drag');});});
+  it.querySelector('.fk-reset').addEventListener('click',function(){pos=d.focus.split(' ').map(parseFloat);apply();});
+  grid.appendChild(it);apply();
+});
+document.getElementById('fk-copy').addEventListener('click',function(){out.select();try{navigator.clipboard.writeText(out.value)}catch(e){document.execCommand('copy')}this.textContent='Kopiert';});
+</script></body></html>
