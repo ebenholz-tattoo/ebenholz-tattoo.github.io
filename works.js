@@ -13,6 +13,15 @@
       var ratio = (img.naturalWidth && img.naturalHeight) ? img.naturalHeight / img.naturalWidth : (+img.getAttribute('height') / +img.getAttribute('width'));
       f.style.gridRowEnd = 'span ' + Math.ceil((w * ratio + 10) / row);
     });
+    // Hover-Vergrößerung: am Rand nach innen wachsen, damit nichts abgeschnitten wird
+    var left = grid.getBoundingClientRect().left + parseFloat(cs.paddingLeft);
+    var right = grid.getBoundingClientRect().right - parseFloat(cs.paddingRight);
+    grid.querySelectorAll('figure').forEach(function (f) {
+      var r = f.getBoundingClientRect();
+      var x = r.left - left < 5 ? 'left' : (right - r.right < 5 ? 'right' : 'center');
+      var y = f.offsetTop < 40 ? 'top' : 'center';
+      f.style.transformOrigin = x + ' ' + y;
+    });
   }
 
   function lightbox(d) {
