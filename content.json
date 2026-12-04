@@ -783,7 +783,75 @@
       "alt": "Porträt von Xia",
       "instagram": "https://www.instagram.com/poet.tattoo/",
       "status": "",
-      "placeholder": true
+      "placeholder": true,
+      "works": [
+        {
+          "image": "media/works/xia-01.webp",
+          "alt": "Großes Ornament auf dem Rücken, gestochen von Xia",
+          "w": 640,
+          "h": 1136
+        },
+        {
+          "image": "media/works/xia-02.webp",
+          "alt": "Sterne und Linien am Unterarm, gestochen von Xia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/xia-03.webp",
+          "alt": "Ornament am Unterarm, gestochen von Xia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/xia-04.webp",
+          "alt": "Schmetterling in Rot und Schwarz, gestochen von Xia",
+          "w": 1200,
+          "h": 1485
+        },
+        {
+          "image": "media/works/xia-05.webp",
+          "alt": "Rote Spinnenlilie mit Schmetterling, gestochen von Xia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/xia-06.webp",
+          "alt": "Ornament auf Brust und Schlüsselbein, gestochen von Xia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/xia-07.webp",
+          "alt": "Kreisförmiges Ornament am Rücken, gestochen von Xia",
+          "w": 1200,
+          "h": 1329
+        },
+        {
+          "image": "media/works/xia-08.webp",
+          "alt": "Rotes Ornament am Unterarm, gestochen von Xia",
+          "w": 1200,
+          "h": 1500
+        },
+        {
+          "image": "media/works/xia-09.webp",
+          "alt": "Ornament auf dem Brustbein, gestochen von Xia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/xia-10.webp",
+          "alt": "Rote Blüte mit Linien, gestochen von Xia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/xia-11.webp",
+          "alt": "Blaue Blüte am Handgelenk, gestochen von Xia",
+          "w": 1200,
+          "h": 1200
+        }
+      ]
     }
   ],
   "faq": [
