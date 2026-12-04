@@ -11,6 +11,7 @@
   var wa = document.getElementById('weg-wa');
   var ig = document.getElementById('weg-ig');
   var igText = document.getElementById('weg-ig-text');
+  var waText = document.getElementById('weg-wa-text');
   var mailBtn = document.getElementById('weg-mail');
   var title = document.getElementById('anfrage-title');
 
@@ -21,7 +22,8 @@
     var igUrl = a ? a.ig : D.general.ig;
     var igName = a ? a.ig_name : D.general.ig_name;
     ig.hidden = !igUrl;
-    if (igUrl) { ig.href = igUrl; igText.textContent = 'Schreib ' + igName + ' direkt an'; }
+    if (igUrl) { ig.href = igUrl; igText.textContent = 'Schreib ' + igName + ' direkt an. Das geht am schnellsten, so hast du den direkten Draht ' + (a ? 'zu ' + artist : 'zu uns') + '.'; }
+    waText.textContent = a ? 'Hier landest du bei unserer Shop-WhatsApp und wir connecten euch.' : 'Hier landest du bei unserer Shop-WhatsApp, wir helfen dir weiter.';
     form.hidden = true; ok.hidden = true; err.hidden = true;
     mailBtn.classList.remove('active');
     form.elements.artist.value = a ? artist : '';

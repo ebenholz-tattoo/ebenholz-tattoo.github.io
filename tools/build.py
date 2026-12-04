@@ -64,7 +64,7 @@ def artist_card(a):
           <p class="styles">{e(a["styles"])}</p>
           <p>{e(a["text"])}</p>
           <div class="card-actions">
-            <a class="btn btn-gold js-anfrage" data-artist="{e(a["short"])}" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a>{works_btn}
+            {works_btn}<a class="btn btn-gold js-anfrage" data-artist="{e(a["short"])}" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a>
           </div>
         </div>{works_dialog}
       </article>'''
@@ -98,9 +98,9 @@ ANFRAGE_DIALOG = f"""
   <div class="anfrage-body">
     <p class="muted anfrage-intro">Wie möchtest du uns erreichen?</p>
     <div class="wege">
-      <a class="weg" id="weg-wa" href="{e(wa_link())}" target="_blank" rel="noopener">{WA_ICON}<span><strong>WhatsApp</strong><small>Am schnellsten, der Text ist schon vorbereitet</small></span></a>
-      <button type="button" class="weg" id="weg-mail">{MAIL_ICON}<span><strong>Formular per Mail</strong><small>Kommt bei {e(C["email"])} an</small></span></button>
-      <a class="weg" id="weg-ig" href="{e(ANFRAGE_DATA['general']['ig'])}" target="_blank" rel="noopener">{IG_ICON}<span><strong>Instagram-Nachricht</strong><small id="weg-ig-text">Schreib {e(ig_handle(C["instagram"]))} direkt an</small></span></a>
+      <a class="weg" id="weg-ig" href="{e(ANFRAGE_DATA['general']['ig'])}" target="_blank" rel="noopener">{IG_ICON}<span><strong>Instagram-Nachricht</strong><small id="weg-ig-text">Schreib {e(ig_handle(C["instagram"]))} direkt an. Das geht am schnellsten, so hast du den direkten Draht zu uns.</small></span></a>
+      <a class="weg" id="weg-wa" href="{e(wa_link())}" target="_blank" rel="noopener">{WA_ICON}<span><strong>WhatsApp</strong><small id="weg-wa-text">Hier landest du bei unserer Shop-WhatsApp, wir helfen dir weiter.</small></span></a>
+      <button type="button" class="weg" id="weg-mail">{MAIL_ICON}<span><strong>Formular per Mail</strong><small>Lieber per Mail? Das kommt bei unserem {e(C["email"])} an.</small></span></button>
     </div>
     <form id="anfrage-form" class="anfrage-form" hidden novalidate>
       <div class="f-row">
