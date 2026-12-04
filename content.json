@@ -238,7 +238,81 @@
       "alt": "Porträt von Silvia",
       "instagram": "https://www.instagram.com/lcf.tattoos/",
       "status": "",
-      "placeholder": true
+      "placeholder": true,
+      "works": [
+        {
+          "image": "media/works/silvia-01.webp",
+          "alt": "Eisvogel in Farbe, gestochen von Silvia",
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "image": "media/works/silvia-02.webp",
+          "alt": "Realistisches Porträt am Unterarm, gestochen von Silvia",
+          "w": 900,
+          "h": 1600
+        },
+        {
+          "image": "media/works/silvia-03.webp",
+          "alt": "Zwei Katzen mit Flammen in Farbe, gestochen von Silvia",
+          "w": 900,
+          "h": 1600
+        },
+        {
+          "image": "media/works/silvia-04.webp",
+          "alt": "Dämonen-Porträt mit Siegel am Oberarm, gestochen von Silvia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/silvia-05.webp",
+          "alt": "Schwarz-Grau-Porträt einer Frau, gestochen von Silvia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/silvia-06.webp",
+          "alt": "Drache mit Burg auf der Brust, gestochen von Silvia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/silvia-07.webp",
+          "alt": "Fuchs mit Fliegenpilz in Farbe, gestochen von Silvia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/silvia-08.webp",
+          "alt": "Sleeve mit Frauenporträt und Spielkarte, gestochen von Silvia",
+          "w": 640,
+          "h": 1136
+        },
+        {
+          "image": "media/works/silvia-09.webp",
+          "alt": "Waschbär mit Farnen am Oberarm, gestochen von Silvia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/silvia-10.webp",
+          "alt": "Zwerg in der Schmiede am Oberarm, gestochen von Silvia",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/silvia-11.webp",
+          "alt": "Sleeve mit Cowboy-Figur, gestochen von Silvia",
+          "w": 900,
+          "h": 1600
+        },
+        {
+          "image": "media/works/silvia-12.webp",
+          "alt": "Schlachtszene in Schwarz-Grau, gestochen von Silvia",
+          "w": 720,
+          "h": 1280
+        }
+      ]
     },
     {
       "name": "Marlen / Coppercat Ink",
