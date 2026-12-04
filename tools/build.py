@@ -188,6 +188,7 @@ page = f'''<!doctype html>
     <a href="#studio">Studio</a>
     <a href="#gutschein">Gutschein</a>
     <a href="#faq">FAQ</a>
+    <a href="#anfahrt">Anfahrt</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
   <div class="header-right">
@@ -274,6 +275,49 @@ page = f'''<!doctype html>
     <a class="btn btn-outline" href="mailto:{e(C["email"])}?subject=Guestspot">Guestspot anfragen</a>
   </div>
 </section>
+
+<section id="anfahrt" class="wrap anfahrt">
+  <p class="kicker">So findest du uns</p>
+  <h2>Anfahrt</h2>
+  <div class="anf-grid">
+    <div class="anf-card">
+      <p class="anf-label">Adresse</p>
+      <p class="anf-addr">Ebenholz<br>Sommerfelder Str. 34<br>04299 Leipzig-Stötteritz</p>
+      <p class="anf-stop"><span class="anf-dot" aria-hidden="true"></span>Nächste Haltestelle: <strong>Kolmstraße</strong> · Straßenbahn 4 · Bus 74</p>
+      <div class="anf-btns">
+        <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Ebenholz+Tattoo+Sommerfelder+Stra%C3%9Fe+34+04299+Leipzig" target="_blank" rel="noopener">In Google Maps öffnen</a>
+        <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sommerfelder+Stra%C3%9Fe+34+04299+Leipzig" target="_blank" rel="noopener">Route planen</a>
+      </div>
+    </div>
+    <div class="anf-tabs">
+      <div class="anf-tablist" role="tablist" aria-label="Anreise">
+        <button type="button" role="tab" id="tab-bahn" aria-controls="anf-bahn" aria-selected="true">Bahn</button>
+        <button type="button" role="tab" id="tab-bus" aria-controls="anf-bus" aria-selected="false" tabindex="-1">Bus</button>
+        <button type="button" role="tab" id="tab-auto" aria-controls="anf-auto" aria-selected="false" tabindex="-1">Auto</button>
+      </div>
+      <div class="anf-panel" role="tabpanel" id="anf-bahn" aria-labelledby="tab-bahn">
+        <ol class="anf-steps">
+          <li><strong>Straßenbahn 4</strong> Richtung Stötteritz bis zur Haltestelle <strong>Kolmstraße</strong>.</li>
+          <li><strong>Mit der S-Bahn</strong> (z. B. S1) bis <strong>Leipzig-Stötteritz</strong>, dort in die Straßenbahn 4 Richtung Stötteritz umsteigen und bis <strong>Kolmstraße</strong> fahren.</li>
+          <li>Ab Kolmstraße zu Fuß zur Sommerfelder Str. 34.</li>
+        </ol>
+      </div>
+      <div class="anf-panel" role="tabpanel" id="anf-bus" aria-labelledby="tab-bus" hidden>
+        <ol class="anf-steps">
+          <li><strong>Buslinie 74</strong> bis zur Haltestelle <strong>Kolmstraße</strong>.</li>
+          <li>Ab Kolmstraße zu Fuß zur Sommerfelder Str. 34.</li>
+        </ol>
+      </div>
+      <div class="anf-panel" role="tabpanel" id="anf-auto" aria-labelledby="tab-auto" hidden>
+        <ol class="anf-steps">
+          <li>Ins Navi: <strong>Sommerfelder Str. 34, 04299 Leipzig</strong>.</li>
+          <li><span class="todo">[Parken: wo am besten?]</span></li>
+        </ol>
+      </div>
+      <p class="anf-note">Aktuelle Fahrzeiten findest du bei den <a href="https://www.l.de/" target="_blank" rel="noopener">Leipziger Verkehrsbetrieben</a>.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer id="kontakt" class="site-footer wrap">
@@ -299,6 +343,7 @@ page = f'''<!doctype html>
 </footer>
 {ANFRAGE_DIALOG}
 <script src="works.js?v={V}" defer></script>
+<script src="anfahrt.js?v={V}" defer></script>
 </body>
 </html>
 '''
