@@ -675,7 +675,93 @@
       "alt": "Porträt von Gabriela Gädke",
       "instagram": "https://www.instagram.com/thunderthestorm/",
       "status": "",
-      "placeholder": true
+      "placeholder": true,
+      "works": [
+        {
+          "image": "media/works/gabriela-01.webp",
+          "alt": "Rote Spinnenlilien, von Gabriela Gädke",
+          "w": 1125,
+          "h": 1500
+        },
+        {
+          "image": "media/works/gabriela-02.webp",
+          "alt": "Entwurf mit Blüten, von Gabriela Gädke",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "image": "media/works/gabriela-03.webp",
+          "alt": "Flasche mit Schriftrolle in Farbe, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-04.webp",
+          "alt": "Blumenstrauß mit Pfingstrosen, von Gabriela Gädke",
+          "w": 900,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-05.webp",
+          "alt": "Schere mit Ranken, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-06.webp",
+          "alt": "Lila Blüten am Unterarm, von Gabriela Gädke",
+          "w": 1125,
+          "h": 1316
+        },
+        {
+          "image": "media/works/gabriela-07.webp",
+          "alt": "Iris mit Blüten, von Gabriela Gädke",
+          "w": 1125,
+          "h": 1500
+        },
+        {
+          "image": "media/works/gabriela-08.webp",
+          "alt": "Schmetterling mit Blüte, von Gabriela Gädke",
+          "w": 1125,
+          "h": 1275
+        },
+        {
+          "image": "media/works/gabriela-09.webp",
+          "alt": "Beeren und Blüten, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-10.webp",
+          "alt": "Lila Blüte mit Blättern, von Gabriela Gädke",
+          "w": 720,
+          "h": 960
+        },
+        {
+          "image": "media/works/gabriela-11.webp",
+          "alt": "Zitronen mit Gänseblümchen, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-12.webp",
+          "alt": "Brombeeren und Blüten, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-13.webp",
+          "alt": "Käfer in Schwarz-Grau, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-14.webp",
+          "alt": "Rote Blüte am Arm, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        }
+      ]
     },
     {
       "name": "Roxy",
