@@ -402,7 +402,87 @@
       "alt": "Porträt von Iza (Bigos Ink)",
       "instagram": "https://www.instagram.com/bigos_ink/",
       "status": "",
-      "placeholder": true
+      "placeholder": true,
+      "works": [
+        {
+          "image": "media/works/iza-01.webp",
+          "alt": "Figur mit Hörnern und Messer, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1201
+        },
+        {
+          "image": "media/works/iza-02.webp",
+          "alt": "Figur mit Pyramide am Knie, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1453
+        },
+        {
+          "image": "media/works/iza-03.webp",
+          "alt": "Fuchs mit roter Linie, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1319
+        },
+        {
+          "image": "media/works/iza-04.webp",
+          "alt": "Apfel mit rotem Stern, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "image": "media/works/iza-05.webp",
+          "alt": "Schnecke am Unterarm, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/iza-06.webp",
+          "alt": "Regenbogen-Raupe, gestochen von Iza (Bigos Ink)",
+          "w": 640,
+          "h": 1136
+        },
+        {
+          "image": "media/works/iza-07.webp",
+          "alt": "Zwei Figuren mit Schriftzug Take care of each other, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "image": "media/works/iza-08.webp",
+          "alt": "Wolf auf dem Rücken, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1500
+        },
+        {
+          "image": "media/works/iza-09.webp",
+          "alt": "Erdbeeren auf den Schlüsselbeinen, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 819
+        },
+        {
+          "image": "media/works/iza-10.webp",
+          "alt": "Libelle mit Dolch auf dem Rücken, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/iza-11.webp",
+          "alt": "Kleine Figur mit Hut, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1273
+        },
+        {
+          "image": "media/works/iza-12.webp",
+          "alt": "Rote Schafe mit Sternen, gestochen von Iza (Bigos Ink)",
+          "w": 640,
+          "h": 1136
+        },
+        {
+          "image": "media/works/iza-13.webp",
+          "alt": "Vogel am Unterarm, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1200
+        }
+      ]
     },
     {
       "name": "Andi",
