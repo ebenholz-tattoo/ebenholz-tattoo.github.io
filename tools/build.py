@@ -36,6 +36,20 @@ def ig_handle(url):
     return "@" + url.rstrip("/").split("/")[-1]
 
 
+
+REEL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 8.5h18M8 3l3 5.5M14 3l3 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 11.5v6l5-3z" fill="currentColor"/></svg>'
+
+
+def insta_tile(p):
+    if p.get("video"):
+        media = (f'<video muted loop playsinline preload="none" poster="{e(p["image"])}" aria-hidden="true">'
+                 f'<source src="{e(p["video"])}" type="video/mp4"></video>'
+                 f'<span class="insta-reel" aria-hidden="true">{REEL_ICON}</span>')
+    else:
+        media = f'<img src="{e(p["image"])}" alt="{e(p["alt"])}" loading="lazy" width="389" height="389">'
+    return (f'<a class="insta-tile{" is-video" if p.get("video") else ""}" href="{e(p["url"])}" target="_blank" rel="noopener" '
+            f'aria-label="Instagram-Beitrag: {e(p["alt"])}">{media}<span class="insta-tile-ig" aria-hidden="true">{IG_ICON}</span></a>')
+
 def artist_card(a):
     status = ""
     if a.get("status"):
@@ -251,7 +265,7 @@ page = f'''<!doctype html>
     </div>
     <a class="ig-follow" href="{e(C["instagram"])}" target="_blank" rel="noopener"><span class="ig-follow-icon">{IG_ICON}</span><span class="ig-follow-text"><strong>Folgen</strong><span>{e(ig_handle(C["instagram"]))}</span></span></a>
   </div>
-  <div class="insta-grid">{"".join(f'<a class="insta-tile" href="{e(p["url"])}" target="_blank" rel="noopener" aria-label="Instagram-Beitrag: {e(p["alt"])}"><img src="{e(p["image"])}" alt="{e(p["alt"])}" loading="lazy" width="389" height="389"><span class="insta-tile-ig" aria-hidden="true">{IG_ICON}</span></a>' for p in C.get("instagram_feed", []))}</div>
+  <div class="insta-grid">{"".join(insta_tile(p) for p in C.get("instagram_feed", []))}</div>
 </section>
 
 <section id="studio" class="split wrap">
@@ -369,6 +383,7 @@ page = f'''<!doctype html>
 <script src="works.js?v={V}" defer></script>
 <script src="anfahrt.js?v={V}" defer></script>
 <script src="impressionen.js?v={V}" defer></script>
+<script src="feed.js?v={V}" defer></script>
 </body>
 </html>
 '''
