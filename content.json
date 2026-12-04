@@ -572,7 +572,99 @@
       "alt": "Porträt von Stefanie Schreiter",
       "instagram": "https://www.instagram.com/stefanie_schreiter/",
       "status": "",
-      "placeholder": true
+      "placeholder": true,
+      "works": [
+        {
+          "image": "media/works/stefanie-01.webp",
+          "alt": "Drache mit Schriftzug GRL, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1588
+        },
+        {
+          "image": "media/works/stefanie-02.webp",
+          "alt": "Pin-up im Weltraumanzug, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1384
+        },
+        {
+          "image": "media/works/stefanie-03.webp",
+          "alt": "Koi mit Herz, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1328
+        },
+        {
+          "image": "media/works/stefanie-04.webp",
+          "alt": "Katze mit Schleife und Schriftzug Love Letter, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1210
+        },
+        {
+          "image": "media/works/stefanie-05.webp",
+          "alt": "Pin-up mit Piratenhut, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1189
+        },
+        {
+          "image": "media/works/stefanie-06.webp",
+          "alt": "Greif in Farbe, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1218
+        },
+        {
+          "image": "media/works/stefanie-07.webp",
+          "alt": "Morgenstern mit Kette, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/stefanie-08.webp",
+          "alt": "Frau mit Hasenohren, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1358
+        },
+        {
+          "image": "media/works/stefanie-09.webp",
+          "alt": "Panther mit Totenköpfen, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1143
+        },
+        {
+          "image": "media/works/stefanie-10.webp",
+          "alt": "Pin-up im roten Kleid, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1584
+        },
+        {
+          "image": "media/works/stefanie-11.webp",
+          "alt": "Rote Pfingstrose, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1584
+        },
+        {
+          "image": "media/works/stefanie-12.webp",
+          "alt": "Schwalbe in Schwarz, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1488
+        },
+        {
+          "image": "media/works/stefanie-13.webp",
+          "alt": "Meerjungfrau in Schwarz, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1411
+        },
+        {
+          "image": "media/works/stefanie-14.webp",
+          "alt": "Frau mit Fledermausflügeln, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1463
+        },
+        {
+          "image": "media/works/stefanie-15.webp",
+          "alt": "Katze mit Schleife, Traditional-Tattoo von Stefanie Schreiter",
+          "w": 1200,
+          "h": 1100
+        }
+      ]
     },
     {
       "name": "Gabriela Gädke",
