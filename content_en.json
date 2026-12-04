@@ -1,0 +1,31 @@
+{
+  "_hinweis": "Englische Texte. Was hier fehlt, kommt aus content.json. Artist-Texte über den Kurznamen (short).",
+  "anfrage_text": "Hi Ebenholz! I'm interested in a tattoo{bei}.\n\nDesign idea:\nPlacement:\nSize (approx. cm):\nColour or black & grey:\nMy first tattoo? (yes/no)",
+  "anfrage_text_guest": "Hi Ebenholz! I'm interested in a tattoo by {name} (guest artist). When is she visiting you next?\n\nDesign idea:\nPlacement:\nSize (approx. cm):\nColour or black & grey:\nMy first tattoo? (yes/no)",
+  "anfrage_bei": " with {artist}",
+  "google_note": "on Google · more than 80 reviews",
+  "gutschein_text": "€50, 100, 150, 200 or 300. No expiry date, valid with all our artists. The voucher arrives straight away by email. Want it as a printed card by post as well? Send us your address after buying, via WhatsApp or to info@ebenholz.shop. With PayPal you choose the amount yourself, and we send you the voucher once the payment has arrived.",
+  "artists": {
+    "Eliza": {"text": "The individuality of every single piece is at the heart of my work. Every design is drawn exclusively for you after we talk it through, and brought onto your skin in sessions we plan together."},
+    "Lilia": {"text": "What matters most in my work is the individuality of every design and a respectful relationship of trust between you and me."},
+    "Coco": {"text": "Fine lines, floral motifs and abstract shapes are my thing, from a tiny rubber duck to an ornament across half your back. Message me with your idea and we'll turn it into a design that really suits you."},
+    "Silvia": {"text": "I tattoo realism: portraits of people and animals, fantasy scenes and anything that comes alive through light, shadow and depth. Feel free to send me a photo of your loved one, human or pet, and we'll turn it into your tattoo."},
+    "Marlen": {"text": "I love fantasy, magic and little enchanted creatures, which is why my tattoos are playful, delicate and a little bit witchy. I work with vegan inks, and you'll find everything about appointments in my booking post on Instagram."},
+    "Bigos Ink": {"text": "My tattoos are illustrative, bold and often come with a wink, from little characters to animals with personality. I work vegan and speak German, English and Polish. Just ask me about my current flash designs."},
+    "Andi": {"text": "I'm a tattoo artist and illustrator, and I draw my designs with clean lines and small details: animals, mythical creatures and characters, often with a few stars added. You'll find my designs and open dates on Instagram."},
+    "Stefanie": {"text": "I tattoo traditional: bold lines, rich colours and classic motifs like pin-ups, panthers, daggers and flowers. Many of my designs are up as wanna-dos and in my flash book on Instagram."},
+    "Gabriela": {"text": "I tattoo botanicals in bold colours: flowers, fruit and small animals, with fine detail. I now live in Italy and work in Bergamo and Milan, but I come back to Ebenholz regularly. Find out on Instagram or at the studio when I'm next in Leipzig."},
+    "Roxy": {"text": "I work with fine lines and lots of tiny dots, creating delicate plants, symbols and sometimes a cat or three monkeys. Besides Ebenholz, I'm a regular guest artist in Berlin."},
+    "Xia": {"text": "My tattoos are flowing ornaments with sharp edges, all in black or with red and blue accents. I work in Leipzig and Berlin and speak German and English. If you like, you can even book me in cosplay."}
+  },
+  "faq": [
+    {"q": "How do I request a tattoo?", "a": "The quickest way is WhatsApp: click “Request” on your artist's card. Tell us where the tattoo should go, roughly how big it will be, whether it's colour or black & grey and whether it's your first. We'll get back to you and arrange a consultation."},
+    {"q": "How long do I wait for an appointment?", "a": "That depends on the project and the artist. A small design is often quicker than a large project with half-day or full-day sessions. Expect two to six months."},
+    {"q": "Do you take a deposit?", "a": "Yes. If you cancel in good time, you get it back. If your artist has already drawn a design or you don't show up for your appointment, we keep it. If you reschedule in good time, the deposit carries over to the new date."},
+    {"q": "Do you tattoo under 18s?", "a": "No. We only tattoo adults, not even with parental consent."},
+    {"q": "Can I bring someone along?", "a": "We're an open atelier and want everyone to have a calm, private tattoo experience. That's why we ask you to come to your consultation and appointment on your own. Talk to us if you need someone with you and we'll find a solution."},
+    {"q": "How much does a tattoo cost?", "a": "That depends on the artist, the size and the amount of work. You'll get a price after your consultation."},
+    {"q": "How do I look after my fresh tattoo?", "a": "Your artist will explain exactly how to care for your tattoo after your appointment. [Ebenholz aftercare guide to follow]"},
+    {"q": "How long is a voucher valid?", "a": "Our tattoo vouchers can be redeemed without any time limit."}
+  ]
+}

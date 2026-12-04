@@ -4,6 +4,7 @@
   var dataEl = document.getElementById('anfrage-data');
   if (!dlg || !dlg.showModal || !dataEl) return; // ohne Dialog-Support bleibt der WhatsApp-Link
   var D = JSON.parse(dataEl.textContent);
+  var EN = document.documentElement.lang === 'en';
   var form = document.getElementById('anfrage-form');
   var ok = document.getElementById('anfrage-ok');
   var err = document.getElementById('anfrage-error');
@@ -17,15 +18,15 @@
 
   function open(artist) {
     var a = artist && D.artists[artist];
-    title.textContent = a ? 'Anfrage an ' + artist : 'Anfrage ans Ebenholz';
+    title.textContent = a ? (EN ? 'Your request to ' : 'Anfrage an ') + artist : (EN ? 'Your request to Ebenholz' : 'Anfrage ans Ebenholz');
     wa.href = a ? a.wa : D.general.wa;
     var igUrl = a ? a.ig : D.general.ig;
     var igName = a ? a.ig_name : D.general.ig_name;
     ig.hidden = !igUrl;
-    if (igUrl) { ig.href = igUrl; igText.textContent = 'Schreib ' + igName + ' direkt an. Das geht am schnellsten, so hast du den direkten Draht ' + (a ? 'zu ' + artist : 'zu uns') + '.'; }
+    if (igUrl) { ig.href = igUrl; igText.textContent = EN ? 'Message ' + igName + ' directly. It\'s the quickest way and puts you in direct touch with ' + (a ? artist : 'us') + '.' : 'Schreib ' + igName + ' direkt an. Das geht am schnellsten, so hast du den direkten Draht ' + (a ? 'zu ' + artist : 'zu uns') + '.'; }
     // Reihenfolge: bei Artist-Anfrage Instagram zuerst, bei allgemeiner Anfrage WhatsApp zuerst
     if (a) wa.parentNode.insertBefore(ig, wa); else wa.parentNode.insertBefore(wa, ig);
-    waText.textContent = a ? 'Hier landest du bei unserer Shop-WhatsApp und wir connecten euch.' : 'Hier landest du bei unserer Shop-WhatsApp, wir helfen dir weiter.';
+    waText.textContent = EN ? (a ? 'This takes you to our studio WhatsApp and we\'ll connect you.' : 'This takes you to our studio WhatsApp, and we\'ll help you from there.') : (a ? 'Hier landest du bei unserer Shop-WhatsApp und wir connecten euch.' : 'Hier landest du bei unserer Shop-WhatsApp, wir helfen dir weiter.');
     form.hidden = true; ok.hidden = true; err.hidden = true;
     mailBtn.classList.remove('active');
     form.elements.artist.value = a ? artist : '';
@@ -65,17 +66,17 @@
     var f = form.elements;
     err.hidden = true;
     if (!form.checkValidity()) {
-      err.textContent = 'Bitte fülle Name, eine gültige E-Mail-Adresse und deine Motiv-Idee aus.';
+      err.textContent = EN ? 'Please fill in your name, a valid email address and your design idea.' : 'Bitte fülle Name, eine gültige E-Mail-Adresse und deine Motiv-Idee aus.';
       err.hidden = false;
       return;
     }
     if (f.botcheck.checked) return;
-    var subject = 'Tattoo-Anfrage' + (f.artist.value ? ' an ' + f.artist.value : '') + ' – ' + f.name.value;
+    var subject = (EN ? '[EN] Tattoo-Anfrage' : 'Tattoo-Anfrage') + (f.artist.value ? ' an ' + f.artist.value : '') + ' – ' + f.name.value;
     if (!D.key) { // noch kein Versanddienst eingerichtet: Mailprogramm öffnen
       location.href = 'mailto:' + D.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text(f));
       return;
     }
-    send.disabled = true; send.textContent = 'Wird gesendet …';
+    send.disabled = true; send.textContent = EN ? 'Sending …' : 'Wird gesendet …';
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -87,8 +88,8 @@
       if (!r.success) throw new Error(r.message || 'Fehler');
       form.hidden = true; form.reset(); ok.hidden = false;
     }).catch(function () {
-      err.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte per WhatsApp oder an ' + D.email + '.';
+      err.textContent = (EN ? 'Sorry, that didn\'t work. Please message us on WhatsApp or write to ' : 'Das hat leider nicht geklappt. Schreib uns bitte per WhatsApp oder an ') + D.email + '.';
       err.hidden = false;
-    }).then(function () { send.disabled = false; send.textContent = 'Anfrage absenden'; });
+    }).then(function () { send.disabled = false; send.textContent = EN ? 'Send request' : 'Anfrage absenden'; });
   });
 })();

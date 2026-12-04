@@ -272,3 +272,17 @@ p{margin:0 0 1em}
 @media (max-width:720px){.imp-track{aspect-ratio:4/3}.impressionen{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){.imp-slide,.imp-slide img{transition:none;transform:none}}
 .hero .actions .btn{padding-left:12px;padding-right:12px;white-space:nowrap}
+/* Sprachumschalter */
+.lang-switch{display:flex;border:1px solid #3a3029;border-radius:999px;padding:3px;gap:2px}
+.lang-switch a{font-size:12px;letter-spacing:.1em;padding:6px 10px;border-radius:999px;color:var(--muted);text-decoration:none;line-height:1}
+.lang-switch a:hover{color:var(--text)}
+.lang-switch a[aria-current="true"]{background:var(--gold);color:var(--bg);font-weight:600}
+/* Google-Bewertung über den FAQ */
+.g-wrap{display:flex;justify-content:center;margin-bottom:48px}
+.g-wrap .g-badge{width:100%;max-width:460px}
+/* Kopfzeile mit Sprachumschalter kompakt halten */
+.site-header nav{gap:8px 22px}
+@media (max-width:1560px){.ig-pill{padding:8px 11px}.ig-pill-handle{display:none}}
+@media (max-width:1180px){.site-header nav{gap:8px 16px;font-size:13px}}
+@media (max-width:720px){.header-right .ig-pill{display:none}.lang-switch a{padding:6px 8px}}
+@media (max-width:1180px){.site-header nav{order:3;width:100%;justify-content:center}}

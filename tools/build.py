@@ -1,9 +1,19 @@
 #!/usr/bin/env python3
 """Baut index.html aus content.json. Aufruf: python3 tools/build.py (im Repo-Ordner)."""
-import json, html, re, urllib.parse, pathlib
+import json, html, re, sys, urllib.parse, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
+LANG = sys.argv[1] if len(sys.argv) > 1 else "de"
+if LANG == "en":
+    _en = json.loads((ROOT / "content_en.json").read_text(encoding="utf-8"))
+    for _k in ("anfrage_text", "anfrage_text_guest", "google_note", "faq"):
+        if _k in _en:
+            C[_k] = _en[_k]
+    if "gutschein_text" in _en:
+        C["gutschein"]["text"] = _en["gutschein_text"]
+    for _a in C["artists"]:
+        _a.update(_en.get("artists", {}).get(_a["short"], {}))
 V = (ROOT / "tools" / "version.txt").read_text().strip() if (ROOT / "tools" / "version.txt").exists() else "1"
 e = lambda s: html.escape(s or "", quote=True)
 
@@ -14,7 +24,7 @@ def wa_link(artist=None, guest=False):
     if guest and C.get("anfrage_text_guest"):
         text = C["anfrage_text_guest"].replace("{name}", artist)
     else:
-        bei = f" bei {artist}" if artist else ""
+        bei = ((" with " if LANG == "en" else " bei ") + artist) if artist else ""
         text = C["anfrage_text"].replace("{bei}", bei)
     return f"https://wa.me/{C['whatsapp']}?text={urllib.parse.quote(text)}"
 
@@ -159,17 +169,19 @@ schema = {
 }
 
 page = f'''<!doctype html>
-<html lang="de">
+<html lang="{LANG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ebenholz – Tattoo Atelier in Leipzig-Stötteritz</title>
 <meta name="description" content="Ebenholz – Atelier und Tattookunst in Leipzig-Stötteritz. Blackwork, Dark Art, Neo-Traditional, Fineline und mehr. Individuelle Motive, Anfrage per WhatsApp, Gutscheine online.">
 {robots}
-<link rel="canonical" href="https://ebenholz.shop/">
+<link rel="canonical" href="https://ebenholz.shop/{"en/" if LANG == "en" else ""}">
+<link rel="alternate" hreflang="de" href="https://ebenholz.shop/">
+<link rel="alternate" hreflang="en" href="https://ebenholz.shop/en/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ebenholz – Tattoo Atelier in Leipzig">
-<meta property="og:description" content="Ein Studio, in dem du sein kannst, wie du bist.">
+<meta property="og:description" content="Willkommen im Ebenholz. Hier kannst du sein, wie du bist.">
 <meta property="og:image" content="https://ebenholz.shop/media/og.jpg">
 <meta property="og:url" content="https://ebenholz.shop/">
 <meta name="theme-color" content="#0e0c0b">
@@ -193,6 +205,7 @@ page = f'''<!doctype html>
     <a href="#kontakt">Kontakt</a>
   </nav>
   <div class="header-right">
+    <div class="lang-switch" role="group" aria-label="Sprache / Language"><a href="{"../" if LANG == "en" else "./"}" lang="de" hreflang="de"{' aria-current="true"' if LANG == "de" else ""}>DE</a><a href="{"./" if LANG == "en" else "en/"}" lang="en" hreflang="en"{' aria-current="true"' if LANG == "en" else ""}>EN</a></div>
     <a class="ig-pill" href="{e(C["instagram"])}" target="_blank" rel="noopener" aria-label="Ebenholz auf Instagram: {e(ig_handle(C["instagram"]))}">{IG_ICON}<span class="ig-pill-handle">{e(ig_handle(C["instagram"]))}</span></a>
     <a class="btn btn-gold header-cta js-anfrage" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
   </div>
@@ -211,11 +224,6 @@ page = f'''<!doctype html>
     <a class="ig-hero" href="{e(C["instagram"])}" target="_blank" rel="noopener">
       <span class="ig-hero-icon">{IG_ICON}</span>
       <span class="ig-hero-text"><span class="ig-hero-title">Folge uns auf Instagram</span><span class="ig-hero-sub">{e(ig_handle(C["instagram"]))} · neue Arbeiten aus dem Atelier</span></span>
-    </a>
-    <a class="g-badge" href="{e(C["google_reviews_url"])}" target="_blank" rel="noopener" aria-label="Unsere Bewertungen auf Google ansehen">
-      <span class="g-score">{e(C["google_score"])}</span>
-      <span class="g-text"><span class="g-stars" aria-hidden="true">{STARS}</span><span class="g-sub">{e(C["google_note"])}</span></span>
-      <span class="g-arrow" aria-hidden="true">&#8599;</span>
     </a>
   </div>
   <div class="hero-img"><img src="media/eingang.webp" alt="Eingangsbereich des Ateliers mit Chesterfield-Sofas und Bilderwand" width="1024" height="576" fetchpriority="high"></div>
@@ -272,6 +280,13 @@ page = f'''<!doctype html>
 </section>
 
 <section id="faq" class="wrap narrow">
+  <div class="g-wrap">
+    <a class="g-badge" href="{e(C["google_reviews_url"])}" target="_blank" rel="noopener" aria-label="Unsere Bewertungen auf Google ansehen">
+      <span class="g-score">{e(C["google_score"])}</span>
+      <span class="g-text"><span class="g-stars" aria-hidden="true">{STARS}</span><span class="g-sub">{e(C["google_note"])}</span></span>
+      <span class="g-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
   <h2 class="center">Häufige Fragen</h2>
   <div class="faq">{"".join(faq_item(f) for f in C["faq"])}
   </div>
@@ -357,8 +372,22 @@ page = f'''<!doctype html>
 </body>
 </html>
 '''
+if LANG == "en":
+    sys.path.insert(0, str(ROOT / "tools"))
+    from i18n_en import translate
+    page, _missing = translate(page)
+    for _a in ("src", "href", "srcset"):
+        page = re.sub(_a + r'="(?!https?:|mailto:|tel:|#|\.\./|\./|data:|//)', _a + '="../', page)
+    page = re.sub(r'(srcset="[^"]*)', lambda m: re.sub(r', (media/)', r', ../\1', m.group(1)), page)
+    page = page.replace('og:url" content="https://ebenholz.shop/"', 'og:url" content="https://ebenholz.shop/en/"')
+    (ROOT / "en").mkdir(exist_ok=True)
+    (ROOT / "en" / "index.html").write_text(page, encoding="utf-8")
+    print("en/index.html gebaut" + (", NICHT übersetzt gefunden: " + str(_missing) if _missing else ""))
+    sys.exit(0)
 (ROOT / "index.html").write_text(page, encoding="utf-8")
 print("index.html gebaut, Version", V)
+import subprocess
+subprocess.run([sys.executable, __file__, "en"], check=True)
 
 
 # ---------- Fokus-Werkzeug (nicht verlinkt, noindex) ----------

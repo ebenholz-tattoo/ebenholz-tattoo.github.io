@@ -29,8 +29,9 @@
     if (!imgs.length) return null;
     var lb = document.createElement('div');
     lb.className = 'wlb';
-    lb.innerHTML = '<img alt=""><button type="button" class="x" aria-label="Schließen">&times;</button>' +
-      '<button type="button" class="p" aria-label="Vorheriges Bild">&#8249;</button><button type="button" class="n" aria-label="Nächstes Bild">&#8250;</button><p class="cnt"></p>';
+    var EN = document.documentElement.lang === 'en';
+    lb.innerHTML = '<img alt=""><button type="button" class="x" aria-label="' + (EN ? 'Close' : 'Schließen') + '">&times;</button>' +
+      '<button type="button" class="p" aria-label="' + (EN ? 'Previous image' : 'Vorheriges Bild') + '">&#8249;</button><button type="button" class="n" aria-label="' + (EN ? 'Next image' : 'Nächstes Bild') + '">&#8250;</button><p class="cnt"></p>';
     d.appendChild(lb);
     var big = lb.querySelector('img'), cnt = lb.querySelector('.cnt'), cur = 0;
     function show(i) { cur = (i + imgs.length) % imgs.length; big.src = imgs[cur].src; big.alt = imgs[cur].alt; cnt.textContent = (cur + 1) + ' / ' + imgs.length; lb.classList.add('on'); }
