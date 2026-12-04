@@ -323,7 +323,75 @@
       "alt": "Porträt von Marlen (Coppercat Ink) im Wald",
       "instagram": "https://www.instagram.com/coppercatink/",
       "status": "",
-      "placeholder": true
+      "placeholder": true,
+      "works": [
+        {
+          "image": "media/works/marlen-01.webp",
+          "alt": "Ranke mit Schmetterling und Würfel am Unterarm, gestochen von Marlen (Coppercat Ink)",
+          "w": 720,
+          "h": 960
+        },
+        {
+          "image": "media/works/marlen-02.webp",
+          "alt": "Katze auf der Mondsichel, gestochen von Marlen (Coppercat Ink)",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/marlen-03.webp",
+          "alt": "Große Flügel auf dem Rücken, gestochen von Marlen (Coppercat Ink)",
+          "w": 1200,
+          "h": 1599
+        },
+        {
+          "image": "media/works/marlen-04.webp",
+          "alt": "Kleines Gespenster-Wesen am Oberarm, gestochen von Marlen (Coppercat Ink)",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/marlen-05.webp",
+          "alt": "Trankflasche zwischen Blüten, gestochen von Marlen (Coppercat Ink)",
+          "w": 1200,
+          "h": 1599
+        },
+        {
+          "image": "media/works/marlen-06.webp",
+          "alt": "Figur mit Flügeln im Mantel, gestochen von Marlen (Coppercat Ink)",
+          "w": 1200,
+          "h": 1368
+        },
+        {
+          "image": "media/works/marlen-07.webp",
+          "alt": "Pilz-Wesen am Unterarm, gestochen von Marlen (Coppercat Ink)",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/marlen-08.webp",
+          "alt": "Hase in feinen Linien, gestochen von Marlen (Coppercat Ink)",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/marlen-09.webp",
+          "alt": "Mond und Motte in Blackwork, gestochen von Marlen (Coppercat Ink)",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/marlen-10.webp",
+          "alt": "Mondsichel und Augen mit Rauch, gestochen von Marlen (Coppercat Ink)",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/marlen-11.webp",
+          "alt": "Kleine Schildkröte, gestochen von Marlen (Coppercat Ink)",
+          "w": 1200,
+          "h": 1600
+        }
+      ]
     },
     {
       "name": "Bigos Ink",
