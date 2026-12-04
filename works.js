@@ -19,7 +19,7 @@
     grid.querySelectorAll('figure').forEach(function (f) {
       var r = f.getBoundingClientRect();
       var x = r.left - left < 5 ? 'left' : (right - r.right < 5 ? 'right' : 'center');
-      var y = f.offsetTop < 40 ? 'top' : 'center';
+      var y = r.top - grid.getBoundingClientRect().top - parseFloat(cs.paddingTop) < 5 ? 'top' : 'center';
       f.style.transformOrigin = x + ' ' + y;
     });
   }
