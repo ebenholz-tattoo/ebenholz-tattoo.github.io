@@ -23,6 +23,8 @@
     var igName = a ? a.ig_name : D.general.ig_name;
     ig.hidden = !igUrl;
     if (igUrl) { ig.href = igUrl; igText.textContent = 'Schreib ' + igName + ' direkt an. Das geht am schnellsten, so hast du den direkten Draht ' + (a ? 'zu ' + artist : 'zu uns') + '.'; }
+    // Reihenfolge: bei Artist-Anfrage Instagram zuerst, bei allgemeiner Anfrage WhatsApp zuerst
+    if (a) wa.parentNode.insertBefore(ig, wa); else wa.parentNode.insertBefore(wa, ig);
     waText.textContent = a ? 'Hier landest du bei unserer Shop-WhatsApp und wir connecten euch.' : 'Hier landest du bei unserer Shop-WhatsApp, wir helfen dir weiter.';
     form.hidden = true; ok.hidden = true; err.hidden = true;
     mailBtn.classList.remove('active');
