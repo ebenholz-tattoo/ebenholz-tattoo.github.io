@@ -169,7 +169,7 @@
       "styles": "Fineline · Floral · Abstract",
       "text": "Feine Linien, florale Motive und abstrakte Formen sind mein Ding, von der kleinen Quietscheente bis zum Ornament über den halben Rücken. Schreib mir mit deiner Idee, dann zeichnen wir gemeinsam ein Motiv daraus, das wirklich zu dir passt.",
       "image": "media/portrait/coco.webp",
-      "alt": "Coco beim Tätowieren",
+      "alt": "Porträt von Coco in Schwarz-Weiß",
       "instagram": "https://www.instagram.com/noirstreets/",
       "status": "",
       "placeholder": true,
@@ -229,7 +229,7 @@
           "h": 1500
         }
       ],
-      "focus": "27% 50%"
+      "focus": "50% 20%"
     },
     {
       "name": "Silvia",
@@ -401,13 +401,43 @@
       "name": "Bigos Ink",
       "short": "Bigos Ink",
       "styles": "Illustrative",
-      "text": "Meine Tattoos sind illustrativ, kräftig und haben oft ein Augenzwinkern, von kleinen Figuren bis zu Tieren mit Charakter. Ich arbeite vegan und spreche Deutsch, Englisch und Polnisch. Frag mich gern nach meinen aktuellen Flash-Motiven.",
+      "text": "Mein Stil ist illustrativ und ich tätowiere am liebsten Tiere, Menschen oder auch Florales. Meistens arbeite ich schwarz-weiß, bringe aber gern auch mal Farbakzente in meine Tattoos.",
       "image": "media/portrait/iza.webp",
       "alt": "Porträt von Iza (Bigos Ink)",
       "instagram": "https://www.instagram.com/bigos_ink/",
       "status": "",
       "placeholder": true,
       "works": [
+        {
+          "image": "media/works/iza-neu-01.webp",
+          "alt": "Hase mit Flügeln und mehreren Augen, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "image": "media/works/iza-neu-02.webp",
+          "alt": "Drei Wolfsköpfe mit Stachelhalsband, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1415
+        },
+        {
+          "image": "media/works/iza-neu-03.webp",
+          "alt": "Opossum auf einem Regenbogen mit Discokugel, gestochen von Iza (Bigos Ink)",
+          "w": 540,
+          "h": 960
+        },
+        {
+          "image": "media/works/iza-03.webp",
+          "alt": "Fuchs mit roter Linie, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1319
+        },
+        {
+          "image": "media/works/iza-08.webp",
+          "alt": "Wolf auf dem Rücken, gestochen von Iza (Bigos Ink)",
+          "w": 1200,
+          "h": 1500
+        },
         {
           "image": "media/works/iza-01.webp",
           "alt": "Figur mit Hörnern und Messer, gestochen von Iza (Bigos Ink)",
@@ -419,12 +449,6 @@
           "alt": "Figur mit Pyramide am Knie, gestochen von Iza (Bigos Ink)",
           "w": 1200,
           "h": 1453
-        },
-        {
-          "image": "media/works/iza-03.webp",
-          "alt": "Fuchs mit roter Linie, gestochen von Iza (Bigos Ink)",
-          "w": 1200,
-          "h": 1319
         },
         {
           "image": "media/works/iza-04.webp",
@@ -449,12 +473,6 @@
           "alt": "Zwei Figuren mit Schriftzug Take care of each other, gestochen von Iza (Bigos Ink)",
           "w": 1200,
           "h": 1200
-        },
-        {
-          "image": "media/works/iza-08.webp",
-          "alt": "Wolf auf dem Rücken, gestochen von Iza (Bigos Ink)",
-          "w": 1200,
-          "h": 1500
         },
         {
           "image": "media/works/iza-09.webp",
