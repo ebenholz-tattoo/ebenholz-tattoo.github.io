@@ -119,6 +119,39 @@ def artist_card(a):
       </article>'''
 
 
+def strip_order(items):
+    """Filmstreifen mischen: jede Gruppe (tag: arbeit, atelier, detail, halloween …) wird gleichmäßig
+    über den ganzen Streifen verteilt, nie zwei gleiche nebeneinander – auch nicht vom Ende zurück zum Anfang.
+    Neue Bilder einfach mit passendem tag in content.json -> impressionen eintragen."""
+    from collections import defaultdict
+    groups = defaultdict(list)
+    for x in items:
+        groups[x.get("tag", "sonst")].append(x)
+    keyed = []
+    for gi, (t, g) in enumerate(sorted(groups.items())):
+        n = len(g)
+        for i, x in enumerate(g):
+            keyed.append(((i + 0.5) / n + gi * 0.013, x))
+    out = [x for _, x in sorted(keyed, key=lambda k: k[0])]
+    tag = lambda x: x.get("tag", "sonst")
+    n = len(out)
+    for _ in range(3 * n):  # Nachbarn mit gleichem Tag durch Tauschen auflösen (ringförmig)
+        bad = [i for i in range(n) if n > 1 and tag(out[i]) == tag(out[(i + 1) % n])]
+        if not bad:
+            break
+        i = (bad[0] + 1) % n
+        for j in range(n):
+            if j in (i, (i - 1) % n, (i + 1) % n):
+                continue
+            ok = lambda a, b: tag(out[a]) != tag(out[b])
+            out[i], out[j] = out[j], out[i]
+            if all(ok(k, (k + 1) % n) for k in {(i - 1) % n, i, (j - 1) % n, j}):
+                break
+            out[i], out[j] = out[j], out[i]
+    return out
+
+STRIP = strip_order(C.get("impressionen", []))
+
 def imp_slide(i, x):
     lazy = "" if i == 0 else 'loading="lazy" '
     if x.get("pair"):
@@ -339,7 +372,7 @@ page = f'''<!doctype html>
 </section>
 
 <section class="impressionen filmstrip" aria-label="Eindrücke aus dem Atelier">
-  <div class="fs-track">{"".join(f'<div class="fs-set"{" aria-hidden=\"true\"" if k else ""}>' + "".join(f'<img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" decoding="async">' for x in C.get("impressionen", [])) + '</div>' for k in (0, 1))}</div>
+  <div class="fs-track">{"".join(f'<div class="fs-set"{" aria-hidden=\"true\"" if k else ""}>' + "".join(f'<img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" decoding="async">' for x in STRIP) + '</div>' for k in (0, 1))}</div>
 </section>
 
 <section id="artists" class="band">
