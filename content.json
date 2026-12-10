@@ -1329,7 +1329,98 @@
       "status": "",
       "guest": true,
       "focus": "40% 35%",
-      "works": []
+      "works": [
+        {
+          "image": "media/works/niklas-01.webp",
+          "alt": "Großes Rückenstück mit Stadtansicht, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-02.webp",
+          "alt": "Rabe im Flug am Oberarm, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-03.webp",
+          "alt": "Skelett mit Dudelsack an der Wade, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-04.webp",
+          "alt": "Skelette mit Druckerpresse an der Seite, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-05.webp",
+          "alt": "Skelett an einer Guillotine am Oberschenkel, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-06.webp",
+          "alt": "Figur mit Ketten an der Wade, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-07.webp",
+          "alt": "Drache am Unterarm, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-08.webp",
+          "alt": "Haus auf Hühnerbeinen am Oberarm, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-09.webp",
+          "alt": "Hand mit Flammen und Schwert am Unterarm, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-10.webp",
+          "alt": "Fabelwesen am Unterarm, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-11.webp",
+          "alt": "Fenster mit Fabelwesen am Oberarm, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-12.webp",
+          "alt": "Sonne mit Gesicht und Figuren auf der Brust, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-13.webp",
+          "alt": "Zwei Tarotkarten an den Oberschenkeln, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-14.webp",
+          "alt": "Pflanzenranke am Unterarm, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/niklas-15.webp",
+          "alt": "Fabelwesen und Herzornament auf der Brust, gestochen von Niklas",
+          "w": 1200,
+          "h": 1600
+        }
+      ]
     }
   ],
   "faq": [
