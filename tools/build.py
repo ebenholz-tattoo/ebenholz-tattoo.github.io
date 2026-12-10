@@ -169,10 +169,10 @@ ANFRAGE_DIALOG = f"""
 g = C["gutschein"]
 if g["sumup"] or g["paypal"]:
     gbtn = ""
-    if g["sumup"]:
-        gbtn += f'<a class="btn btn-dark" href="{e(g["sumup"])}" target="_blank" rel="noopener">Gutschein online kaufen</a>'
     if g["paypal"]:
-        gbtn += f'<a class="btn btn-outline-dark" href="{e(g["paypal"])}" target="_blank" rel="noopener">Mit PayPal zahlen</a>'
+        gbtn += f'<a class="btn btn-dark btn-pay" href="{e(g["paypal"])}" target="_blank" rel="noopener"><span>Mit PayPal zahlen</span><small>Betrag frei wählbar · auch Später bezahlen, Apple Pay, Kredit- oder Debitkarte</small></a>'
+    if g["sumup"]:
+        gbtn += f'<a class="btn btn-outline-dark btn-pay" href="{e(g["sumup"])}" target="_blank" rel="noopener"><span>Mit SumUp zahlen</span><small>online per Karte, feste Beträge von 50 bis 300 €</small></a>'
 else:
     gbtn = f'<a class="btn btn-dark" href="{e(wa_link())}" target="_blank" rel="noopener">Gutschein anfragen</a>'
 
@@ -239,14 +239,15 @@ page = f'''<!doctype html>
   <div class="hero-text">
     <p class="kicker">Atelier &amp; Tattookunst · Leipzig-Stötteritz</p>
     <h1>Willkommen im Ebenholz. Hier kannst du sein, wie du bist.</h1>
-    <p class="lead">Blackwork, Realismus, Dark Art, Neo-Traditional, Fineline und vieles mehr. Individuelle Motive, gestochen nach höchsten Hygienestandards.</p>
+    <p class="lead">Blackwork, Realismus, Traditional, Illustrative, Fineline und vieles mehr. Individuelle Motive, gestochen nach deinen Wünschen und den höchsten Hygienestandards.</p>
     <div class="actions">
-      <a class="btn btn-gold btn-lg js-anfrage" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
+      <a class="btn btn-gold btn-lg" href="#artists">Zu den Künstlern</a>
+      <a class="btn btn-outline btn-lg js-anfrage" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
       <a class="btn btn-outline btn-lg" href="#gutschein">Gutschein kaufen</a>
     </div>
     <a class="ig-hero" href="{e(C["instagram"])}" target="_blank" rel="noopener">
       <span class="ig-hero-icon">{IG_ICON}</span>
-      <span class="ig-hero-text"><span class="ig-hero-title">Folge uns auf Instagram</span><span class="ig-hero-sub">{e(ig_handle(C["instagram"]))} · neue Arbeiten aus dem Atelier</span></span>
+      <span class="ig-hero-text"><span class="ig-hero-title">Folge uns auf Instagram</span><span class="ig-hero-sub">{e(ig_handle(C["instagram"]))} · Bleib auf dem Laufenden bei Ebenholz</span></span>
     </a>
   </div>
   <div class="hero-img"><img src="media/eingang.webp" alt="Eingangsbereich des Ateliers mit Chesterfield-Sofas und Bilderwand" width="1024" height="576" fetchpriority="high"></div>
@@ -281,11 +282,12 @@ page = f'''<!doctype html>
   <img src="media/galerie.webp" alt="Bilderwand im Atelier mit Anime-Kunst in Goldrahmen" loading="lazy" width="1024" height="576">
   <div>
     <p class="kicker">Das Studio</p>
-    <h2>Zeitloses Design trifft auf Anime.</h2>
-    <p class="muted">Kein Tattoostudio von der Ecke: ein Atelier mit Chesterfield, Kunst an den Wänden und Zeit für dein Motiv.</p>
+    <h2>Mit Liebe gewachsen. Nichts von der Stange.</h2>
+    <p class="muted">Unser Atelier haben wir über Jahre mit viel Liebe aufgebaut, Stück für Stück. Hier sollst du dich wohlfühlen, hier wirst du mit deinen Ideen ernst genommen, und Individualität wird bei uns großgeschrieben.</p>
     <div class="values">
-      <div><h3>Du bist willkommen.</h3><p>Unabhängig von Geschlecht, Herkunft, Sprache, Glaube oder sexueller Orientierung. Wir stehen klar gegen Nazis und jede Form von Faschismus.</p></div>
-      <div><h3>Vegan und nachhaltig.</h3><p>Wir arbeiten mit veganen und tierversuchsfreien Produkten.</p></div>
+      <div><h3>Du bist willkommen.</h3><p>Unabhängig von Geschlecht, Herkunft, Sprache, Glaube oder sexueller Orientierung. Wir stehen klar gegen Nazis und jede Form von Faschismus. #SafeSpace</p></div>
+      <div><h3>Vegan und nachhaltig.</h3><p>Wir arbeiten mit veganen und tierversuchsfreien Produkten. Auch alle Süßigkeiten und Getränke, die wir dir anbieten, sind vegan.</p></div>
+      <div><h3>Getränke-Flatrate.</h3><p>Wenn du bei uns tätowiert wirst, sind Kaffee, Tee und Softdrinks für dich frei, so viel du magst.</p></div>
       <div><h3>Hygiene nach DIN EN 17169.</h3><p>Das Team ist bei einem staatlich geprüften Desinfektor geschult. Vorbereitung, Termin und Nachsorge laufen nach Norm.</p></div>
     </div>
   </div>

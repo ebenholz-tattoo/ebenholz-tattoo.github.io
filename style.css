@@ -292,3 +292,12 @@ p{margin:0 0 1em}
 .insta-reel{position:absolute;top:10px;left:10px;width:24px;height:24px;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));z-index:1}
 .insta-reel svg{width:100%;height:100%}
 @media (max-width:720px){.insta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Startbereich: drei Buttons */
+.hero .actions{grid-template-columns:repeat(3,1fr);max-width:620px}
+.hero .ig-hero{max-width:620px}
+@media (max-width:560px){.hero .actions{grid-template-columns:1fr}}
+/* Gutschein-Buttons mit Zahlarten */
+.btn-pay{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;line-height:1.2}
+.btn-pay small{font-size:12px;font-weight:400;opacity:.8;letter-spacing:0;text-transform:none}
+#gutschein .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px}
+@media (max-width:560px){#gutschein .actions{grid-template-columns:1fr}}
