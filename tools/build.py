@@ -216,7 +216,7 @@ page = f'''<!doctype html>
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){{document.documentElement.classList.remove('is-loading')}},3500);</script>
 </head>
 <body>
-<div class="preloader" aria-hidden="true"><span class="preloader-e">E</span><span class="preloader-text">{"Page is loading …" if LANG == "en" else "Seite lädt …"}</span></div>
+<div class="preloader" aria-hidden="true"><img class="preloader-e" src="{"../" if LANG == "en" else ""}media/logo-e-gold.webp" alt="" width="120" height="190"><span class="preloader-text">{"Page is loading …" if LANG == "en" else "Seite lädt …"}</span></div>
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="site-header">
   <a class="logo" href="#top" aria-label="Ebenholz – zur Startseite"><img src="media/logo-fraktur-240.webp" srcset="media/logo-fraktur-240.webp 1x, media/logo-fraktur-480.webp 2x" alt="Ebenholz – Atelier &amp; Tattookunst" width="140" height="80"></a>
