@@ -315,3 +315,5 @@ p{margin:0 0 1em}
 .card.is-next{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .guests-band .cards[hidden]{display:none}
 .split-tight>.gutschein-video{flex:0 1 380px;min-width:0;width:100%;max-width:380px;aspect-ratio:4/5;height:auto;object-fit:cover;display:block;margin-inline:auto;background:#1a1512}
+.status.status-date{left:50%;right:auto;top:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);text-align:center;font-size:17px;letter-spacing:.06em;padding:10px 18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+@media (max-width:420px){.status.status-date{font-size:15px;padding:9px 14px}}
