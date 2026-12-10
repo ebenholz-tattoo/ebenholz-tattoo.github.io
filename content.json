@@ -1115,6 +1115,129 @@
           "to": "2027-02-14"
         }
       ]
+    },
+    {
+      "name": "Penvmbra",
+      "short": "Penvmbra",
+      "styles": "Dark Ornamental · Blackwork · Illustrative",
+      "text": "Ich bin Resident bei Nativo in Heidelberg und komme als Gast ins Ebenholz. Ich steche düstere, verschnörkelte Motive: Fabelwesen, Ritter und Ornamente, meistens in Schwarz, gern mit roten Akzenten.",
+      "image": "media/portrait/penumbra.webp",
+      "alt": "Porträt von Penvmbra",
+      "instagram": "https://www.instagram.com/penvmbra_tattoo/",
+      "status": "",
+      "guest": true,
+      "focus": "50% 25%",
+      "visits": [
+        {
+          "from": "2026-12-14",
+          "to": "2026-12-20"
+        }
+      ],
+      "works": [
+        {
+          "image": "media/works/penvmbra-01.webp",
+          "alt": "Vogel mit Schwert und Federn am Oberschenkel, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1501
+        },
+        {
+          "image": "media/works/penvmbra-02.webp",
+          "alt": "Großflächiges dunkles Ornament an Bauch und Hüfte, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/penvmbra-03.webp",
+          "alt": "Ritter mit roten Flammen am Oberschenkel, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1496
+        },
+        {
+          "image": "media/works/penvmbra-04.webp",
+          "alt": "Dunkles Ornament mit Totenkopf am Oberarm, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/penvmbra-05.webp",
+          "alt": "Symmetrisches ornamentales Rückenstück, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1491
+        },
+        {
+          "image": "media/works/penvmbra-06.webp",
+          "alt": "Schlafendes Tier zwischen Dornenranken, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1500
+        },
+        {
+          "image": "media/works/penvmbra-07.webp",
+          "alt": "Herz mit Pfeil und Flügeln am Oberschenkel, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1500
+        },
+        {
+          "image": "media/works/penvmbra-08.webp",
+          "alt": "Fabelwesen in Rüstung am Unterschenkel, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1500
+        },
+        {
+          "image": "media/works/penvmbra-09.webp",
+          "alt": "Ornament unter der Brust, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "image": "media/works/penvmbra-10.webp",
+          "alt": "Kopftattoo mit Ornamenten und roten Akzenten, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1500
+        },
+        {
+          "image": "media/works/penvmbra-11.webp",
+          "alt": "Drache mit Blüten am Oberarm, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/penvmbra-12.webp",
+          "alt": "Kreatur auf dem Handrücken, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1500
+        },
+        {
+          "image": "media/works/penvmbra-13.webp",
+          "alt": "Ornamentales Schild am Unterarm, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1230
+        },
+        {
+          "image": "media/works/penvmbra-14.webp",
+          "alt": "Dämonenmaske an der Wade, gestochen von Penvmbra",
+          "w": 1200,
+          "h": 1496
+        }
+      ]
+    },
+    {
+      "name": "vacuum",
+      "short": "vacuum",
+      "styles": "Dark Ornamental · Blackwork · Gothic",
+      "text": "Ich tätowiere in Düsseldorf bei Needle Forest und bin als Gast im Ebenholz. Mein Stil ist dunkel und verspielt zugleich: gotische Ornamente, Flügel, Kirchenfenster und Fantasy-Figuren in kräftigem Schwarz.",
+      "image": "media/portrait/vacuum.webp",
+      "alt": "Porträt von vacuum",
+      "instagram": "https://www.instagram.com/vacuumink/",
+      "status": "",
+      "guest": true,
+      "focus": "50% 30%",
+      "visits": [
+        {
+          "from": "2026-12-11",
+          "to": "2026-12-12"
+        }
+      ],
+      "works": []
     }
   ],
   "faq": [
