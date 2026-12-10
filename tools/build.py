@@ -362,7 +362,7 @@ page = f'''<!doctype html>
       <p class="lead-dark">{e(g["text"])}</p>
       <div class="actions">{gbtn}</div>
     </div>
-    <img src="media/tee.webp" alt="Kerzen und Teeservice im Atelier" loading="lazy" width="1024" height="576">
+    <video class="gutschein-video js-autoplay" muted loop playsinline preload="none" poster="media/video/teatime.webp" width="720" height="900" aria-label="Tee wird im Atelier eingegossen, zwischen Kerzen und Teeservice"><source src="media/video/teatime.mp4" type="video/mp4"></video>
   </div>
 </section>
 

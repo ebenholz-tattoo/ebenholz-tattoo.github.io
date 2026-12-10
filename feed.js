@@ -1,6 +1,6 @@
-/* Insta-Feed: Video-Kacheln laufen stumm in Schleife, sobald sie sichtbar sind */
+/* Insta-Feed + Gutschein-Video: Video-Kacheln laufen stumm in Schleife, sobald sie sichtbar sind */
 (function () {
-  var vids = [].slice.call(document.querySelectorAll('.insta-tile video'));
+  var vids = [].slice.call(document.querySelectorAll('.insta-tile video, video.js-autoplay'));
   if (!vids.length) return;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still || !('IntersectionObserver' in window)) return; // Standbild bleiben
