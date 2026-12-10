@@ -120,79 +120,66 @@ def artist_card(a):
 
 
 def strip_order(items):
-    """Filmstreifen mischen. Regeln (auch über das Ende zurück zum Anfang):
-    - nie zwei Bilder derselben Gruppe (tag: tattoo, arbeit, atelier, detail, halloween …) nebeneinander
+    """Filmstreifen mischen. Hauptregel (Jonas): immer abwechselnd Tattoo-Arbeit (tag "tattoo") und
+    Vibe-Shot (alle anderen tags: arbeit, atelier, detail, halloween …) – Tattoo, Mensch, Tattoo, Mensch …
+    Dafür müssen gleich viele Tattoos wie Vibe-Shots drin sein (sonst bricht der Bau mit Hinweis ab).
+    Zusätzlich (auch über das Ende zurück zum Anfang):
     - nie zwei Querformate nebeneinander, höchstens drei Hochformate am Stück
-    - jede Gruppe möglichst gleichmäßig über den Streifen verteilt
-    Viele Zufallsversuche mit festem Startwert (immer gleiches Ergebnis), der gleichmäßigste gültige gewinnt.
-    Neue Bilder einfach mit passendem tag in content.json -> impressionen eintragen."""
+    - Vibe-Gruppen (z. B. halloween) und zwei Arbeiten desselben Artists möglichst gleichmäßig verteilt
+    Viele Zufallsversuche mit festem Startwert (immer gleiches Ergebnis), der gleichmäßigste gültige gewinnt."""
     import random
+    tag = lambda x: x.get("tag", "sonst")
+    land = lambda x: x.get("w", 1) > x.get("h", 1)
+    tats = [x for x in items if tag(x) == "tattoo"]
+    vibes = [x for x in items if tag(x) != "tattoo"]
+    if len(tats) != len(vibes):
+        raise SystemExit(f"Filmstreifen: {len(tats)} Tattoos, aber {len(vibes)} Vibe-Shots – für Tattoo/Vibe im Wechsel müssen es gleich viele sein")
     n = len(items)
     if n < 4:
         return list(items)
-    tag = lambda x: x.get("tag", "sonst")
-    land = lambda x: x.get("w", 1) > x.get("h", 1)
 
     def valid_ring(seq):
         for i in range(n):
             a, b = seq[i], seq[(i + 1) % n]
-            if tag(a) == tag(b) or (land(a) and land(b)):
+            if land(a) and land(b):
                 return False
             if not any(land(seq[(i + k) % n]) for k in range(4)):
                 return False
         return True
 
-    def spread(seq):  # kleiner = gleichmäßiger: Abweichung der Abstände je Gruppe vom Ideal
+    def spread(seq, key):
         pos = {}
         for i, x in enumerate(seq):
-            pos.setdefault(tag(x), []).append(i)
-        cost = 0.0
-        for t, ps in pos.items():
+            k = key(x)
+            if k:
+                pos.setdefault(k, []).append(i)
+        m = len(seq); cost = 0.0
+        for ps in pos.values():
             if len(ps) < 2:
                 continue
-            ideal = n / len(ps)
-            gaps = [(ps[(k + 1) % len(ps)] - ps[k]) % n for k in range(len(ps))]
+            ideal = m / len(ps)
+            gaps = [(ps[(k + 1) % len(ps)] - ps[k]) % m for k in range(len(ps))]
             cost += sum((g - ideal) ** 2 for g in gaps) / len(ps)
         return cost
 
+    def tag_runs(seq):  # gleiche Vibe-Gruppe direkt hintereinander (im Vibe-Takt) vermeiden
+        return sum(1 for i in range(len(seq)) if tag(seq[i]) == tag(seq[(i + 1) % len(seq)]))
+
     rng = random.Random(1312)
     best, best_cost = None, None
-    total = {}
-    for x in items:
-        total[tag(x)] = total.get(tag(x), 0) + 1
-    for attempt in range(1500):
-        left = list(items)
-        used = {}
+    for attempt in range(6000):
+        v = vibes[:]; t = tats[:]
+        rng.shuffle(v); rng.shuffle(t)
         seq = []
-        dead = False
-        for pos in range(n):
-            prev = seq[-1] if seq else None
-            cands = []
-            for i, x in enumerate(left):
-                if prev is not None and (tag(x) == tag(prev) or (land(x) and land(prev))):
-                    continue
-                if len(seq) >= 3 and not land(x) and not any(land(y) for y in seq[-3:]):
-                    continue
-                rest = n - pos
-                remaining_same = sum(1 for y in left if tag(y) == tag(x))
-                due = (used.get(tag(x), 0) + 0.5) * n / total[tag(x)] - pos
-                urgent = remaining_same * 2 >= rest
-                cands.append((0 if urgent else 1, due + rng.uniform(-2.5, 2.5), i))
-            if not cands:
-                dead = True
-                break
-            cands.sort()
-            i = cands[0][2]
-            x = left.pop(i)
-            used[tag(x)] = used.get(tag(x), 0) + 1
-            seq.append(x)
-        if dead or not valid_ring(seq):
+        for a_, b_ in zip(t, v):
+            seq += [a_, b_]
+        if not valid_ring(seq):
             continue
-        c = spread(seq)
+        c = tag_runs(v) * 50 + spread(v, tag) + 0.5 * spread(t, lambda x: x.get("artist"))
         if best is None or c < best_cost:
             best, best_cost = seq, c
     if best is None:
-        raise SystemExit("Filmstreifen: keine gültige Reihenfolge gefunden – Regeln oder Bildmix prüfen")
+        raise SystemExit("Filmstreifen: keine gültige Reihenfolge gefunden – Hoch-/Querformat-Mix prüfen")
     return best
 
 STRIP = strip_order(C.get("impressionen", []))

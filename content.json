@@ -1976,6 +1976,30 @@
       "h": 840,
       "tag": "tattoo",
       "artist": "Kim"
+    },
+    {
+      "image": "media/atelier/strip-tattoo-eliza-02.webp",
+      "alt": "Frauenporträt am Oberschenkel, gestochen von Eliza Báthory",
+      "w": 631,
+      "h": 840,
+      "tag": "tattoo",
+      "artist": "Eliza"
+    },
+    {
+      "image": "media/atelier/strip-tattoo-silvia-02.webp",
+      "alt": "Realistisches Porträt am Oberarm, gestochen von Silvia",
+      "w": 472,
+      "h": 840,
+      "tag": "tattoo",
+      "artist": "Silvia"
+    },
+    {
+      "image": "media/atelier/strip-tattoo-stefanie-02.webp",
+      "alt": "Pin-up im Weltraumanzug, Traditional-Tattoo von Stefanie Schreiter",
+      "w": 728,
+      "h": 840,
+      "tag": "tattoo",
+      "artist": "Stefanie"
     }
   ],
   "studio_slides": [
