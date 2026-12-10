@@ -33,6 +33,11 @@ PAIRS = [
     # Artists
     ("Finde den Artist, der zu dir passt", "Find the artist who suits you", True),
     ("Zu Gast im Ebenholz", "Visiting Ebenholz", True),
+    ('Tätowieren im Raum mit grüner Wand und gerahmter Kunst', 'Tattooing in the room with the green wall and framed art', False),
+    ('Getrocknete Distel im Atelier', 'Dried thistle in the studio', False),
+    ('Gemälde von Elisa: Frau mit vier Augen, Ausschnitt', 'Painting by Elisa: woman with four eyes, detail', False),
+    ('Lila Trockenblumen im Atelier', 'Purple dried flowers in the studio', False),
+    ('Bilder aus dem Studio', 'Pictures from the studio', False),
     ('Video: Halloween Walk-in Day 2026 im Ebenholz', 'Video: Halloween walk-in day 2026 at Ebenholz', False),
     ('Video: Spaß im Atelier – wer hält beim Tätowieren still?', 'Video: fun in the studio – who can keep still while getting tattooed?', False),
     ('Video: Ich, mein Kontostand und ein neues Tattoo', 'Video: me, my bank account and a new tattoo', False),

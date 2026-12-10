@@ -1761,5 +1761,32 @@
       "image": "media/eingang.webp",
       "alt": "Eingangsbereich des Ateliers mit Chesterfield-Sofas und Bilderwand"
     }
+  ],
+  "studio_slides": [
+    {
+      "image": "media/atelier/n2.webp",
+      "alt": "Artist mit Hörnern beugt sich konzentriert über ein Tattoo, warmes Licht im Atelier",
+      "pos": "50% 35%"
+    },
+    {
+      "image": "media/atelier/a1.webp",
+      "alt": "Tätowieren im Raum mit grüner Wand und gerahmter Kunst",
+      "pos": "50% 40%"
+    },
+    {
+      "image": "media/atelier/c7.webp",
+      "alt": "Getrocknete Distel im Atelier",
+      "pos": "50% 50%"
+    },
+    {
+      "image": "media/atelier/c3.webp",
+      "alt": "Gemälde von Elisa: Frau mit vier Augen, Ausschnitt",
+      "pos": "55% 45%"
+    },
+    {
+      "image": "media/atelier/c6.webp",
+      "alt": "Lila Trockenblumen im Atelier",
+      "pos": "50% 50%"
+    }
   ]
 }

@@ -364,7 +364,7 @@ page = f'''<!doctype html>
 </section>
 
 <section id="studio" class="split wrap">
-  <img class="studio-img" src="media/atelier/n2.webp" alt="Artist mit Hörnern beugt sich konzentriert über ein Tattoo, warmes Licht im Atelier" loading="lazy" width="1000" height="1332">
+  <div class="studio-show js-slideshow" data-interval="3500" aria-label="Bilder aus dem Studio">{"".join(f'<img class="ss-slide{" on" if i == 0 else ""}" src="{e(x["image"])}" alt="{e(x["alt"])}" loading="lazy" width="1000" height="1333" style="object-position:{e(x.get("pos", "50% 50%"))}">' for i, x in enumerate(C.get("studio_slides", [])))}</div>
   <div>
     <p class="kicker">Das Studio</p>
     <h2>Mit Liebe gewachsen. Nichts von der Stange.</h2>
