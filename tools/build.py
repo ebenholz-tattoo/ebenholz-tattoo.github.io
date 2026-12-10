@@ -124,61 +124,76 @@ def strip_order(items):
     - nie zwei Bilder derselben Gruppe (tag: tattoo, arbeit, atelier, detail, halloween …) nebeneinander
     - nie zwei Querformate nebeneinander, höchstens drei Hochformate am Stück
     - jede Gruppe möglichst gleichmäßig über den Streifen verteilt
+    Viele Zufallsversuche mit festem Startwert (immer gleiches Ergebnis), der gleichmäßigste gültige gewinnt.
     Neue Bilder einfach mit passendem tag in content.json -> impressionen eintragen."""
-    import sys
-    sys.setrecursionlimit(10000)
+    import random
     n = len(items)
-    if n < 3:
+    if n < 4:
         return list(items)
     tag = lambda x: x.get("tag", "sonst")
     land = lambda x: x.get("w", 1) > x.get("h", 1)
+
+    def valid_ring(seq):
+        for i in range(n):
+            a, b = seq[i], seq[(i + 1) % n]
+            if tag(a) == tag(b) or (land(a) and land(b)):
+                return False
+            if not any(land(seq[(i + k) % n]) for k in range(4)):
+                return False
+        return True
+
+    def spread(seq):  # kleiner = gleichmäßiger: Abweichung der Abstände je Gruppe vom Ideal
+        pos = {}
+        for i, x in enumerate(seq):
+            pos.setdefault(tag(x), []).append(i)
+        cost = 0.0
+        for t, ps in pos.items():
+            if len(ps) < 2:
+                continue
+            ideal = n / len(ps)
+            gaps = [(ps[(k + 1) % len(ps)] - ps[k]) % n for k in range(len(ps))]
+            cost += sum((g - ideal) ** 2 for g in gaps) / len(ps)
+        return cost
+
+    rng = random.Random(1312)
+    best, best_cost = None, None
     total = {}
     for x in items:
         total[tag(x)] = total.get(tag(x), 0) + 1
-    budget = [200000]
-
-    def ok_pair(a, b):
-        return tag(a) != tag(b) and not (land(a) and land(b))
-
-    def run_ok(seq):  # höchstens 3 Hochformate am Stück
-        return not (len(seq) >= 4 and not any(land(x) for x in seq[-4:]))
-
-    def solve(seq, left, used):
-        budget[0] -= 1
-        if budget[0] < 0:
-            return None
-        if not left:
-            ring = seq[-3:] + seq[:3]
-            if ok_pair(seq[-1], seq[0]) and all(run_ok(ring[:k]) for k in range(4, 7)):
-                return seq
-            return None
-        pos = len(seq)
-        prev = seq[-1] if seq else None
-        cand = []
-        for i, x in enumerate(left):
-            t = tag(x)
-            if prev is not None and not ok_pair(prev, x):
-                continue
-            due = (used.get(t, 0) + 0.5) * n / total[t]
-            cand.append((abs(due - pos), i, x))
-        cand.sort(key=lambda c: (c[0], c[1]))
-        seen = set()
-        for _, i, x in cand:
-            key = (tag(x), land(x))
-            if key in seen:      # gleiche Gruppe + gleiches Format nur einmal probieren (Reihenfolge innerhalb bleibt)
-                continue
-            seen.add(key)
-            nxt = seq + [x]
-            if not run_ok(nxt):
-                continue
-            u = dict(used); u[tag(x)] = u.get(tag(x), 0) + 1
-            r = solve(nxt, left[:i] + left[i + 1:], u)
-            if r:
-                return r
-        return None
-
-    res = solve([], list(items), {})
-    return res if res else list(items)
+    for attempt in range(1500):
+        left = list(items)
+        used = {}
+        seq = []
+        dead = False
+        for pos in range(n):
+            prev = seq[-1] if seq else None
+            cands = []
+            for i, x in enumerate(left):
+                if prev is not None and (tag(x) == tag(prev) or (land(x) and land(prev))):
+                    continue
+                if len(seq) >= 3 and not land(x) and not any(land(y) for y in seq[-3:]):
+                    continue
+                rest = n - pos
+                remaining_same = sum(1 for y in left if tag(y) == tag(x))
+                due = (used.get(tag(x), 0) + 0.5) * n / total[tag(x)] - pos
+                urgent = remaining_same * 2 >= rest
+                cands.append((0 if urgent else 1, due + rng.uniform(-2.5, 2.5), i))
+            if not cands:
+                dead = True
+                break
+            cands.sort()
+            i = cands[0][2]
+            x = left.pop(i)
+            used[tag(x)] = used.get(tag(x), 0) + 1
+            seq.append(x)
+        if dead or not valid_ring(seq):
+            continue
+        c = spread(seq)
+        if best is None or c < best_cost:
+            best, best_cost = seq, c
+    if best is None:
+        raise SystemExit("Filmstreifen: keine gültige Reihenfolge gefunden – Regeln oder Bildmix prüfen")
+    return best
 
 STRIP = strip_order(C.get("impressionen", []))
 
