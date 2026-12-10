@@ -32,6 +32,7 @@ PAIRS = [
     ('aria-label="Bild wählen"', 'aria-label="Choose image"', False),
     # Artists
     ("Finde den Artist, der zu dir passt", "Find the artist who suits you", True),
+    ("Zu Gast im Ebenholz", "Visiting Ebenholz", True),
     ('aria-label="Schließen"', 'aria-label="Close"', False),
     # Instagram
     ("Bleib auf dem Laufenden bei Instagram", "Stay up to date on Instagram", True),

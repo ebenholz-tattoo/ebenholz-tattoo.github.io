@@ -139,6 +139,18 @@ WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
 STARS = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
 MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
 artist_opts = '<option value="">Egal / lasst mich beraten</option>' + "".join(f'<option value="{e(a["short"])}">{e(a["name"])}</option>' for a in SHOWN)
+_guests = [a for a in C["artists"] if a.get("guest") and (C.get("preview") or not a.get("placeholder"))]
+GUESTS = (f'''
+<section id="guests" class="band guests-band">
+  <div class="wrap">
+    <p class="kicker center">Guest Artists</p>
+    <h2 class="center">Zu Gast im Ebenholz</h2>
+    <div class="cards">{"".join(artist_card(a) for a in _guests)}
+    </div>
+  </div>
+</section>
+''' if _guests else "")
+
 ANFRAGE_DIALOG = f"""
 <dialog class="anfrage" id="anfrage" aria-labelledby="anfrage-title">
   <div class="works-head"><div><p class="kicker">Tattoo-Anfrage</p><h3 id="anfrage-title">Anfrage ans Ebenholz</h3></div>
@@ -278,11 +290,11 @@ page = f'''<!doctype html>
   <div class="wrap">
     <p class="kicker center">Resident Artists</p>
     <h2 class="center">Finde den Artist, der zu dir passt</h2>
-    <div class="cards">{"".join(artist_card(a) for a in C["artists"] if C.get("preview") or not a.get("placeholder"))}
+    <div class="cards">{"".join(artist_card(a) for a in C["artists"] if not a.get("guest") and (C.get("preview") or not a.get("placeholder")))}
     </div>
   </div>
 </section>
-
+{GUESTS}
 <section id="instagram" class="wrap insta">
   <div class="insta-head">
     <div>

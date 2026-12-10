@@ -978,6 +978,19 @@
         }
       ],
       "focus": "25% 35%"
+    },
+    {
+      "name": "Haru",
+      "short": "Haru",
+      "styles": "Anime · Blackwork · Ornamental",
+      "text": "Ich tätowiere in Berlin und komme als Gast zu uns ins Ebenholz. Am liebsten steche ich Anime-Motive, verspielte Ornamente und Flügel, meistens in Schwarz, gern mit roten oder blauen Akzenten.",
+      "image": "media/portrait/haru.webp",
+      "alt": "Porträt von Haru",
+      "instagram": "https://www.instagram.com/n0cturnal.ink/",
+      "status": "",
+      "guest": true,
+      "focus": "45% 25%",
+      "works": []
     }
   ],
   "faq": [
@@ -1110,7 +1123,7 @@
       "alt": "Design mit Vogelfrau und Schlangen von Eliza Báthory"
     }
   ],
-  "anfrage_text_guest": "Hallo Ebenholz! Ich interessiere mich für ein Tattoo bei {name} (Guest Artist). Wann ist sie das nächste Mal bei euch?\n\nMotiv-Idee:\nStelle am Körper:\nGröße (ca. cm):\nFarbig oder Black/Grey:\nMein erstes Tattoo? (ja/nein)",
+  "anfrage_text_guest": "Hallo Ebenholz! Ich interessiere mich für ein Tattoo bei {name} (Guest Artist). Wann ist {name} das nächste Mal bei euch?\n\nMotiv-Idee:\nStelle am Körper:\nGröße (ca. cm):\nFarbig oder Black/Grey:\nMein erstes Tattoo? (ja/nein)",
   "web3forms_key": "68c903ed-2a4d-43c1-9225-bc5a7f380213",
   "google_score": "5,0",
   "google_note": "bei Google · über 80 Bewertungen",

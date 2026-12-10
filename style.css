@@ -309,3 +309,4 @@ p{margin:0 0 1em}
 @keyframes eSpin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 @media (prefers-reduced-motion:reduce){.preloader-e{animation:none}}
 .faq-btns{display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 24px}
+.guests-band{border-top:0}.guests-band .cards{grid-template-columns:repeat(auto-fit,minmax(280px,360px));justify-content:center}

@@ -1,7 +1,7 @@
 {
   "_hinweis": "Englische Texte. Was hier fehlt, kommt aus content.json. Artist-Texte über den Kurznamen (short).",
   "anfrage_text": "Hi Ebenholz! I'm interested in a tattoo{bei}.\n\nDesign idea:\nPlacement:\nSize (approx. cm):\nColour or black & grey:\nMy first tattoo? (yes/no)",
-  "anfrage_text_guest": "Hi Ebenholz! I'm interested in a tattoo by {name} (guest artist). When is she visiting you next?\n\nDesign idea:\nPlacement:\nSize (approx. cm):\nColour or black & grey:\nMy first tattoo? (yes/no)",
+  "anfrage_text_guest": "Hi Ebenholz! I'm interested in a tattoo by {name} (guest artist). When is {name} visiting you next?\n\nDesign idea:\nPlacement:\nSize (approx. cm):\nColour or black & grey:\nMy first tattoo? (yes/no)",
   "anfrage_bei": " with {artist}",
   "google_note": "on Google · more than 80 reviews",
   "gutschein_text": "Looking for a gift that lasts? An Ebenholz voucher gives someone a piece of art and a special time with us at the atelier, with no expiry date and valid with all our artists. The voucher arrives by email. If you'd rather hold it in your hands as a card, just send us your address via WhatsApp or to info@ebenholz.shop and we'll post it to you.",
@@ -38,6 +38,9 @@
     },
     "Xia": {
       "text": "My tattoos are flowing ornaments with sharp edges, all in black or with red and blue accents. I work in Leipzig and Berlin and speak German and English. If you like, you can even book me in cosplay."
+    },
+    "Haru": {
+      "text": "I tattoo in Berlin and visit Ebenholz as a guest artist. My favourite things to tattoo are anime motifs, playful ornaments and wings, mostly in black, often with red or blue accents."
     }
   },
   "faq": [
