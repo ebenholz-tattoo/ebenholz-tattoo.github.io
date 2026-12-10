@@ -120,35 +120,65 @@ def artist_card(a):
 
 
 def strip_order(items):
-    """Filmstreifen mischen: jede Gruppe (tag: tattoo, arbeit, atelier, detail, halloween …) wird gleichmäßig
-    über den ganzen Streifen verteilt, nie zwei gleiche nebeneinander – auch nicht vom Ende zurück zum Anfang.
+    """Filmstreifen mischen. Regeln (auch über das Ende zurück zum Anfang):
+    - nie zwei Bilder derselben Gruppe (tag: tattoo, arbeit, atelier, detail, halloween …) nebeneinander
+    - nie zwei Querformate nebeneinander, höchstens drei Hochformate am Stück
+    - jede Gruppe möglichst gleichmäßig über den Streifen verteilt
     Neue Bilder einfach mit passendem tag in content.json -> impressionen eintragen."""
-    from collections import defaultdict
-    groups = defaultdict(list)
-    for x in items:
-        groups[x.get("tag", "sonst")].append(x)
+    import sys
+    sys.setrecursionlimit(10000)
     n = len(items)
-    total = {t: len(g) for t, g in groups.items()}
-    used = defaultdict(int)
-    out = []
-    for pos in range(n):
-        prev = out[-1].get("tag", "sonst") if out else None
-        first = out[0].get("tag", "sonst") if out else None
-        def due(t):  # ideale Position des nächsten Bildes dieser Gruppe
-            return (used[t] + 0.5) * n / total[t]
-        cands = [t for t in groups if used[t] < total[t] and t != prev and not (pos == n - 1 and t == first)]
-        if pos == 0 and len(cands) > 1:  # nicht mit der größten Gruppe anfangen, sonst stößt das Ende an den Anfang
-            big = max(cands, key=lambda t: total[t])
-            cands = [t for t in cands if t != big]
-        if not cands:
-            cands = [t for t in groups if used[t] < total[t]]
-        # Gruppen, die sonst nicht mehr ohne Nachbarn unterzubringen sind, haben Vorrang
-        rest = n - pos
-        urgent = [t for t in cands if (total[t] - used[t]) * 2 >= rest]
-        t = min(urgent or cands, key=due)
-        out.append(groups[t][used[t]])
-        used[t] += 1
-    return out
+    if n < 3:
+        return list(items)
+    tag = lambda x: x.get("tag", "sonst")
+    land = lambda x: x.get("w", 1) > x.get("h", 1)
+    total = {}
+    for x in items:
+        total[tag(x)] = total.get(tag(x), 0) + 1
+    budget = [200000]
+
+    def ok_pair(a, b):
+        return tag(a) != tag(b) and not (land(a) and land(b))
+
+    def run_ok(seq):  # höchstens 3 Hochformate am Stück
+        return not (len(seq) >= 4 and not any(land(x) for x in seq[-4:]))
+
+    def solve(seq, left, used):
+        budget[0] -= 1
+        if budget[0] < 0:
+            return None
+        if not left:
+            ring = seq[-3:] + seq[:3]
+            if ok_pair(seq[-1], seq[0]) and all(run_ok(ring[:k]) for k in range(4, 7)):
+                return seq
+            return None
+        pos = len(seq)
+        prev = seq[-1] if seq else None
+        cand = []
+        for i, x in enumerate(left):
+            t = tag(x)
+            if prev is not None and not ok_pair(prev, x):
+                continue
+            due = (used.get(t, 0) + 0.5) * n / total[t]
+            cand.append((abs(due - pos), i, x))
+        cand.sort(key=lambda c: (c[0], c[1]))
+        seen = set()
+        for _, i, x in cand:
+            key = (tag(x), land(x))
+            if key in seen:      # gleiche Gruppe + gleiches Format nur einmal probieren (Reihenfolge innerhalb bleibt)
+                continue
+            seen.add(key)
+            nxt = seq + [x]
+            if not run_ok(nxt):
+                continue
+            u = dict(used); u[tag(x)] = u.get(tag(x), 0) + 1
+            r = solve(nxt, left[:i] + left[i + 1:], u)
+            if r:
+                return r
+        return None
+
+    res = solve([], list(items), {})
+    return res if res else list(items)
 
 STRIP = strip_order(C.get("impressionen", []))
 
@@ -372,7 +402,7 @@ page = f'''<!doctype html>
 </section>
 
 <section class="impressionen filmstrip" aria-label="Eindrücke aus dem Atelier">
-  <div class="fs-track">{"".join(f'<div class="fs-set"{" aria-hidden=\"true\"" if k else ""}>' + "".join(f'<img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" decoding="async">' for x in STRIP) + '</div>' for k in (0, 1))}</div>
+  <div class="fs-track">{"".join(f'<div class="fs-set"{" aria-hidden=\"true\"" if k else ""}>' + "".join(f'<figure class="fs-frame" data-n="{n + 1}"><img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" decoding="async"></figure>' for n, x in enumerate(STRIP)) + '</div>' for k in (0, 1))}</div>
 </section>
 
 <section id="artists" class="band">

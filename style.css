@@ -354,3 +354,15 @@ p{margin:0 0 1em}
 .fs-set{display:flex;gap:10px;padding:10px 10px 10px 0}
 .fs-set img{display:block;height:clamp(220px,30vw,420px);width:auto;max-width:none;flex:none}
 @keyframes fsRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Filmstreifen im Look einer alten Negativ-Filmrolle: Perforation oben/unten, Bildnummern und Randbeschriftung in Orange */
+.impressionen.filmstrip{border:0;background:#0b0908;margin:0 0 24px;box-shadow:inset 0 1px 0 #2a221d,inset 0 -1px 0 #2a221d}
+.fs-set{gap:0;padding:42px 0;position:relative;background:linear-gradient(#17120e,#120e0b)}
+.fs-set::before,.fs-set::after{content:"";position:absolute;left:0;right:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12'%3E%3Crect x='6' y='0' width='14' height='12' rx='3' fill='%23e8dcc6'/%3E%3C/svg%3E") repeat-x;opacity:.82}
+.fs-set::before{top:8px}
+.fs-set::after{bottom:8px}
+.fs-frame{position:relative;margin:0;padding:0 7px;flex:none}
+.fs-frame img{border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.fs-frame::before,.fs-frame::after{position:absolute;left:14px;font:700 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#e0902f;opacity:.85;white-space:nowrap}
+.fs-frame::before{content:"EBENHOLZ ◂ 400";top:-18px}
+.fs-frame::after{content:attr(data-n) " ▸   " attr(data-n) "A";bottom:-18px}
+@media (max-width:720px){.fs-set{padding:34px 0}.fs-set::before{top:5px}.fs-set::after{bottom:5px}.fs-frame{padding:0 5px}.fs-frame::before{top:-15px}.fs-frame::after{bottom:-15px}.fs-frame::before,.fs-frame::after{font-size:9px}}
