@@ -7,9 +7,11 @@ C = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 LANG = sys.argv[1] if len(sys.argv) > 1 else "de"
 if LANG == "en":
     _en = json.loads((ROOT / "content_en.json").read_text(encoding="utf-8"))
-    for _k in ("anfrage_text", "anfrage_text_guest", "google_note", "faq"):
+    for _k in ("anfrage_text", "anfrage_text_guest", "google_note"):
         if _k in _en:
             C[_k] = _en[_k]
+    if "faq" in _en:
+        C["faq"] = [dict(_de, **_x) for _de, _x in zip(C["faq"], _en["faq"])]
     if "gutschein_text" in _en:
         C["gutschein"]["text"] = _en["gutschein_text"]
     for _a in C["artists"]:
@@ -107,8 +109,20 @@ def faq_item(f):
     return f'''
       <details>
         <summary>{e(f["q"])}</summary>
-        <p>{e(f["a"])}</p>
+        <p>{e(f["a"])}</p>{faq_btns(f)}
       </details>'''
+
+
+def faq_btns(f):
+    if not f.get("buttons"):
+        return ""
+    out = []
+    for b in f["buttons"]:
+        if b.get("anfrage"):
+            out.append(f'<a class="btn btn-outline js-anfrage" href="{e(wa_link())}" target="_blank" rel="noopener">{e(b["label"])}</a>')
+        else:
+            out.append(f'<a class="btn btn-gold" href="{e(b["href"])}">{e(b["label"])}</a>')
+    return '<div class="faq-btns">' + "".join(out) + '</div>'
 
 
 

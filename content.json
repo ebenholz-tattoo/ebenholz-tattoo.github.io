@@ -983,15 +983,25 @@
   "faq": [
     {
       "q": "Wie frage ich ein Tattoo an?",
-      "a": "Am schnellsten per WhatsApp: Klick bei deinem Wunsch-Artist auf „Anfrage“. Schreib uns, wo das Tattoo hin soll, wie groß es ungefähr wird, ob farbig oder Black/Grey und ob es dein erstes ist. Wir melden uns und machen mit dir einen Beratungstermin aus."
+      "a": "Am schnellsten geht es direkt bei deinem Künstler über Instagram: Unter „Zu den Künstlern“ findest du alle Artists, klick bei deinem Wunsch-Artist auf „Anfrage an …“, dann erscheint sein Instagram. Der zweite Weg ist unsere Shop-WhatsApp, der dritte eine Mail über unser Formular. Wir melden uns bei dir und machen einen Beratungstermin mit dir aus. Bitte hab etwas Geduld, unsere Artists verwalten ihre Kanäle alle selbst.",
+      "buttons": [
+        {
+          "label": "Zu den Künstlern",
+          "href": "#artists"
+        },
+        {
+          "label": "Tattoo anfragen",
+          "anfrage": true
+        }
+      ]
     },
     {
       "q": "Wie lange warte ich auf einen Termin?",
-      "a": "Das hängt vom Projekt und vom Artist ab. Ein kleines Motiv geht oft schneller als ein Großprojekt mit Halb- oder Ganztagessitzungen. Rechne mit zwei bis sechs Monaten."
+      "a": "Das ist sehr individuell. Unsere Artists sind unterschiedlich gut gebucht, die Wartezeit kann von einem Monat bis zu einem halben Jahr reichen. Deshalb sprechen wir den Termin immer individuell mit dir ab."
     },
     {
       "q": "Nehmt ihr eine Anzahlung?",
-      "a": "Ja. Sagst du rechtzeitig ab, bekommst du sie zurück. Hat dein Artist schon einen Entwurf gezeichnet oder erscheinst du nicht zum Termin, behalten wir sie ein. Verschiebst du rechtzeitig, bleibt die Anzahlung für den neuen Termin bestehen."
+      "a": "Ja, bei uns wird eine Anzahlung genommen, vor allem bei Neukund:innen. Bei Stammkund:innen verzichten wir in der Regel darauf. Sagst du rechtzeitig ab, bekommst du sie zurück. Hat dein Artist schon einen Entwurf gezeichnet oder erscheinst du nicht zum Termin, behalten wir sie ein. Verschiebst du rechtzeitig, bleibt die Anzahlung für den neuen Termin bestehen."
     },
     {
       "q": "Tätowiert ihr unter 18?",
@@ -999,15 +1009,15 @@
     },
     {
       "q": "Darf ich jemanden mitbringen?",
-      "a": "Wir sind ein offenes Atelier und wollen allen eine ruhige, private Tattoo-Erfahrung ermöglichen. Deshalb kommst du zu Beratung und Termin bitte allein. Sprich uns an, wenn du Begleitung brauchst, dann suchen wir eine Lösung."
+      "a": "Wir sind ein offenes Atelier und wollen allen eine ruhige, private Tattoo-Erfahrung ermöglichen. Deshalb kommst du zu Beratung und Termin bitte allein. Wenn du zum Termin oder zur Absprache eine Begleitung brauchst, sprich uns an, dann finden wir eine Lösung. Lass es uns aber bitte vorher wissen."
     },
     {
       "q": "Was kostet ein Tattoo?",
-      "a": "Das richtet sich nach Artist, Größe und Aufwand. Den Preis bekommst du nach der Beratung."
+      "a": "Das ist ganz individuell und richtet sich nach Artist, Größe und Aufwand. Den Preis bekommst du nach der Beratung."
     },
     {
       "q": "Wie pflege ich mein frisches Tattoo?",
-      "a": "Dein Artist erklärt dir nach dem Termin genau, wie du dein Tattoo pflegst. [Pflegeanleitung von Ebenholz folgt]"
+      "a": "Dein Artist erklärt dir direkt nach dem Termin vor Ort genau, wie du dein Tattoo pflegst."
     },
     {
       "q": "Wie lange ist ein Gutschein gültig?",
