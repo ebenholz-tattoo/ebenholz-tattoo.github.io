@@ -1317,6 +1317,19 @@
           "h": 1500
         }
       ]
+    },
+    {
+      "name": "Niklas",
+      "short": "Niklas",
+      "styles": "Blackwork · Medieval · Etching",
+      "text": "Ich tätowiere in Freiburg bei Sunny 79 und bin oft als Gast im Ebenholz. Meine Motive kommen aus Mittelalter und alten Holzschnitten: Skelette, Ritter, Drachen, Raben und Pflanzen, fein gezeichnet in Schwarz.",
+      "image": "media/portrait/niklas.webp",
+      "alt": "Niklas beim Tätowieren",
+      "instagram": "https://www.instagram.com/chipslastattoo/",
+      "status": "",
+      "guest": true,
+      "focus": "40% 35%",
+      "works": []
     }
   ],
   "faq": [
