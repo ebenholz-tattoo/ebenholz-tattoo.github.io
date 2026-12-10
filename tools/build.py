@@ -120,34 +120,34 @@ def artist_card(a):
 
 
 def strip_order(items):
-    """Filmstreifen mischen: jede Gruppe (tag: arbeit, atelier, detail, halloween …) wird gleichmäßig
+    """Filmstreifen mischen: jede Gruppe (tag: tattoo, arbeit, atelier, detail, halloween …) wird gleichmäßig
     über den ganzen Streifen verteilt, nie zwei gleiche nebeneinander – auch nicht vom Ende zurück zum Anfang.
     Neue Bilder einfach mit passendem tag in content.json -> impressionen eintragen."""
     from collections import defaultdict
     groups = defaultdict(list)
     for x in items:
         groups[x.get("tag", "sonst")].append(x)
-    keyed = []
-    for gi, (t, g) in enumerate(sorted(groups.items())):
-        n = len(g)
-        for i, x in enumerate(g):
-            keyed.append(((i + 0.5) / n + gi * 0.013, x))
-    out = [x for _, x in sorted(keyed, key=lambda k: k[0])]
-    tag = lambda x: x.get("tag", "sonst")
-    n = len(out)
-    for _ in range(3 * n):  # Nachbarn mit gleichem Tag durch Tauschen auflösen (ringförmig)
-        bad = [i for i in range(n) if n > 1 and tag(out[i]) == tag(out[(i + 1) % n])]
-        if not bad:
-            break
-        i = (bad[0] + 1) % n
-        for j in range(n):
-            if j in (i, (i - 1) % n, (i + 1) % n):
-                continue
-            ok = lambda a, b: tag(out[a]) != tag(out[b])
-            out[i], out[j] = out[j], out[i]
-            if all(ok(k, (k + 1) % n) for k in {(i - 1) % n, i, (j - 1) % n, j}):
-                break
-            out[i], out[j] = out[j], out[i]
+    n = len(items)
+    total = {t: len(g) for t, g in groups.items()}
+    used = defaultdict(int)
+    out = []
+    for pos in range(n):
+        prev = out[-1].get("tag", "sonst") if out else None
+        first = out[0].get("tag", "sonst") if out else None
+        def due(t):  # ideale Position des nächsten Bildes dieser Gruppe
+            return (used[t] + 0.5) * n / total[t]
+        cands = [t for t in groups if used[t] < total[t] and t != prev and not (pos == n - 1 and t == first)]
+        if pos == 0 and len(cands) > 1:  # nicht mit der größten Gruppe anfangen, sonst stößt das Ende an den Anfang
+            big = max(cands, key=lambda t: total[t])
+            cands = [t for t in cands if t != big]
+        if not cands:
+            cands = [t for t in groups if used[t] < total[t]]
+        # Gruppen, die sonst nicht mehr ohne Nachbarn unterzubringen sind, haben Vorrang
+        rest = n - pos
+        urgent = [t for t in cands if (total[t] - used[t]) * 2 >= rest]
+        t = min(urgent or cands, key=due)
+        out.append(groups[t][used[t]])
+        used[t] += 1
     return out
 
 STRIP = strip_order(C.get("impressionen", []))
