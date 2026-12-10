@@ -1421,6 +1421,19 @@
           "h": 1600
         }
       ]
+    },
+    {
+      "name": "Kim",
+      "short": "Kim",
+      "styles": "Colour · Anime · Pop Culture",
+      "text": "Ich bin Nerd-Artist aus Wuppertal und tätowiere fast nur in Farbe: Anime, Games, Cartoons und alles, woran dein Herz aus Kindheit und Popkultur hängt. Im Ebenholz bin ich immer wieder als Gast.",
+      "image": "media/portrait/kim.webp",
+      "alt": "Kim beim Tätowieren",
+      "instagram": "https://www.instagram.com/xblackmoontattoox/",
+      "status": "",
+      "guest": true,
+      "focus": "55% 30%",
+      "works": []
     }
   ],
   "faq": [
