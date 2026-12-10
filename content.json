@@ -692,104 +692,6 @@
       "focus": "44% 40%"
     },
     {
-      "name": "Gabriela Gädke",
-      "short": "Gabriela",
-      "styles": "Colourful Botanicals",
-      "text": "Ich steche Botanicals in kräftigen Farben: Blumen, Früchte und kleine Tiere, fein im Detail. Ich lebe inzwischen in Italien und arbeite dort in Bergamo und Mailand, komme aber regelmäßig ins Ebenholz. Wann ich wieder in Leipzig bin, erfährst du auf Instagram oder direkt im Studio.",
-      "image": "media/portrait/gabriela.webp",
-      "alt": "Porträt von Gabriela Gädke",
-      "instagram": "https://www.instagram.com/thunderthestorm/",
-      "status": "",
-      "placeholder": true,
-      "works": [
-        {
-          "image": "media/works/gabriela-01.webp",
-          "alt": "Rote Spinnenlilien, von Gabriela Gädke",
-          "w": 1125,
-          "h": 1500
-        },
-        {
-          "image": "media/works/gabriela-02.webp",
-          "alt": "Entwurf mit Blüten, von Gabriela Gädke",
-          "w": 1080,
-          "h": 1350
-        },
-        {
-          "image": "media/works/gabriela-03.webp",
-          "alt": "Flasche mit Schriftrolle in Farbe, von Gabriela Gädke",
-          "w": 1200,
-          "h": 1600
-        },
-        {
-          "image": "media/works/gabriela-04.webp",
-          "alt": "Blumenstrauß mit Pfingstrosen, von Gabriela Gädke",
-          "w": 900,
-          "h": 1600
-        },
-        {
-          "image": "media/works/gabriela-05.webp",
-          "alt": "Schere mit Ranken, von Gabriela Gädke",
-          "w": 1200,
-          "h": 1600
-        },
-        {
-          "image": "media/works/gabriela-06.webp",
-          "alt": "Lila Blüten am Unterarm, von Gabriela Gädke",
-          "w": 1125,
-          "h": 1316
-        },
-        {
-          "image": "media/works/gabriela-07.webp",
-          "alt": "Iris mit Blüten, von Gabriela Gädke",
-          "w": 1125,
-          "h": 1500
-        },
-        {
-          "image": "media/works/gabriela-08.webp",
-          "alt": "Schmetterling mit Blüte, von Gabriela Gädke",
-          "w": 1125,
-          "h": 1275
-        },
-        {
-          "image": "media/works/gabriela-09.webp",
-          "alt": "Beeren und Blüten, von Gabriela Gädke",
-          "w": 1200,
-          "h": 1600
-        },
-        {
-          "image": "media/works/gabriela-10.webp",
-          "alt": "Lila Blüte mit Blättern, von Gabriela Gädke",
-          "w": 720,
-          "h": 960
-        },
-        {
-          "image": "media/works/gabriela-11.webp",
-          "alt": "Zitronen mit Gänseblümchen, von Gabriela Gädke",
-          "w": 1200,
-          "h": 1600
-        },
-        {
-          "image": "media/works/gabriela-12.webp",
-          "alt": "Brombeeren und Blüten, von Gabriela Gädke",
-          "w": 1200,
-          "h": 1600
-        },
-        {
-          "image": "media/works/gabriela-13.webp",
-          "alt": "Käfer in Schwarz-Grau, von Gabriela Gädke",
-          "w": 1200,
-          "h": 1600
-        },
-        {
-          "image": "media/works/gabriela-14.webp",
-          "alt": "Rote Blüte am Arm, von Gabriela Gädke",
-          "w": 1200,
-          "h": 1600
-        }
-      ],
-      "focus": "60% 34%"
-    },
-    {
       "name": "Roxy",
       "short": "Roxy",
       "styles": "Fineline · Dotwork",
@@ -980,6 +882,105 @@
       "focus": "25% 35%"
     },
     {
+      "name": "Gabriela Gädke",
+      "short": "Gabriela",
+      "styles": "Colourful Botanicals",
+      "text": "Ich steche Botanicals in kräftigen Farben: Blumen, Früchte und kleine Tiere, fein im Detail. Ich lebe inzwischen in Italien und arbeite dort in Bergamo und Mailand, komme aber regelmäßig ins Ebenholz. Wann ich wieder in Leipzig bin, erfährst du auf Instagram oder direkt im Studio.",
+      "image": "media/portrait/gabriela.webp",
+      "alt": "Porträt von Gabriela Gädke",
+      "instagram": "https://www.instagram.com/thunderthestorm/",
+      "status": "",
+      "placeholder": true,
+      "works": [
+        {
+          "image": "media/works/gabriela-01.webp",
+          "alt": "Rote Spinnenlilien, von Gabriela Gädke",
+          "w": 1125,
+          "h": 1500
+        },
+        {
+          "image": "media/works/gabriela-02.webp",
+          "alt": "Entwurf mit Blüten, von Gabriela Gädke",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "image": "media/works/gabriela-03.webp",
+          "alt": "Flasche mit Schriftrolle in Farbe, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-04.webp",
+          "alt": "Blumenstrauß mit Pfingstrosen, von Gabriela Gädke",
+          "w": 900,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-05.webp",
+          "alt": "Schere mit Ranken, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-06.webp",
+          "alt": "Lila Blüten am Unterarm, von Gabriela Gädke",
+          "w": 1125,
+          "h": 1316
+        },
+        {
+          "image": "media/works/gabriela-07.webp",
+          "alt": "Iris mit Blüten, von Gabriela Gädke",
+          "w": 1125,
+          "h": 1500
+        },
+        {
+          "image": "media/works/gabriela-08.webp",
+          "alt": "Schmetterling mit Blüte, von Gabriela Gädke",
+          "w": 1125,
+          "h": 1275
+        },
+        {
+          "image": "media/works/gabriela-09.webp",
+          "alt": "Beeren und Blüten, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-10.webp",
+          "alt": "Lila Blüte mit Blättern, von Gabriela Gädke",
+          "w": 720,
+          "h": 960
+        },
+        {
+          "image": "media/works/gabriela-11.webp",
+          "alt": "Zitronen mit Gänseblümchen, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-12.webp",
+          "alt": "Brombeeren und Blüten, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-13.webp",
+          "alt": "Käfer in Schwarz-Grau, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/gabriela-14.webp",
+          "alt": "Rote Blüte am Arm, von Gabriela Gädke",
+          "w": 1200,
+          "h": 1600
+        }
+      ],
+      "focus": "60% 34%",
+      "guest": true
+    },
+    {
       "name": "Haru",
       "short": "Haru",
       "styles": "Anime · Blackwork · Ornamental",
@@ -990,7 +991,62 @@
       "status": "",
       "guest": true,
       "focus": "45% 25%",
-      "works": []
+      "works": [
+        {
+          "image": "media/works/haru-01.webp",
+          "alt": "Roter Schmetterling mit Blütenranken und zweiter Falter am Oberschenkel, gestochen von Haru",
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "image": "media/works/haru-02.webp",
+          "alt": "Großes ornamentales Rückenstück in Schwarz, gestochen von Haru",
+          "w": 1200,
+          "h": 1424
+        },
+        {
+          "image": "media/works/haru-03.webp",
+          "alt": "Maskierte Geisterfigur in einer blau bemalten Teetasse am Oberschenkel, gestochen von Haru",
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "image": "media/works/haru-04.webp",
+          "alt": "Zwei Anime-Gesichter mit roten Akzenten am Unterarm, gestochen von Haru",
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "image": "media/works/haru-05.webp",
+          "alt": "Anime-Figur mit roten Details am Oberarm, gestochen von Haru",
+          "w": 619,
+          "h": 619
+        },
+        {
+          "image": "media/works/haru-06.webp",
+          "alt": "Anime-Frauenporträt mit Sonnenbrille und Leomuster an der Wade, gestochen von Haru",
+          "w": 1200,
+          "h": 1217
+        },
+        {
+          "image": "media/works/haru-07.webp",
+          "alt": "Fließendes schwarzes Fischmotiv in Kreisform an der Hüfte, gestochen von Haru",
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "image": "media/works/haru-08.webp",
+          "alt": "Blaue Spinnenlilie an der Hüfte, gestochen von Haru",
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "image": "media/works/haru-09.webp",
+          "alt": "Ornamentales Rückentattoo entlang der Wirbelsäule, gestochen von Haru",
+          "w": 1200,
+          "h": 1200
+        }
+      ]
     }
   ],
   "faq": [
