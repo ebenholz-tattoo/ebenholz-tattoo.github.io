@@ -25,7 +25,7 @@
   }
 
   function lightbox(d) {
-    var imgs = [].slice.call(d.querySelectorAll('.works-grid img'));
+    var imgs = [].slice.call(d.querySelectorAll('.works-grid figure:not(.reel-tile) img'));
     if (!imgs.length) return null;
     var lb = document.createElement('div');
     lb.className = 'wlb';

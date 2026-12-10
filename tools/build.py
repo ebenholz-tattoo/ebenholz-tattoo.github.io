@@ -62,6 +62,13 @@ def fhash(path):
         return "0"
 
 def artist_card(a):
+    reel_btn = reel_dlg = ""
+    if a.get("reel"):
+        rid = "reel-arbeiten-" + re.sub(r"[^a-z0-9]+", "-", a["short"].lower()).strip("-")
+        reel_btn = f'<button type="button" class="reel-btn reel-open" data-reel="{rid}" aria-label="Reel von {e(a["short"])} abspielen"><span aria-hidden="true">&#9654;</span> Reel</button>'
+        reel_dlg = (f'<dialog class="reel-dlg" id="{rid}" aria-label="Reel von {e(a["name"])}">'
+                    f'<button type="button" class="reel-close" aria-label="Schließen">&times;</button>'
+                    f'<video controls playsinline preload="none" poster="{e(a["reel"]["poster"])}" width="720" height="1280"><source src="{e(a["reel"]["video"])}" type="video/mp4"></video></dialog>')
     status = ""
     if a.get("status"):
         cls = "open" if "open" in a["status"].lower() else "closed"
@@ -81,6 +88,13 @@ def artist_card(a):
         imgs = "".join(
             f'<figure class="{"quer" if w.get("w", 1200) > w.get("h", 1500) * 1.1 else ""}"><img src="{e(w["image"])}" alt="{e(w["alt"])}" loading="lazy" width="{w.get("w", 1200)}" height="{w.get("h", 1500)}"></figure>'
             for w in a.get("works", []))
+        reel_tile = ""
+        if a.get("reel"):
+            reel_tile = (f'<figure class="reel-tile"><button type="button" class="reel-open" data-reel="reel-{wid}" aria-label="Reel von {e(a["short"])} abspielen">'
+                         f'<img src="{e(a["reel"]["poster"])}" alt="Reel: {e(a["short"])} beim Tätowieren im Ebenholz" loading="lazy" width="720" height="1280">'
+                         f'<span class="reel-play" aria-hidden="true">&#9654;</span><span class="reel-label">Reel ansehen</span></button></figure>')
+        if imgs or reel_tile:
+            imgs = reel_tile + imgs
         if not imgs:
             ig_hint = (f' Bis dahin findest du sie auf Instagram: <a href="{e(a["instagram"])}" target="_blank" rel="noopener">{e(ig_handle(a["instagram"]))}</a>.'
                        if a.get("instagram") else "")
@@ -93,7 +107,7 @@ def artist_card(a):
                         f'</dialog>')
     return f'''
       <article class="card"{(" data-visits='" + e(json.dumps(a["visits"])) + "'") if a.get("visits") else ""}>
-        <div class="card-img"><img src="{e(a["image"])}?v={fhash(a["image"])}" alt="{e(a["alt"])}" loading="lazy" style="object-position:{e(a.get("focus", "50% 50%"))}">{status}{band}</div>
+        <div class="card-img{" has-reel" if a.get("reel") else ""}"><img src="{e(a["image"])}?v={fhash(a["image"])}" alt="{e(a["alt"])}" loading="lazy" style="object-position:{e(a.get("focus", "50% 50%"))}">{status}{band}{reel_btn}</div>
         <div class="card-body">
           <h3>{e(a["name"])}</h3>
           <p class="styles">{e(a["styles"])}</p>
@@ -101,7 +115,7 @@ def artist_card(a):
           <div class="card-actions">
             {works_btn}<a class="btn btn-gold js-anfrage" data-artist="{e(a["short"])}" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a>
           </div>
-        </div>{works_dialog}
+        </div>{works_dialog}{reel_dlg}
       </article>'''
 
 
@@ -455,6 +469,7 @@ page = f'''<!doctype html>
 {ANFRAGE_DIALOG}
 <script src="works.js?v={V}" defer></script>
 <script src="guests.js?v={V}" defer></script>
+<script src="reel.js?v={V}" defer></script>
 <script src="anfahrt.js?v={V}" defer></script>
 <script src="impressionen.js?v={V}" defer></script>
 <script src="feed.js?v={V}" defer></script>

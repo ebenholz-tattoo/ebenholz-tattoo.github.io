@@ -33,6 +33,10 @@ PAIRS = [
     # Artists
     ("Finde den Artist, der zu dir passt", "Find the artist who suits you", True),
     ("Zu Gast im Ebenholz", "Visiting Ebenholz", True),
+    ("Reel ansehen", "Watch reel", True),
+    ("abspielen\"", "– play\"", False),
+    ('aria-label="Reel von ', 'aria-label="Reel by ', False),
+    ("beim Tätowieren im Ebenholz", "tattooing at Ebenholz", False),
     ("Tee wird im Atelier eingegossen, zwischen Kerzen und Teeservice", "Tea being poured in the studio, among candles and a tea set", False),
     ("Als Nächstes bei uns", "Coming up next", True),
     ("Immer wieder zu Gast", "Regular guests", True),
