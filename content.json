@@ -1702,64 +1702,70 @@
   "google_reviews_url": "https://www.google.com/maps/place/?q=place_id:ChIJoYIlekz5pkcRrb6WsxMe3LM",
   "impressionen": [
     {
-      "image": "media/atelier/n4.webp",
+      "image": "media/atelier/strip-n4.webp",
       "alt": "Linework eines großen Rückenstücks, die Vorlage hängt daneben",
-      "pos": "50% 45%"
+      "w": 1260,
+      "h": 840
     },
     {
-      "pair": [
-        {
-          "image": "media/atelier/n6.webp",
-          "alt": "Goldener Spiegel an der grünen Bilderwand, darin eine Artist"
-        },
-        {
-          "image": "media/atelier/n7.webp",
-          "alt": "Artist tätowiert eine Schulter vor einer Wand voller gerahmter Kunst"
-        }
-      ]
+      "image": "media/atelier/strip-n6.webp",
+      "alt": "Goldener Spiegel an der grünen Bilderwand, darin eine Artist",
+      "w": 560,
+      "h": 840
     },
     {
-      "image": "media/atelier/n3.webp",
+      "image": "media/atelier/strip-n7.webp",
+      "alt": "Artist tätowiert eine Schulter vor einer Wand voller gerahmter Kunst",
+      "w": 560,
+      "h": 840
+    },
+    {
+      "image": "media/atelier/strip-n3.webp",
       "alt": "Katzen-Motiv wird als Fineline am Unterarm gestochen",
-      "pos": "50% 55%"
+      "w": 1260,
+      "h": 840
     },
     {
-      "pair": [
-        {
-          "image": "media/atelier/h1.webp",
-          "alt": "Halloween im Ebenholz: zwei Gäste als Fliegenpilze unter dem Laubbogen"
-        },
-        {
-          "image": "media/atelier/h2.webp",
-          "alt": "Halloween im Ebenholz: zwei Bräute mit Kürbis und Kerzenleuchter"
-        }
-      ]
+      "image": "media/atelier/strip-h1.webp",
+      "alt": "Halloween im Ebenholz: zwei Gäste als Fliegenpilze unter dem Laubbogen",
+      "w": 560,
+      "h": 840
     },
     {
-      "pair": [
-        {
-          "image": "media/atelier/n9.webp",
-          "alt": "Rote und weiße Gladiolen vor einem Gemälde"
-        },
-        {
-          "image": "media/atelier/n10.webp",
-          "alt": "Gemälde einer Frau mit gemalten Tränen hinter Gladiolen"
-        }
-      ]
+      "image": "media/atelier/strip-h2.webp",
+      "alt": "Halloween im Ebenholz: zwei Bräute mit Kürbis und Kerzenleuchter",
+      "w": 560,
+      "h": 840
     },
     {
-      "image": "media/atelier/h5.webp",
+      "image": "media/atelier/strip-n9.webp",
+      "alt": "Rote und weiße Gladiolen vor einem Gemälde",
+      "w": 560,
+      "h": 840
+    },
+    {
+      "image": "media/atelier/strip-n10.webp",
+      "alt": "Gemälde einer Frau mit gemalten Tränen hinter Gladiolen",
+      "w": 560,
+      "h": 840
+    },
+    {
+      "image": "media/atelier/strip-h5.webp",
       "alt": "Halloween im Studio: Gäste und Team in Kostümen, schwarz-weiß",
-      "pos": "50% 40%"
+      "w": 1260,
+      "h": 840
     },
     {
-      "image": "media/atelier/c2.webp",
+      "image": "media/atelier/strip-c2.webp",
       "alt": "Tattoomaschine im Close-up",
-      "pos": "50% 50%"
+      "w": 1260,
+      "h": 840
     },
     {
-      "image": "media/eingang.webp",
-      "alt": "Eingangsbereich des Ateliers mit Chesterfield-Sofas und Bilderwand"
+      "image": "media/atelier/strip-eingang.webp",
+      "alt": "Eingangsbereich des Ateliers mit Chesterfield-Sofas und Bilderwand",
+      "w": 1493,
+      "h": 840
     }
   ],
   "studio_slides": [

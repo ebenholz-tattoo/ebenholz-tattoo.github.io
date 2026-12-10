@@ -348,3 +348,9 @@ p{margin:0 0 1em}
 .studio-show .ss-slide.on{opacity:1}
 .imp-slide{transition:opacity .9s ease}
 .imp-slide img{transition:transform 3.5s ease}
+/* Filmstreifen unter dem Hero: Bilder im Originalformat, laufen endlos von rechts nach links */
+.impressionen.filmstrip{max-width:none;padding:0;margin:0 0 24px;overflow:hidden;border-top:1px solid #3a3029;border-bottom:1px solid #3a3029;background:var(--bg2)}
+.fs-track{display:flex;width:max-content;animation:fsRun 80s linear infinite;will-change:transform}
+.fs-set{display:flex;gap:10px;padding:10px 10px 10px 0}
+.fs-set img{display:block;height:clamp(220px,30vw,420px);width:auto;max-width:none;flex:none}
+@keyframes fsRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}

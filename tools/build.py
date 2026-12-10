@@ -338,9 +338,8 @@ page = f'''<!doctype html>
   <div class="hero-img"><img src="media/atelier/hero-hoerner-ringlicht.webp" alt="Eine Artist mit Hörnern tätowiert im Atelier, im Ringlicht spiegelt sich die Bilderwand" width="1598" height="1200" fetchpriority="high"></div>
 </section>
 
-<section class="impressionen" aria-label="Eindrücke aus dem Atelier">
-  <div class="imp-track">{"".join(imp_slide(i, x) for i, x in enumerate(C.get("impressionen", [])))}</div>
-  <div class="imp-dots" role="tablist" aria-label="Bild wählen">{"".join(f'<button type="button" aria-label="Bild {i+1}"{" aria-current=\"true\"" if i == 0 else ""}></button>' for i, _ in enumerate(C.get("impressionen", [])))}</div>
+<section class="impressionen filmstrip" aria-label="Eindrücke aus dem Atelier">
+  <div class="fs-track">{"".join(f'<div class="fs-set"{" aria-hidden=\"true\"" if k else ""}>' + "".join(f'<img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" decoding="async">' for x in C.get("impressionen", [])) + '</div>' for k in (0, 1))}</div>
 </section>
 
 <section id="artists" class="band">

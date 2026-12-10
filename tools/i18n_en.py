@@ -29,7 +29,6 @@ PAIRS = [
     ("Folge uns auf Instagram", "Follow us on Instagram", True),
     ('aria-label="Unsere Bewertungen auf Google ansehen"', 'aria-label="See our reviews on Google"', False),
     ('aria-label="Eindrücke aus dem Atelier"', 'aria-label="Impressions from the atelier"', False),
-    ('aria-label="Bild wählen"', 'aria-label="Choose image"', False),
     # Artists
     ("Finde den Artist, der zu dir passt", "Find the artist who suits you", True),
     ("Zu Gast im Ebenholz", "Visiting Ebenholz", True),

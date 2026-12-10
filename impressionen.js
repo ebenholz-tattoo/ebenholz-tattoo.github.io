@@ -1,5 +1,5 @@
 /* Slideshows: laufen immer automatisch durch.
-   - .impressionen (unter dem Hero): mit Punkten, Wechsel alle 3 s
+   - Filmstreifen unter dem Hero: läuft per CSS von rechts nach links
    - .js-slideshow (z. B. Studio): ohne Bedienung, Takt aus data-interval */
 (function () {
   function run(box, slides, ms, dots) {
@@ -18,8 +18,13 @@
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
     start();
   }
-  var imp = document.querySelector('.impressionen');
-  if (imp) run(imp, [].slice.call(imp.querySelectorAll('.imp-slide')), 3000, [].slice.call(imp.querySelectorAll('.imp-dots button')));
+  // Filmstreifen unter dem Hero: Tempo nach Breite, damit es immer gleich flott läuft (~70 px/s)
+  var strip = document.querySelector('.filmstrip .fs-track');
+  if (strip) {
+    var set = strip.querySelector('.fs-set');
+    var tune = function () { var w = set.getBoundingClientRect().width; if (w) strip.style.animationDuration = (w / (innerWidth < 720 ? 45 : 70)) + 's'; };
+    tune(); addEventListener('resize', tune); addEventListener('load', tune);
+  }
   document.querySelectorAll('.js-slideshow').forEach(function (b) {
     run(b, [].slice.call(b.querySelectorAll('.ss-slide')), +b.getAttribute('data-interval') || 3500, null);
   });
