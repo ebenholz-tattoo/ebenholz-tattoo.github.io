@@ -1237,7 +1237,86 @@
           "to": "2026-12-12"
         }
       ],
-      "works": []
+      "works": [
+        {
+          "image": "media/works/vacuum-01.webp",
+          "alt": "Geflügelte Figur am Oberarm, gestochen von vacuum",
+          "w": 1200,
+          "h": 1441
+        },
+        {
+          "image": "media/works/vacuum-02.webp",
+          "alt": "Großflächiges Flügel-Ornament am Rücken, gestochen von vacuum",
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "image": "media/works/vacuum-03.webp",
+          "alt": "Ornamentale Ketten und Bögen über Schultern und Nacken, gestochen von vacuum",
+          "w": 1200,
+          "h": 1500
+        },
+        {
+          "image": "media/works/vacuum-04.webp",
+          "alt": "Gotisches Kirchenfenster-Motiv mit Figur am Unterarm, gestochen von vacuum",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/vacuum-05.webp",
+          "alt": "Flügel und Ornamente über Brust und Bauch, gestochen von vacuum",
+          "w": 1200,
+          "h": 1499
+        },
+        {
+          "image": "media/works/vacuum-06.webp",
+          "alt": "Engelsfigur mit Schwert am Oberschenkel, gestochen von vacuum",
+          "w": 1200,
+          "h": 1502
+        },
+        {
+          "image": "media/works/vacuum-07.webp",
+          "alt": "Fledermausflügel mit Sternen am Unterarm, gestochen von vacuum",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/vacuum-08.webp",
+          "alt": "Ornament mit Sternen an der Wade, gestochen von vacuum",
+          "w": 1200,
+          "h": 1500
+        },
+        {
+          "image": "media/works/vacuum-09.webp",
+          "alt": "Kirchenfenster-Ornament an Unterarm und Hand, gestochen von vacuum",
+          "w": 1200,
+          "h": 1500
+        },
+        {
+          "image": "media/works/vacuum-10.webp",
+          "alt": "Hexe auf dem Besen am Oberschenkel, gestochen von vacuum",
+          "w": 1200,
+          "h": 1499
+        },
+        {
+          "image": "media/works/vacuum-11.webp",
+          "alt": "Ornament auf dem Handrücken, gestochen von vacuum",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/vacuum-12.webp",
+          "alt": "Ornament mit Sternen am Unterarm, gestochen von vacuum",
+          "w": 1200,
+          "h": 1501
+        },
+        {
+          "image": "media/works/vacuum-13.webp",
+          "alt": "Schwert mit Blüten am Unterarm, gestochen von vacuum",
+          "w": 1200,
+          "h": 1500
+        }
+      ]
     }
   ],
   "faq": [
