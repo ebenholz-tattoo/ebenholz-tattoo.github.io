@@ -301,3 +301,10 @@ p{margin:0 0 1em}
 .btn-pay small{font-size:12px;font-weight:400;opacity:.8;letter-spacing:0;text-transform:none}
 #gutschein .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px}
 @media (max-width:560px){#gutschein .actions{grid-template-columns:1fr}}
+/* Ladeanimation: drehendes E wie auf der alten Seite */
+.preloader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s;perspective:600px}
+.is-loading .preloader{opacity:1;visibility:visible;transition:none}
+.preloader-e{font-family:var(--serif);font-size:64px;line-height:1;color:var(--gold);animation:eSpin 1.1s cubic-bezier(.45,.05,.35,1) infinite;transform-style:preserve-3d}
+.preloader-text{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--text)}
+@keyframes eSpin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.preloader-e{animation:none}}

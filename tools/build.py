@@ -213,8 +213,10 @@ page = f'''<!doctype html>
 <link rel="preload" href="fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={V}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
+<script>document.documentElement.classList.add('is-loading');setTimeout(function(){{document.documentElement.classList.remove('is-loading')}},3500);</script>
 </head>
 <body>
+<div class="preloader" aria-hidden="true"><span class="preloader-e">E</span><span class="preloader-text">{"Page is loading …" if LANG == "en" else "Seite lädt …"}</span></div>
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="site-header">
   <a class="logo" href="#top" aria-label="Ebenholz – zur Startseite"><img src="media/logo-fraktur-240.webp" srcset="media/logo-fraktur-240.webp 1x, media/logo-fraktur-480.webp 2x" alt="Ebenholz – Atelier &amp; Tattookunst" width="140" height="80"></a>
@@ -395,6 +397,7 @@ page = f'''<!doctype html>
 <script src="anfahrt.js?v={V}" defer></script>
 <script src="impressionen.js?v={V}" defer></script>
 <script src="feed.js?v={V}" defer></script>
+<script>(function(){{var t0=Date.now();function done(){{setTimeout(function(){{document.documentElement.classList.remove('is-loading')}},Math.max(0,1100-(Date.now()-t0)))}}if(document.readyState==='complete')done();else addEventListener('load',done);}})();</script>
 </body>
 </html>
 '''
