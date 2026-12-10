@@ -1059,7 +1059,62 @@
       "status": "",
       "guest": true,
       "focus": "50% 30%",
-      "works": []
+      "works": [
+        {
+          "image": "media/works/mila-01.webp",
+          "alt": "Gesicht, aus Blattwerk wachsend, am Oberarm, gestochen von Mila",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/mila-02.webp",
+          "alt": "Schwert mit fließenden Linien an der Wade, gestochen von Mila",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/mila-03.webp",
+          "alt": "Lilienranke mit Sternen am Rücken, gestochen von Mila",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/mila-04.webp",
+          "alt": "Fisch mit Skizzenlinien an den Rippen, gestochen von Mila",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/mila-05.webp",
+          "alt": "Anatomisches Herz mit organischen Linien am Arm, gestochen von Mila",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/mila-06.webp",
+          "alt": "Fließende Linien über den Rücken, gestochen von Mila",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/mila-07.webp",
+          "alt": "Kompassstern mit Fuchs an der Schulter, gestochen von Mila",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/mila-08.webp",
+          "alt": "Pfingstrose an der Schulter, gestochen von Mila",
+          "w": 1200,
+          "h": 1600
+        }
+      ],
+      "visits": [
+        {
+          "from": "2027-02-11",
+          "to": "2027-02-14"
+        }
+      ]
     }
   ],
   "faq": [

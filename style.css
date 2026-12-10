@@ -310,3 +310,7 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){.preloader-e{animation:none}}
 .faq-btns{display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 24px}
 .guests-band{border-top:0}.guests-band .cards{grid-template-columns:repeat(auto-fit,minmax(280px,360px));justify-content:center}
+.guests-sub{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:center;margin:40px 0 22px}
+.guests-sub+.cards:empty{display:none}
+.card.is-next{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.guests-band .cards[hidden]{display:none}

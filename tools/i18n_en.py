@@ -33,6 +33,8 @@ PAIRS = [
     # Artists
     ("Finde den Artist, der zu dir passt", "Find the artist who suits you", True),
     ("Zu Gast im Ebenholz", "Visiting Ebenholz", True),
+    ("Als Nächstes bei uns", "Coming up next", True),
+    ("Immer wieder zu Gast", "Regular guests", True),
     ('aria-label="Schließen"', 'aria-label="Close"', False),
     # Instagram
     ("Bleib auf dem Laufenden bei Instagram", "Stay up to date on Instagram", True),

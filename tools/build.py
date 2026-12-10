@@ -92,7 +92,7 @@ def artist_card(a):
                         f'<div class="works-foot"><a class="btn btn-gold js-anfrage" data-artist="{e(a["short"])}" href="{e(wa_link(a["short"], a.get("guest", False)))}" target="_blank" rel="noopener">Anfrage an {e(a["short"])}</a></div>'
                         f'</dialog>')
     return f'''
-      <article class="card">
+      <article class="card"{(" data-visits='" + e(json.dumps(a["visits"])) + "'") if a.get("visits") else ""}>
         <div class="card-img"><img src="{e(a["image"])}?v={fhash(a["image"])}" alt="{e(a["alt"])}" loading="lazy" style="object-position:{e(a.get("focus", "50% 50%"))}">{status}{band}</div>
         <div class="card-body">
           <h3>{e(a["name"])}</h3>
@@ -140,12 +140,46 @@ STARS = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6
 MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
 artist_opts = '<option value="">Egal / lasst mich beraten</option>' + "".join(f'<option value="{e(a["short"])}">{e(a["name"])}</option>' for a in SHOWN)
 _guests = [a for a in C["artists"] if a.get("guest") and (C.get("preview") or not a.get("placeholder"))]
+MONTHS = (["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."] if LANG != "en"
+          else ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])
+
+def next_visit(a, today):
+    vs = sorted((v for v in a.get("visits", []) if v["to"] >= today), key=lambda v: v["from"])
+    return vs[0] if vs else None
+
+def visit_label(v, today):
+    import datetime as _dt
+    f, t = (_dt.date.fromisoformat(v["from"]), _dt.date.fromisoformat(v["to"]))
+    if LANG == "en":
+        rng = (f"{MONTHS[f.month-1]} {f.day}–{t.day}" if f.month == t.month else f"{MONTHS[f.month-1]} {f.day} – {MONTHS[t.month-1]} {t.day}")
+        return f"In the studio now · until {MONTHS[t.month-1]} {t.day}" if v["from"] <= today else rng
+    rng = (f"{f.day}.–{t.day}. {MONTHS[f.month-1]}" if f.month == t.month else f"{f.day}. {MONTHS[f.month-1]} – {t.day}. {MONTHS[t.month-1]}")
+    return f"Jetzt im Studio · bis {t.day}. {MONTHS[t.month-1]}" if v["from"] <= today else rng
+
+import datetime as _dt
+_today = _dt.date.today().isoformat()
+_next = sorted([a for a in _guests if next_visit(a, _today)], key=lambda a: next_visit(a, _today)["from"])
+_rest = [a for a in _guests if a not in _next]
+
+def guest_card(a):
+    html = artist_card(a).replace('<article class="card"', f'<article data-order="{_guests.index(a)}" class="card"', 1)
+    v = next_visit(a, _today)
+    if v:
+        html = html.replace('<span class="status status-guest">Guest Artist</span>',
+                            f'<span class="status status-guest status-date">{e(visit_label(v, _today))}</span>', 1)
+        html = html.replace('class="card"', 'class="card is-next"', 1)
+    return html
+
 GUESTS = (f'''
 <section id="guests" class="band guests-band">
   <div class="wrap">
     <p class="kicker center">Guest Artists</p>
     <h2 class="center">Zu Gast im Ebenholz</h2>
-    <div class="cards">{"".join(artist_card(a) for a in _guests)}
+    <h3 class="guests-sub js-guests-next-h"{"" if _next else " hidden"}>Als Nächstes bei uns</h3>
+    <div class="cards js-guests-next">{"".join(guest_card(a) for a in _next)}
+    </div>
+    <h3 class="guests-sub js-guests-rest-h"{"" if (_next and _rest) else " hidden"}>Immer wieder zu Gast</h3>
+    <div class="cards js-guests-rest">{"".join(guest_card(a) for a in _rest)}
     </div>
   </div>
 </section>
@@ -420,6 +454,7 @@ page = f'''<!doctype html>
 </footer>
 {ANFRAGE_DIALOG}
 <script src="works.js?v={V}" defer></script>
+<script src="guests.js?v={V}" defer></script>
 <script src="anfahrt.js?v={V}" defer></script>
 <script src="impressionen.js?v={V}" defer></script>
 <script src="feed.js?v={V}" defer></script>
