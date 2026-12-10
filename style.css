@@ -332,3 +332,14 @@ p{margin:0 0 1em}
 .reel-dlg::backdrop{background:rgba(0,0,0,.85)}
 .reel-dlg video{display:block;width:100%;height:auto;max-height:86vh;aspect-ratio:9/16;background:#000}
 .reel-close{position:absolute;top:-16px;right:-16px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--bg);color:var(--gold);font-size:24px;line-height:1;cursor:pointer}
+/* Bildpool Dezember: Slideshow mit Paaren, Studio hochkant, Guestspot mit Bild */
+.imp-track{aspect-ratio:2/1}
+.imp-slide.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg)}
+.imp-slide.pair img{min-width:0}
+@media (max-width:720px){.imp-track{aspect-ratio:4/3}}
+.split>img.studio-img{flex:0 1 420px;aspect-ratio:3/4;object-fit:cover;object-position:50% 35%;border:1px solid #3a3029;margin-inline:auto}
+.guest-split{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px}
+.guest-split>img{flex:0 1 300px;min-width:0;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border:1px solid #3a3029}
+.guest-split>div{flex:0 1 460px;min-width:0}
+@media (max-width:700px){.guest-split{text-align:center}.guest-split>img{max-width:320px}}
+.hero-img img,.split>img.studio-img,.guest-split>img{height:auto}

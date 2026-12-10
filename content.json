@@ -1114,7 +1114,11 @@
           "from": "2027-02-11",
           "to": "2027-02-14"
         }
-      ]
+      ],
+      "reel": {
+        "video": "media/video/mila-reel.mp4",
+        "poster": "media/video/mila-reel.webp"
+      }
     },
     {
       "name": "Penvmbra",
@@ -1604,19 +1608,15 @@
       "alt": "Traditional-Drache mit GRL PWR von Stefanie Schreiter"
     },
     {
+      "image": "media/insta/video/halloween-2026.webp",
+      "video": "media/insta/video/halloween-2026.mp4",
+      "url": "https://www.instagram.com/ebenholz_tattoo/",
+      "alt": "Video: Halloween Walk-in Day 2026 im Ebenholz"
+    },
+    {
       "url": "https://www.instagram.com/p/DeE9JgvjO2x/",
       "image": "media/insta/post-4.webp",
       "alt": "Lilia Effects im roten Schleier"
-    },
-    {
-      "url": "https://www.instagram.com/p/Dc1PZ-Bo23m/",
-      "image": "media/insta/post-5.webp",
-      "alt": "Fineline-Tattoo am Oberarm von Andi"
-    },
-    {
-      "url": "https://www.instagram.com/p/DbGi71XMCz1/",
-      "image": "media/insta/post-6.webp",
-      "alt": "Illustration einer Frau mit Maske von Eliza Báthory"
     },
     {
       "url": "https://www.instagram.com/ebenholz_tattoo/",
@@ -1625,10 +1625,20 @@
       "alt": "Video: Facetattoo von Eliza Báthory, vorher und nachher"
     },
     {
+      "url": "https://www.instagram.com/p/Dc1PZ-Bo23m/",
+      "image": "media/insta/post-5.webp",
+      "alt": "Fineline-Tattoo am Oberarm von Andi"
+    },
+    {
       "url": "https://www.instagram.com/ebenholz_tattoo/",
       "video": "media/insta/video/bilder-aufhaengen.mp4",
       "image": "media/insta/video/bilder-aufhaengen.webp",
       "alt": "Video: Bilder aufhängen im Atelier"
+    },
+    {
+      "url": "https://www.instagram.com/p/DbGi71XMCz1/",
+      "image": "media/insta/post-6.webp",
+      "alt": "Illustration einer Frau mit Maske von Eliza Báthory"
     },
     {
       "url": "https://www.instagram.com/reel/DfRnf77BtqK/",
@@ -1636,14 +1646,32 @@
       "alt": "Marlen (Coppercat Ink) an Halloween 2026 im Ebenholz"
     },
     {
+      "image": "media/insta/video/prank-stillstand.webp",
+      "video": "media/insta/video/prank-stillstand.mp4",
+      "url": "https://www.instagram.com/ebenholz_tattoo/",
+      "alt": "Video: Spaß im Atelier – wer hält beim Tätowieren still?"
+    },
+    {
       "url": "https://www.instagram.com/reel/De3-Nkashhm/",
       "image": "media/insta/post-8.webp",
       "alt": "Facetattoo von Eliza Báthory"
     },
     {
+      "url": "https://www.instagram.com/ebenholz_tattoo/",
+      "video": "media/insta/video/xxl-weekend.mp4",
+      "image": "media/insta/video/xxl-weekend.webp",
+      "alt": "Video: XXL-Wochenende im Ebenholz"
+    },
+    {
       "url": "https://www.instagram.com/reel/Dd4I6SKB5A9/",
       "image": "media/insta/post-9.webp",
       "alt": "Steps of a Tattoo Session mit Stefanie Schreiter"
+    },
+    {
+      "image": "media/insta/video/prank-neues-tattoo.webp",
+      "video": "media/insta/video/prank-neues-tattoo.mp4",
+      "url": "https://www.instagram.com/ebenholz_tattoo/",
+      "alt": "Video: Ich, mein Kontostand und ein neues Tattoo"
     },
     {
       "url": "https://www.instagram.com/reel/DXUbfAuDNhW/",
@@ -1656,10 +1684,10 @@
       "alt": "Ansteck-Pin von Stefanie Schreiter auf einer Blüte"
     },
     {
+      "image": "media/insta/video/prank-punch.webp",
+      "video": "media/insta/video/prank-punch.mp4",
       "url": "https://www.instagram.com/ebenholz_tattoo/",
-      "video": "media/insta/video/xxl-weekend.mp4",
-      "image": "media/insta/video/xxl-weekend.webp",
-      "alt": "Video: XXL-Wochenende im Ebenholz"
+      "alt": "Video: Spaß unter Kolleginnen im Ebenholz"
     },
     {
       "url": "https://www.instagram.com/p/DOl9CGvDGkQ/",
@@ -1674,16 +1702,60 @@
   "google_reviews_url": "https://www.google.com/maps/place/?q=place_id:ChIJoYIlekz5pkcRrb6WsxMe3LM",
   "impressionen": [
     {
-      "image": "media/galerie.webp",
-      "alt": "Bilderwand im Atelier mit Kunst in Goldrahmen"
+      "image": "media/atelier/n4.webp",
+      "alt": "Linework eines großen Rückenstücks, die Vorlage hängt daneben",
+      "pos": "50% 45%"
     },
     {
-      "image": "media/print.webp",
-      "alt": "Kunstdruck mit Frauengesicht und Chrysanthemen auf einem bemalten Tisch"
+      "pair": [
+        {
+          "image": "media/atelier/n6.webp",
+          "alt": "Goldener Spiegel an der grünen Bilderwand, darin eine Artist"
+        },
+        {
+          "image": "media/atelier/n7.webp",
+          "alt": "Artist tätowiert eine Schulter vor einer Wand voller gerahmter Kunst"
+        }
+      ]
     },
     {
-      "image": "media/tee.webp",
-      "alt": "Kerzen und Teeservice im Atelier"
+      "image": "media/atelier/n3.webp",
+      "alt": "Katzen-Motiv wird als Fineline am Unterarm gestochen",
+      "pos": "50% 55%"
+    },
+    {
+      "pair": [
+        {
+          "image": "media/atelier/h1.webp",
+          "alt": "Halloween im Ebenholz: zwei Gäste als Fliegenpilze unter dem Laubbogen"
+        },
+        {
+          "image": "media/atelier/h2.webp",
+          "alt": "Halloween im Ebenholz: zwei Bräute mit Kürbis und Kerzenleuchter"
+        }
+      ]
+    },
+    {
+      "pair": [
+        {
+          "image": "media/atelier/n9.webp",
+          "alt": "Rote und weiße Gladiolen vor einem Gemälde"
+        },
+        {
+          "image": "media/atelier/n10.webp",
+          "alt": "Gemälde einer Frau mit gemalten Tränen hinter Gladiolen"
+        }
+      ]
+    },
+    {
+      "image": "media/atelier/h5.webp",
+      "alt": "Halloween im Studio: Gäste und Team in Kostümen, schwarz-weiß",
+      "pos": "50% 40%"
+    },
+    {
+      "image": "media/atelier/c2.webp",
+      "alt": "Tattoomaschine im Close-up",
+      "pos": "50% 50%"
     },
     {
       "image": "media/eingang.webp",

@@ -119,6 +119,15 @@ def artist_card(a):
       </article>'''
 
 
+def imp_slide(i, x):
+    lazy = "" if i == 0 else 'loading="lazy" '
+    if x.get("pair"):
+        imgs = "".join(f'<img src="{e(y["image"])}" alt="{e(y["alt"])}" {lazy}width="1000" height="1500" style="object-position:{e(y.get("pos", "50% 40%"))}">' for y in x["pair"])
+        return f'<figure class="imp-slide pair{" on" if i == 0 else ""}">{imgs}</figure>'
+    return (f'<figure class="imp-slide{" on" if i == 0 else ""}"><img src="{e(x["image"])}" alt="{e(x["alt"])}" {lazy}width="1800" height="1200" '
+            f'style="object-position:{e(x.get("pos", "50% 50%"))}"></figure>')
+
+
 def faq_item(f):
     return f'''
       <details>
@@ -326,11 +335,11 @@ page = f'''<!doctype html>
       <span class="ig-hero-text"><span class="ig-hero-title">Folge uns auf Instagram</span><span class="ig-hero-sub">{e(ig_handle(C["instagram"]))} · Bleib auf dem Laufenden bei Ebenholz</span></span>
     </a>
   </div>
-  <div class="hero-img"><img src="media/eingang.webp" alt="Eingangsbereich des Ateliers mit Chesterfield-Sofas und Bilderwand" width="1024" height="576" fetchpriority="high"></div>
+  <div class="hero-img"><img src="media/atelier/hero-hoerner-ringlicht.webp" alt="Eine Artist mit Hörnern tätowiert im Atelier, im Ringlicht spiegelt sich die Bilderwand" width="1598" height="1200" fetchpriority="high"></div>
 </section>
 
 <section class="impressionen" aria-label="Eindrücke aus dem Atelier">
-  <div class="imp-track">{"".join(f'<figure class="imp-slide{" on" if i == 0 else ""}"><img src="{e(x["image"])}" alt="{e(x["alt"])}" {"" if i == 0 else 'loading="lazy" '}width="1600" height="700"></figure>' for i, x in enumerate(C.get("impressionen", [])))}</div>
+  <div class="imp-track">{"".join(imp_slide(i, x) for i, x in enumerate(C.get("impressionen", [])))}</div>
   <div class="imp-dots" role="tablist" aria-label="Bild wählen">{"".join(f'<button type="button" aria-label="Bild {i+1}"{" aria-current=\"true\"" if i == 0 else ""}></button>' for i, _ in enumerate(C.get("impressionen", [])))}</div>
 </section>
 
@@ -355,7 +364,7 @@ page = f'''<!doctype html>
 </section>
 
 <section id="studio" class="split wrap">
-  <img src="media/galerie.webp" alt="Bilderwand im Atelier mit Anime-Kunst in Goldrahmen" loading="lazy" width="1024" height="576">
+  <img class="studio-img" src="media/atelier/n2.webp" alt="Artist mit Hörnern beugt sich konzentriert über ein Tattoo, warmes Licht im Atelier" loading="lazy" width="1000" height="1332">
   <div>
     <p class="kicker">Das Studio</p>
     <h2>Mit Liebe gewachsen. Nichts von der Stange.</h2>
@@ -394,10 +403,13 @@ page = f'''<!doctype html>
 </section>
 
 <section class="guest">
-  <div class="wrap center">
-    <p class="guest-title">Lust auf einen Guestspot?</p>
-    <p class="muted">Du tätowierst und möchtest als Gast bei uns arbeiten? Schreib uns eine Nachricht.</p>
-    <a class="btn btn-outline" href="mailto:{e(C["email"])}?subject=Guestspot">Guestspot anfragen</a>
+  <div class="wrap guest-split">
+    <img src="media/atelier/n8.webp" alt="Guest Artist Haru tätowiert im Ebenholz" loading="lazy" width="1000" height="1500">
+    <div>
+      <p class="guest-title">Lust auf einen Guestspot?</p>
+      <p class="muted">Du tätowierst und möchtest als Gast bei uns arbeiten? Schreib uns eine Nachricht.</p>
+      <a class="btn btn-outline" href="mailto:{e(C["email"])}?subject=Guestspot">Guestspot anfragen</a>
+    </div>
   </div>
 </section>
 
