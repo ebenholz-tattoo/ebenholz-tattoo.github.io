@@ -396,7 +396,7 @@ page = f'''<!doctype html>
 <section class="guest">
   <div class="wrap center">
     <p class="guest-title">Lust auf einen Guestspot?</p>
-    <p class="muted" lang="en">Interested in a guest spot at our studio? Write us a message.</p>
+    <p class="muted">Du tätowierst und möchtest als Gast bei uns arbeiten? Schreib uns eine Nachricht.</p>
     <a class="btn btn-outline" href="mailto:{e(C["email"])}?subject=Guestspot">Guestspot anfragen</a>
   </div>
 </section>

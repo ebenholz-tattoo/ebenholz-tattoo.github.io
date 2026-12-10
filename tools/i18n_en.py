@@ -70,6 +70,7 @@ PAIRS = [
     ("Häufige Fragen", "Frequently asked questions", True),
     ("Lust auf einen Guestspot?", "Fancy a guest spot?", True),
     ("Guestspot anfragen", "Request a guest spot", True),
+    ("Du tätowierst und möchtest als Gast bei uns arbeiten? Schreib uns eine Nachricht.", "Are you a tattoo artist and would like to work with us as a guest? Send us a message.", True),
     # Anfahrt
     ("So findest du uns", "How to find us", True),
     ("Adresse", "Address", True),
