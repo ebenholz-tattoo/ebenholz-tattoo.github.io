@@ -431,7 +431,7 @@ if LANG == "en":
     sys.path.insert(0, str(ROOT / "tools"))
     from i18n_en import translate
     page, _missing = translate(page)
-    for _a in ("src", "href", "srcset"):
+    for _a in ("src", "href", "srcset", "poster"):
         page = re.sub(_a + r'="(?!https?:|mailto:|tel:|#|\.\./|\./|data:|//)', _a + '="../', page)
     page = re.sub(r'(srcset="[^"]*)', lambda m: re.sub(r', (media/)', r', ../\1', m.group(1)), page)
     page = page.replace('og:url" content="https://ebenholz.shop/"', 'og:url" content="https://ebenholz.shop/en/"')

@@ -1047,6 +1047,19 @@
           "h": 1200
         }
       ]
+    },
+    {
+      "name": "Mila",
+      "short": "Mila",
+      "styles": "Fineline · Sketch · Nature & Fantasy",
+      "text": "Ich tätowiere in meinem ganz eigenen Stil: fließende, skizzenhafte Linien, inspiriert von Natur und Fantasy. Blumen, Fabelwesen und Gesichter wachsen bei mir mit dem Körper mit. Wann ich als Gast im Ebenholz bin, erfährst du auf Instagram.",
+      "image": "media/portrait/mila.webp",
+      "alt": "Porträt von Mila",
+      "instagram": "https://www.instagram.com/mila.delger/",
+      "status": "",
+      "guest": true,
+      "focus": "50% 30%",
+      "works": []
     }
   ],
   "faq": [
