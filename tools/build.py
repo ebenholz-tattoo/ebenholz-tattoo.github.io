@@ -50,6 +50,15 @@ def insta_tile(p):
     return (f'<a class="insta-tile{" is-video" if p.get("video") else ""}" href="{e(p["url"])}" target="_blank" rel="noopener" '
             f'aria-label="Instagram-Beitrag: {e(p["alt"])}">{media}<span class="insta-tile-ig" aria-hidden="true">{IG_ICON}</span></a>')
 
+
+def fhash(path):
+    """Kurzer Fingerabdruck einer Datei, damit Browser ausgetauschte Bilder neu laden."""
+    import hashlib
+    try:
+        return hashlib.md5((ROOT / path).read_bytes()).hexdigest()[:8]
+    except OSError:
+        return "0"
+
 def artist_card(a):
     status = ""
     if a.get("status"):
@@ -82,7 +91,7 @@ def artist_card(a):
                         f'</dialog>')
     return f'''
       <article class="card">
-        <div class="card-img"><img src="{e(a["image"])}" alt="{e(a["alt"])}" loading="lazy" style="object-position:{e(a.get("focus", "50% 50%"))}">{status}{band}</div>
+        <div class="card-img"><img src="{e(a["image"])}?v={fhash(a["image"])}" alt="{e(a["alt"])}" loading="lazy" style="object-position:{e(a.get("focus", "50% 50%"))}">{status}{band}</div>
         <div class="card-body">
           <h3>{e(a["name"])}</h3>
           <p class="styles">{e(a["styles"])}</p>
