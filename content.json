@@ -88,7 +88,10 @@
           "h": 1500
         }
       ],
-      "focus": "45% 15%"
+      "focus": "16% 13%",
+      "focus_m": "18% 8%",
+      "zoom_m": 1.55,
+      "zoom": 1.21
     },
     {
       "name": "Lilia Effects",
@@ -161,7 +164,10 @@
           "h": 1500
         }
       ],
-      "focus": "77% 50%"
+      "focus": "100% 42%",
+      "focus_m": "100% 32%",
+      "zoom_m": 1.28,
+      "zoom": 1.0
     },
     {
       "name": "Coco",
@@ -228,7 +234,10 @@
           "h": 1500
         }
       ],
-      "focus": "50% 20%"
+      "focus": "73% 57%",
+      "focus_m": "82% 41%",
+      "zoom_m": 1.0,
+      "zoom": 1.0
     },
     {
       "name": "Silvia",
@@ -313,7 +322,10 @@
           "h": 1280
         }
       ],
-      "focus": "0% 30%"
+      "focus": "0% 62%",
+      "focus_m": "0% 54%",
+      "zoom_m": 1.2,
+      "zoom": 1.18
     },
     {
       "name": "Marlen / Coppercat Ink",
@@ -392,7 +404,10 @@
           "h": 1600
         }
       ],
-      "focus": "54% 40%"
+      "focus": "59% 61%",
+      "focus_m": "64% 38%",
+      "zoom_m": 1.16,
+      "zoom": 1.1
     },
     {
       "name": "Bigos Ink",
@@ -501,7 +516,10 @@
           "h": 1200
         }
       ],
-      "focus": "43% 35%"
+      "focus": "41% 54%",
+      "focus_m": "44% 43%",
+      "zoom_m": 1.16,
+      "zoom": 1.19
     },
     {
       "name": "Andi",
@@ -580,7 +598,10 @@
           "h": 1506
         }
       ],
-      "focus": "61% 50%"
+      "focus": "17% 93%",
+      "focus_m": "32% 81%",
+      "zoom_m": 1.1,
+      "zoom": 1.17
     },
     {
       "name": "Stefanie Schreiter",
@@ -683,7 +704,10 @@
           "h": 1100
         }
       ],
-      "focus": "44% 40%"
+      "focus": "39% 55%",
+      "focus_m": "42% 23%",
+      "zoom_m": 1.4,
+      "zoom": 1.12
     },
     {
       "name": "Xia",
@@ -762,7 +786,10 @@
           "h": 1200
         }
       ],
-      "focus": "25% 35%"
+      "focus": "0% 52%",
+      "focus_m": "21% 29%",
+      "zoom_m": 1.1,
+      "zoom": 1.08
     },
     {
       "name": "Gabriela Gädke",
@@ -860,7 +887,10 @@
         }
       ],
       "focus": "60% 34%",
-      "guest": true
+      "guest": true,
+      "focus_m": "59% 24%",
+      "zoom_m": 1.0,
+      "zoom": 1.0
     },
     {
       "name": "Roxy",
@@ -970,7 +1000,10 @@
         }
       ],
       "focus": "100% 30%",
-      "guest": true
+      "guest": true,
+      "focus_m": "100% 0%",
+      "zoom_m": 1.0,
+      "zoom": 1.0
     },
     {
       "name": "Haru",
@@ -1038,7 +1071,10 @@
           "w": 1200,
           "h": 1200
         }
-      ]
+      ],
+      "focus_m": "0% 10%",
+      "zoom_m": 1.18,
+      "zoom": 1.07
     },
     {
       "name": "Mila",
@@ -1050,7 +1086,7 @@
       "instagram": "https://www.instagram.com/mila.delger/",
       "status": "",
       "guest": true,
-      "focus": "50% 30%",
+      "focus": "45% 40%",
       "works": [
         {
           "image": "media/works/mila-01.webp",
@@ -1110,7 +1146,10 @@
       "reel": {
         "video": "media/video/mila-reel.mp4",
         "poster": "media/video/mila-reel.webp"
-      }
+      },
+      "focus_m": "48% 33%",
+      "zoom_m": 1.11,
+      "zoom": 1.03
     },
     {
       "name": "Penvmbra",
@@ -1122,7 +1161,7 @@
       "instagram": "https://www.instagram.com/penvmbra_tattoo/",
       "status": "",
       "guest": true,
-      "focus": "50% 25%",
+      "focus": "18% 59%",
       "visits": [
         {
           "from": "2026-12-14",
@@ -1214,7 +1253,10 @@
           "w": 1200,
           "h": 1496
         }
-      ]
+      ],
+      "focus_m": "0% 31%",
+      "zoom_m": 1.24,
+      "zoom": 1.2
     },
     {
       "name": "vacuum",
@@ -1226,7 +1268,7 @@
       "instagram": "https://www.instagram.com/vacuumink/",
       "status": "",
       "guest": true,
-      "focus": "50% 30%",
+      "focus": "34% 79%",
       "visits": [
         {
           "from": "2026-12-11",
@@ -1312,7 +1354,10 @@
           "w": 1200,
           "h": 1500
         }
-      ]
+      ],
+      "focus_m": "28% 41%",
+      "zoom_m": 1.45,
+      "zoom": 1.24
     },
     {
       "name": "Niklas",
@@ -1324,7 +1369,7 @@
       "instagram": "https://www.instagram.com/chipslastattoo/",
       "status": "",
       "guest": true,
-      "focus": "40% 35%",
+      "focus": "13% 29%",
       "works": [
         {
           "image": "media/works/niklas-01.webp",
@@ -1416,7 +1461,10 @@
           "w": 1200,
           "h": 1600
         }
-      ]
+      ],
+      "focus_m": "0% 22%",
+      "zoom_m": 1.29,
+      "zoom": 1.27
     },
     {
       "name": "Kim",
@@ -1428,7 +1476,7 @@
       "instagram": "https://www.instagram.com/xblackmoontattoox/",
       "status": "",
       "guest": true,
-      "focus": "55% 30%",
+      "focus": "8% 57%",
       "works": [
         {
           "image": "media/works/kim-01.webp",
@@ -1530,7 +1578,10 @@
       "reel": {
         "video": "media/video/kim-reel.mp4",
         "poster": "media/video/kim-reel.webp"
-      }
+      },
+      "focus_m": "18% 28%",
+      "zoom_m": 1.12,
+      "zoom": 1.07
     }
   ],
   "faq": [
