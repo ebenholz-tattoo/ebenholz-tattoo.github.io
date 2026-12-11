@@ -216,6 +216,9 @@ HEAD_TOP, HEAD_BOT = manual_head("oben"), manual_head("unten")
 STRIP_TOP = strip_order(C.get("impressionen", []), [x for k, x in HEAD_TOP if k == "img"])
 STRIP = strip_order(C.get("impressionen", []), [x for k, x in HEAD_BOT if k == "img"])
 
+VIBE = "Ebenholz-Vibes"  # Filmstreifen-Beschriftung für alles ohne Artist
+
+
 def filmstrip(items, extra="", label="Eindrücke aus dem Atelier", eager=False, videos=None, every=3, head=()):
     """Ein Filmstreifen; nach jedem `every`-ten Bild läuft ein Video-Frame (3:4, stumm, Schleife, spielt nur wenn sichtbar)."""
     dec = ' fetchpriority="high"' if eager else ''
@@ -240,10 +243,10 @@ def filmstrip(items, extra="", label="Eindrücke aus dem Atelier", eager=False, 
         seq.reverse()
     def frame(i, kind, x, k):
         if kind == "vid":
-            return (f'<figure class="fs-frame fs-video" data-n="{i + 1}"><video class="js-autoplay" muted loop playsinline preload="none" '
+            return (f'<figure class="fs-frame fs-video" data-n="{i + 1}" data-artist="{e(x.get("artist", VIBE))}"><video class="js-autoplay" muted loop playsinline preload="none" '
                     f'poster="{e(x["poster"])}" width="480" height="640"{" aria-hidden=\"true\"" if k else f" aria-label=\"{e(x['alt'])}\""}>'
                     f'<source src="{e(x["video"])}" type="video/mp4"></video></figure>')
-        art = f' data-artist="{e(x["artist"])}"' if x.get("artist") else ""
+        art = f' data-artist="{e(x.get("artist", VIBE))}"' 
         return (f'<figure class="fs-frame" data-n="{i + 1}"{art}><img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" '
                 f'decoding="async"{dec if ((i >= len(seq) - 8 if rev else i < 4) and not k) else ""}></figure>')
     sets = "".join(f'<div class="fs-set"{" aria-hidden=\"true\"" if k else ""}>' + "".join(frame(i, kind, x, k) for i, (kind, x) in enumerate(seq)) + '</div>' for k in (0, 1))

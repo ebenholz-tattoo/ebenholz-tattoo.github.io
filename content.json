@@ -2005,7 +2005,8 @@
     {
       "video": "media/strip-video/kim.mp4",
       "poster": "media/strip-video/kim.webp",
-      "alt": "Video: Kim tätowiert ein farbiges Anime-Motiv"
+      "alt": "Video: Kim tätowiert ein farbiges Anime-Motiv",
+      "artist": "Kim"
     },
     {
       "video": "media/strip-video/halloween.mp4",
@@ -2035,7 +2036,8 @@
     {
       "video": "media/strip-video/mila.mp4",
       "poster": "media/strip-video/mila.webp",
-      "alt": "Video: Mila tätowiert als Gast im Ebenholz"
+      "alt": "Video: Mila tätowiert als Gast im Ebenholz",
+      "artist": "Mila"
     },
     {
       "video": "media/strip-video/japanmarkt.mp4",

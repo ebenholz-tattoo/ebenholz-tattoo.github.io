@@ -587,4 +587,4 @@ p{margin:0 0 1em}
 }
 /* Filmstreifen: unter Tattoo-Arbeiten steht statt der zweiten Nummer der Artist (Jonas 11.12.) */
 .fs-frame[data-artist]::after{content:attr(data-n) " ▸ " attr(data-artist);text-transform:uppercase;color:#f2bf6c;opacity:1;font-size:11px}
-@media (max-width:720px){.fs-frame[data-artist]::after{font-size:10px}}
+@media (max-width:720px){.fs-frame[data-artist]::after{font-size:10px;letter-spacing:.1em}}
