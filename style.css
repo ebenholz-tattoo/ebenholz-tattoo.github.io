@@ -580,3 +580,8 @@ p{margin:0 0 1em}
 }
 /* Gutschein Desktop: Text und Video als Block zusammen, mittig */
 @media (min-width:721px){#gutschein .split-tight{justify-content:center;gap:64px}#gutschein .split-tight>div{flex:1 1 480px;max-width:640px}#gutschein .split-tight>.gutschein-video{margin-inline:0}}
+/* Desktop: Resident Artists 3 pro Reihe, Karten breiter; Bild bleibt etwa so hoch wie vorher (Jonas 11.12.) */
+@media (min-width:861px){
+  #artists .cards>.card{flex-basis:calc((100% - 48px) / 3);max-width:470px}
+  #artists .card-img img{aspect-ratio:4/5}
+}
