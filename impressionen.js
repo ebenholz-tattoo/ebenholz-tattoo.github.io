@@ -44,8 +44,8 @@
     if (strip.getAnimations) {
       var drag = null;
       var anim = function () { return strip.getAnimations()[0]; };
-      var end = function () {
-        if (!drag) return;
+      var end = function (ev) {
+        if (!drag || (ev && ev.pointerId !== drag.id)) return;
         if (drag.moved) { try { strip.releasePointerCapture(drag.id); } catch (_) {} }
         strip.classList.remove('fs-drag');
         if (drag.wasRunning) drag.a.play();
@@ -71,7 +71,9 @@
         while (t < 0) t += d;
         drag.a.currentTime = t;
       });
-      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { strip.addEventListener(n, end); });
+      // kein 'lostpointercapture': bei Touch hält zuerst das angetippte Bild den Finger fest; wenn der Streifen
+      // ihn übernimmt, meldet das Bild "verloren" (das Ereignis steigt nach oben) und würde das Ziehen sofort beenden.
+      ['pointerup', 'pointercancel'].forEach(function (n) { strip.addEventListener(n, end); });
       strip.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
     }
   });
