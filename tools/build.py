@@ -343,6 +343,7 @@ page = f'''<!doctype html>
 <html lang="{LANG}">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ebenholz – Tattoo Atelier in Leipzig-Stötteritz</title>
 <meta name="description" content="Ebenholz – Atelier und Tattookunst in Leipzig-Stötteritz. Blackwork, Dark Art, Neo-Traditional, Fineline und mehr. Individuelle Motive, Anfrage per WhatsApp, Gutscheine online.">
