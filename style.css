@@ -578,3 +578,5 @@ p{margin:0 0 1em}
   .site-header{padding-left:3%;padding-right:3%}
   .cards>.card{max-width:380px}
 }
+/* Gutschein Desktop: Text und Video als Block zusammen, mittig */
+@media (min-width:721px){#gutschein .split-tight{justify-content:center;gap:64px}#gutschein .split-tight>div{flex:1 1 480px;max-width:640px}#gutschein .split-tight>.gutschein-video{margin-inline:0}}
