@@ -119,30 +119,42 @@ def artist_card(a):
       </article>'''
 
 
-def strip_order(items):
+def strip_order(items, prefix=()):
     """Filmstreifen mischen. Hauptregel (Jonas): immer abwechselnd Tattoo-Arbeit (tag "tattoo") und
     Vibe-Shot (alle anderen tags: arbeit, atelier, detail, halloween …) – Tattoo, Mensch, Tattoo, Mensch …
     Dafür müssen gleich viele Tattoos wie Vibe-Shots drin sein (sonst bricht der Bau mit Hinweis ab).
     Zusätzlich (auch über das Ende zurück zum Anfang):
     - nie zwei Querformate nebeneinander, höchstens drei Hochformate am Stück
     - Vibe-Gruppen (z. B. halloween) und zwei Arbeiten desselben Artists möglichst gleichmäßig verteilt
-    Viele Zufallsversuche mit festem Startwert (immer gleiches Ergebnis), der gleichmäßigste gültige gewinnt."""
+    Viele Zufallsversuche mit festem Startwert (immer gleiches Ergebnis), der gleichmäßigste gültige gewinnt.
+    prefix: die ersten Bilder, von Jonas per Hand festgelegt. Die bleiben genau so (auch wenn sie eine Regel
+    brechen); nur der Rest danach wird nach den Regeln sortiert und setzt den Wechsel passend fort."""
     import random
     tag = lambda x: x.get("tag", "sonst")
     land = lambda x: x.get("w", 1) > x.get("h", 1)
-    tats = [x for x in items if tag(x) == "tattoo"]
-    vibes = [x for x in items if tag(x) != "tattoo"]
+    prefix = list(prefix)
+    pre_ids = {id(x) for x in prefix}
+    rest = [x for x in items if id(x) not in pre_ids]
+    tats = [x for x in rest if tag(x) == "tattoo"]
+    vibes = [x for x in rest if tag(x) != "tattoo"]
+    tat_first = not prefix or tag(prefix[-1]) != "tattoo"
     if len(tats) != len(vibes):
         raise SystemExit(f"Filmstreifen: {len(tats)} Tattoos, aber {len(vibes)} Vibe-Shots – für Tattoo/Vibe im Wechsel müssen es gleich viele sein")
     n = len(items)
     if n < 4:
         return list(items)
 
+    P = len(prefix)
+
     def valid_ring(seq):
         for i in range(n):
+            if all((i + k) % n < P for k in range(2)):
+                continue  # Paar liegt ganz in Jonas' Handauswahl
             a, b = seq[i], seq[(i + 1) % n]
             if land(a) and land(b):
                 return False
+            if all((i + k) % n < P for k in range(4)):
+                continue
             if not any(land(seq[(i + k) % n]) for k in range(4)):
                 return False
         return True
@@ -170,8 +182,8 @@ def strip_order(items):
     for attempt in range(6000):
         v = vibes[:]; t = tats[:]
         rng.shuffle(v); rng.shuffle(t)
-        seq = []
-        for a_, b_ in zip(t, v):
+        seq = list(prefix)
+        for a_, b_ in (zip(t, v) if tat_first else zip(v, t)):
             seq += [a_, b_]
         if not valid_ring(seq):
             continue
@@ -182,18 +194,46 @@ def strip_order(items):
         raise SystemExit("Filmstreifen: keine gültige Reihenfolge gefunden – Hoch-/Querformat-Mix prüfen")
     return best
 
-STRIP = strip_order(C.get("impressionen", []))
 SV = C.get("strip_videos", [])
+_IMP = {x["image"]: x for x in C.get("impressionen", [])}
+_VID = {x["video"]: x for x in SV}
 
-def filmstrip(items, extra="", label="Eindrücke aus dem Atelier", eager=False, videos=None, every=3):
+
+def manual_head(key):
+    """Handauswahl aus content.json → [("img", x) / ("vid", x)]."""
+    head = []
+    for pth in C.get("strip_manual", {}).get(key, []):
+        if pth in _IMP:
+            head.append(("img", _IMP[pth]))
+        elif pth in _VID:
+            head.append(("vid", _VID[pth]))
+        else:
+            raise SystemExit(f"strip_manual[{key}]: {pth} gibt es nicht in impressionen/strip_videos")
+    return head
+
+
+HEAD_TOP, HEAD_BOT = manual_head("oben"), manual_head("unten")
+STRIP_TOP = strip_order(C.get("impressionen", []), [x for k, x in HEAD_TOP if k == "img"])
+STRIP = strip_order(C.get("impressionen", []), [x for k, x in HEAD_BOT if k == "img"])
+
+def filmstrip(items, extra="", label="Eindrücke aus dem Atelier", eager=False, videos=None, every=3, head=()):
     """Ein Filmstreifen; nach jedem `every`-ten Bild läuft ein Video-Frame (3:4, stumm, Schleife, spielt nur wenn sichtbar)."""
     dec = ' fetchpriority="high"' if eager else ''
     videos = videos or []
-    seq, vi = [], 0
-    for n, x in enumerate(items):
-        seq.append(("img", x))
-        if videos and (n + 1) % every == 0:
-            seq.append(("vid", videos[vi % len(videos)])); vi += 1
+    # Handauswahl vorne übernehmen; danach nach jedem `every`-ten Bild ein Video, zuerst die noch nicht gezeigten
+    seq = list(head)
+    shown = {id(x) for k, x in head}
+    vq = [v for v in videos if id(v) not in shown] + [v for v in videos if id(v) in shown]
+    since = 0
+    for k, x in reversed(seq):
+        if k == "vid":
+            break
+        since += 1
+    vi = 0
+    for x in items[sum(1 for k, _ in head if k == "img"):]:
+        if videos and since >= every:
+            seq.append(("vid", vq[vi % len(vq)])); vi += 1; since = 0
+        seq.append(("img", x)); since += 1
     rev = "fs-rev" in extra
     if rev:
         # oberer Streifen läuft nach rechts: Platz 1 steht beim Laden ganz rechts, danach kommen 2, 3 … von links nach
@@ -413,7 +453,7 @@ page = f'''<!doctype html>
 </header>
 
 <main id="main">
-{filmstrip(STRIP[len(STRIP) // 2:] + STRIP[:len(STRIP) // 2], " fs-top fs-rev", "Arbeiten und Eindrücke aus dem Atelier", True, SV[len(SV) // 2:] + SV[:len(SV) // 2])}
+{filmstrip(STRIP_TOP, " fs-top fs-rev", "Arbeiten und Eindrücke aus dem Atelier", True, SV[len(SV) // 2:] + SV[:len(SV) // 2], head=HEAD_TOP)}
 
 <section id="top" class="hero wrap">
   <div class="hero-text">
@@ -432,7 +472,7 @@ page = f'''<!doctype html>
   </div>
 </section>
 
-{filmstrip(STRIP, videos=SV)}
+{filmstrip(STRIP, videos=SV, head=HEAD_BOT)}
 
 <section id="artists" class="band">
   <div class="wrap">

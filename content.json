@@ -2062,5 +2062,38 @@
       "poster": "media/strip-video/waschbaer-sleeve.webp",
       "alt": "Video: Waschbär-Sleeve mit Farn und Schmetterlingen"
     }
-  ]
+  ],
+  "strip_manual": {
+    "_hinweis": "Erste Plätze der Filmstreifen, von Jonas per Hand festgelegt (Bild- oder Videopfade). Danach sortiert build.py automatisch nach den Regeln.",
+    "oben": [
+      "media/atelier/strip-tattoo-niklas-01.webp",
+      "media/atelier/strip-n4.webp",
+      "media/atelier/strip-tattoo-eliza-01.webp",
+      "media/strip-video/mila.mp4",
+      "media/atelier/strip-n3.webp",
+      "media/atelier/strip-tattoo-silvia-02.webp",
+      "media/atelier/strip-n10.webp",
+      "media/strip-video/japanmarkt.mp4",
+      "media/atelier/strip-tattoo-coco-01.webp",
+      "media/atelier/strip-h1.webp",
+      "media/atelier/strip-tattoo-lilia-01.webp",
+      "media/strip-video/bilder-aufhaengen.mp4",
+      "media/atelier/strip-c5.webp",
+      "media/atelier/strip-tattoo-stefanie-02.webp",
+      "media/atelier/strip-a2.webp"
+    ],
+    "unten": [
+      "media/atelier/strip-tattoo-niklas-01.webp",
+      "media/atelier/strip-n4.webp",
+      "media/atelier/strip-tattoo-gabriela-01.webp",
+      "media/strip-video/kim.mp4",
+      "media/atelier/strip-c10.webp",
+      "media/atelier/strip-tattoo-eliza-02.webp",
+      "media/strip-video/halloween.mp4",
+      "media/atelier/strip-n3.webp",
+      "media/atelier/strip-tattoo-stefanie-01.webp",
+      "media/strip-video/facetattoo.mp4",
+      "media/atelier/strip-n11.webp"
+    ]
+  }
 }
