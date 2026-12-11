@@ -544,3 +544,17 @@ p{margin:0 0 1em}
   .site-footer>div:nth-child(2) .f-head{display:block;margin:0;color:var(--gold-hi);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
   .site-footer>div:nth-child(2) .f-head::after{content:" ·";color:var(--soft)}
 }
+/* Zwei Filmstreifen: oben ersetzt das Hero-Bild, läuft in Gegenrichtung mit umgekehrter Bildreihenfolge */
+.fs-rev .fs-track{animation-direction:reverse}
+.impressionen.fs-top{margin:0}
+.hero{display:block;max-width:820px;text-align:center;padding-top:44px;padding-bottom:48px}
+.hero .hero-text{margin:0 auto}
+.hero .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:none;margin:0 auto 20px}
+.hero .actions .btn{flex:0 0 auto;padding-left:26px;padding-right:26px}
+.hero .lead{max-width:640px;margin-left:auto;margin-right:auto}
+.ig-hero{margin:0 auto;text-align:left}
+@media (max-width:720px){
+  .hero{padding-top:24px;padding-bottom:24px}
+  .hero .actions{display:grid;grid-template-columns:1fr 1fr}
+  .hero .actions .btn{padding-left:10px;padding-right:10px}
+}

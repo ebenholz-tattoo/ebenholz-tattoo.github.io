@@ -32,6 +32,7 @@ PAIRS = [
     # Artists
     ("Finde den Artist, der zu dir passt", "Find the artist who suits you", True),
     ("Zu Gast im Ebenholz", "Visiting Ebenholz", True),
+    ("Arbeiten und Eindrücke aus dem Atelier", "Work and impressions from the studio", False),
     ('aria-label="Menü öffnen"', 'aria-label="Open menu"', False),
     ('Tätowieren an einem farbigen Sleeve mit Rose', 'Tattooing a colourful sleeve with a rose', False),
     ('Das Motiv wird mit Stift auf die Haut vorgezeichnet', 'The design being sketched onto the skin with a marker', False),
@@ -52,7 +53,6 @@ PAIRS = [
     ('Video: Spaß im Atelier – wer hält beim Tätowieren still?', 'Video: fun in the studio – who can keep still while getting tattooed?', False),
     ('Video: Ich, mein Kontostand und ein neues Tattoo', 'Video: me, my bank account and a new tattoo', False),
     ('Video: Spaß unter Kolleginnen im Ebenholz', 'Video: fun among colleagues at Ebenholz', False),
-    ('Eine Artist mit Hörnern tätowiert im Atelier, im Ringlicht spiegelt sich die Bilderwand', 'An artist wearing horns tattoos in the studio, the gallery wall reflected in the ring light', False),
     ('Linework eines großen Rückenstücks, die Vorlage hängt daneben', 'Linework for a large back piece, with the reference hanging beside it', False),
     ('Goldener Spiegel an der grünen Bilderwand, darin eine Artist', 'Gold mirror on the green gallery wall, an artist reflected in it', False),
     ('Artist tätowiert eine Schulter vor einer Wand voller gerahmter Kunst', 'Artist tattooing a shoulder in front of a wall of framed art', False),

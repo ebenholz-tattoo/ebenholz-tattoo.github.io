@@ -184,6 +184,16 @@ def strip_order(items):
 
 STRIP = strip_order(C.get("impressionen", []))
 
+def filmstrip(items, extra="", label="Eindrücke aus dem Atelier", eager=False):
+    dec = ' fetchpriority="high"' if eager else ''
+    sets = "".join(
+        f'<div class="fs-set"{" aria-hidden=\"true\"" if k else ""}>' +
+        "".join(f'<figure class="fs-frame" data-n="{n + 1}"><img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" decoding="async"{dec if (n < 4 and not k) else ""}></figure>' for n, x in enumerate(items))
+        + '</div>' for k in (0, 1))
+    return f'<section class="impressionen filmstrip{extra}" aria-label="{label}">\n  <div class="fs-track">{sets}</div>\n</section>'
+
+
+
 def imp_slide(i, x):
     lazy = "" if i == 0 else 'loading="lazy" '
     if x.get("pair"):
@@ -387,6 +397,8 @@ page = f'''<!doctype html>
 </header>
 
 <main id="main">
+{filmstrip(list(reversed(STRIP[len(STRIP) // 2:] + STRIP[:len(STRIP) // 2])), " fs-top fs-rev", "Arbeiten und Eindrücke aus dem Atelier", True)}
+
 <section id="top" class="hero wrap">
   <div class="hero-text">
     <p class="kicker">Atelier &amp; Tattookunst · Leipzig-Stötteritz</p>
@@ -402,12 +414,9 @@ page = f'''<!doctype html>
       <span class="ig-hero-text"><span class="ig-hero-title">Folge uns auf Instagram</span><span class="ig-hero-sub">{e(ig_handle(C["instagram"]))} · Bleib auf dem Laufenden bei Ebenholz</span></span>
     </a>
   </div>
-  <div class="hero-img"><img src="media/atelier/hero-hoerner-ringlicht.webp" alt="Eine Artist mit Hörnern tätowiert im Atelier, im Ringlicht spiegelt sich die Bilderwand" width="1598" height="1200" fetchpriority="high"></div>
 </section>
 
-<section class="impressionen filmstrip" aria-label="Eindrücke aus dem Atelier">
-  <div class="fs-track">{"".join(f'<div class="fs-set"{" aria-hidden=\"true\"" if k else ""}>' + "".join(f'<figure class="fs-frame" data-n="{n + 1}"><img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" decoding="async"></figure>' for n, x in enumerate(STRIP)) + '</div>' for k in (0, 1))}</div>
-</section>
+{filmstrip(STRIP)}
 
 <section id="artists" class="band">
   <div class="wrap">

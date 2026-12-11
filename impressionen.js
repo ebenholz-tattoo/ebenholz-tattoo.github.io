@@ -19,12 +19,11 @@
     start();
   }
   // Filmstreifen unter dem Hero: Tempo nach Breite, damit es immer gleich flott läuft (~70 px/s)
-  var strip = document.querySelector('.filmstrip .fs-track');
-  if (strip) {
+  document.querySelectorAll('.filmstrip .fs-track').forEach(function (strip) {
     var set = strip.querySelector('.fs-set');
     var tune = function () { var w = set.getBoundingClientRect().width; if (w) strip.style.animationDuration = (w / (innerWidth < 720 ? 50 : 70)) + 's'; };
     tune(); addEventListener('resize', tune); addEventListener('load', tune);
-  }
+  });
   document.querySelectorAll('.js-slideshow').forEach(function (b) {
     run(b, [].slice.call(b.querySelectorAll('.ss-slide')), +b.getAttribute('data-interval') || 3500, null);
   });
