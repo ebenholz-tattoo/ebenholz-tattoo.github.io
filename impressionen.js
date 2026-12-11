@@ -22,7 +22,7 @@
   var strip = document.querySelector('.filmstrip .fs-track');
   if (strip) {
     var set = strip.querySelector('.fs-set');
-    var tune = function () { var w = set.getBoundingClientRect().width; if (w) strip.style.animationDuration = (w / (innerWidth < 720 ? 45 : 70)) + 's'; };
+    var tune = function () { var w = set.getBoundingClientRect().width; if (w) strip.style.animationDuration = (w / (innerWidth < 720 ? 50 : 70)) + 's'; };
     tune(); addEventListener('resize', tune); addEventListener('load', tune);
   }
   document.querySelectorAll('.js-slideshow').forEach(function (b) {

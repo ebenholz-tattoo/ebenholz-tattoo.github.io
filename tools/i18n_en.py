@@ -32,6 +32,7 @@ PAIRS = [
     # Artists
     ("Finde den Artist, der zu dir passt", "Find the artist who suits you", True),
     ("Zu Gast im Ebenholz", "Visiting Ebenholz", True),
+    ('aria-label="Menü öffnen"', 'aria-label="Open menu"', False),
     ('Tätowieren an einem farbigen Sleeve mit Rose', 'Tattooing a colourful sleeve with a rose', False),
     ('Das Motiv wird mit Stift auf die Haut vorgezeichnet', 'The design being sketched onto the skin with a marker', False),
     ('Fineline-Blume wird am Unterarm gestochen', 'Fineline flower being tattooed on a forearm', False),

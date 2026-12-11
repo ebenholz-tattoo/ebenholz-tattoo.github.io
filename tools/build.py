@@ -367,8 +367,9 @@ page = f'''<!doctype html>
 <div class="preloader" aria-hidden="true"><img class="preloader-e" src="{"../" if LANG == "en" else ""}media/logo-e-gold.webp" alt="" width="120" height="190"><span class="preloader-text">{"Page is loading …" if LANG == "en" else "Seite lädt …"}</span></div>
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="site-header">
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="hauptmenue" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
   <a class="logo" href="#top" aria-label="Ebenholz – zur Startseite"><img src="media/logo-fraktur-240.webp" srcset="media/logo-fraktur-240.webp 1x, media/logo-fraktur-480.webp 2x" alt="Ebenholz – Atelier &amp; Tattookunst" width="140" height="80"></a>
-  <nav aria-label="Hauptmenü">
+  <nav id="hauptmenue" aria-label="Hauptmenü">
     <a href="#artists">Artists</a>
     <a href="#instagram">Instagram</a>
     <a href="#studio">Studio</a>
@@ -545,6 +546,7 @@ page = f'''<!doctype html>
 {ANFRAGE_DIALOG}
 <script src="works.js?v={V}" defer></script>
 <script src="guests.js?v={V}" defer></script>
+<script src="mobile.js?v={V}" defer></script>
 <script src="reel.js?v={V}" defer></script>
 <script src="anfahrt.js?v={V}" defer></script>
 <script src="impressionen.js?v={V}" defer></script>
