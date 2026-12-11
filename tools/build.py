@@ -68,7 +68,7 @@ def artist_card(a):
         reel_btn = f'<button type="button" class="reel-btn reel-open" data-reel="{rid}" aria-label="Reel von {e(a["short"])} abspielen"><span aria-hidden="true">&#9654;</span> Reel</button>'
         reel_dlg = (f'<dialog class="reel-dlg" id="{rid}" aria-label="Reel von {e(a["name"])}">'
                     f'<button type="button" class="reel-close" aria-label="Schließen">&times;</button>'
-                    f'<video controls playsinline preload="none" poster="{e(a["reel"]["poster"])}" width="720" height="1280"><source src="{e(a["reel"]["video"])}" type="video/mp4"></video></dialog>')
+                    f'<video controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="{e(a["reel"]["poster"])}" width="720" height="1280"><source src="{e(a["reel"]["video"])}" type="video/mp4"></video></dialog>')
     status = ""
     if a.get("status"):
         cls = "open" if "open" in a["status"].lower() else "closed"

@@ -608,3 +608,7 @@ p{margin:0 0 1em}
 .filmstrip .fs-track{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .filmstrip .fs-track.fs-drag{cursor:grabbing}
 .filmstrip .fs-track img{-webkit-user-drag:none;pointer-events:none}
+
+/* Videos: kein „Video speichern“-Menü beim langen Drücken (iPhone) */
+video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.filmstrip video,.gutschein-video,video[aria-hidden="true"]{pointer-events:none}

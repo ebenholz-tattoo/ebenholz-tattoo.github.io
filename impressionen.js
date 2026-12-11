@@ -77,6 +77,10 @@
       strip.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
     }
   });
+  // Rechtsklick / langes Drücken auf Videos und Filmstreifen: kein Menü mit „Video speichern“
+  document.addEventListener('contextmenu', function (ev) {
+    if (ev.target.closest && ev.target.closest('video, .filmstrip, .gutschein-video')) ev.preventDefault();
+  });
   document.querySelectorAll('.js-slideshow').forEach(function (b) {
     run(b, [].slice.call(b.querySelectorAll('.ss-slide')), +b.getAttribute('data-interval') || 3500, null);
   });
