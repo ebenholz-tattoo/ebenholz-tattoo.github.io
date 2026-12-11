@@ -588,3 +588,7 @@ p{margin:0 0 1em}
 /* Filmstreifen: unter Tattoo-Arbeiten steht statt der zweiten Nummer der Artist (Jonas 11.12.) */
 .fs-frame[data-artist]::after{content:attr(data-n) " ▸ " attr(data-artist);text-transform:uppercase;color:#f2bf6c;opacity:1;font-size:11px}
 @media (max-width:720px){.fs-frame[data-artist]::after{font-size:10px;letter-spacing:.1em}}
+/* Kartenbild: Ausschnitt + Zoom je Artist, getrennt für Rechner (--fx/--fy/--z) und Handy (--fxm/--fym/--zm) */
+.ci-crop{display:block;overflow:hidden;position:relative}
+.card-img .ci-crop img{object-position:var(--fx) var(--fy);transform:scale(var(--z));transform-origin:var(--fx) var(--fy)}
+@media (max-width:720px){.card-img .ci-crop img{object-position:var(--fxm) var(--fym);transform:scale(var(--zm));transform-origin:var(--fxm) var(--fym)}}

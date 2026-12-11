@@ -107,7 +107,7 @@ def artist_card(a):
                         f'</dialog>')
     return f'''
       <article class="card"{(" data-visits='" + e(json.dumps(a["visits"])) + "'") if a.get("visits") else ""}>
-        <div class="card-img{" has-reel" if a.get("reel") else ""}"><img src="{e(a["image"])}?v={fhash(a["image"])}" alt="{e(a["alt"])}" loading="lazy" style="object-position:{e(a.get("focus", "50% 50%"))}">{status}{band}{reel_btn}</div>
+        <div class="card-img{" has-reel" if a.get("reel") else ""}"><span class="ci-crop"><img src="{e(a["image"])}?v={fhash(a["image"])}" alt="{e(a["alt"])}" loading="lazy" style="{crop_vars(a)}"></span>{status}{band}{reel_btn}</div>
         <div class="card-body">
           <h3>{e(a["name"])}</h3>
           <p class="styles">{e(a["styles"])}</p>
@@ -215,6 +215,14 @@ def manual_head(key):
 HEAD_TOP, HEAD_BOT = manual_head("oben"), manual_head("unten")
 STRIP_TOP = strip_order(C.get("impressionen", []), [x for k, x in HEAD_TOP if k == "img"])
 STRIP = strip_order(C.get("impressionen", []), [x for k, x in HEAD_BOT if k == "img"])
+
+def crop_vars(a):
+    """Bildausschnitt der Karte: focus/zoom für den Rechner, focus_m/zoom_m fürs Handy (fehlt es, gilt der Rechner-Wert)."""
+    fx, fy = (a.get("focus") or "50% 50%").split()
+    mx, my = (a.get("focus_m") or a.get("focus") or "50% 50%").split()
+    z, zm = a.get("zoom", 1), a.get("zoom_m", a.get("zoom", 1))
+    return f"--fx:{fx};--fy:{fy};--z:{z};--fxm:{mx};--fym:{my};--zm:{zm}"
+
 
 VIBE = "Ebenholz-Vibes"  # Filmstreifen-Beschriftung für alles ohne Artist
 
