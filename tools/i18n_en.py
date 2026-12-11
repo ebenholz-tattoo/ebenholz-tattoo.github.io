@@ -34,7 +34,7 @@ PAIRS = [
     ("Zu Gast im Ebenholz", "Visiting Ebenholz", True),
     ('Video: Kim tätowiert ein farbiges Anime-Motiv', 'Video: Kim tattooing a colourful anime design', False),
     ('Video: Halloween Walk-in Day im Ebenholz', 'Video: Halloween walk-in day at Ebenholz', False),
-    ('Video: Waschbär-Sleeve mit Farn und Schmetterlingen', 'Video: raccoon sleeve with ferns and butterflies', False),
+    ('Video: Waschbär-Sleeve mit Farn und Schmetterlingen, gestochen von Silvia', 'Video: raccoon sleeve with ferns and butterflies, tattooed by Silvia', False),
     ('Video: Facetattoo wird gestochen', 'Video: a face tattoo being done', False),
     ('Video: Tee wird im Atelier eingegossen', 'Video: tea being poured in the studio', False),
     ('Video: Tattoo-Wochenende im Ebenholz', 'Video: tattoo weekend at Ebenholz', False),
