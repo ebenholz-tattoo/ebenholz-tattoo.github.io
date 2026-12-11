@@ -183,13 +183,25 @@ def strip_order(items):
     return best
 
 STRIP = strip_order(C.get("impressionen", []))
+SV = C.get("strip_videos", [])
 
-def filmstrip(items, extra="", label="Eindrücke aus dem Atelier", eager=False):
+def filmstrip(items, extra="", label="Eindrücke aus dem Atelier", eager=False, videos=None, every=3):
+    """Ein Filmstreifen; nach jedem `every`-ten Bild läuft ein Video-Frame (3:4, stumm, Schleife, spielt nur wenn sichtbar)."""
     dec = ' fetchpriority="high"' if eager else ''
-    sets = "".join(
-        f'<div class="fs-set"{" aria-hidden=\"true\"" if k else ""}>' +
-        "".join(f'<figure class="fs-frame" data-n="{n + 1}"><img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" decoding="async"{dec if (n < 4 and not k) else ""}></figure>' for n, x in enumerate(items))
-        + '</div>' for k in (0, 1))
+    videos = videos or []
+    seq, vi = [], 0
+    for n, x in enumerate(items):
+        seq.append(("img", x))
+        if videos and (n + 1) % every == 0:
+            seq.append(("vid", videos[vi % len(videos)])); vi += 1
+    def frame(i, kind, x, k):
+        if kind == "vid":
+            return (f'<figure class="fs-frame fs-video" data-n="{i + 1}"><video class="js-autoplay" muted loop playsinline preload="none" '
+                    f'poster="{e(x["poster"])}" width="480" height="640"{" aria-hidden=\"true\"" if k else f" aria-label=\"{e(x['alt'])}\""}>'
+                    f'<source src="{e(x["video"])}" type="video/mp4"></video></figure>')
+        return (f'<figure class="fs-frame" data-n="{i + 1}"><img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" '
+                f'decoding="async"{dec if (i < 4 and not k) else ""}></figure>')
+    sets = "".join(f'<div class="fs-set"{" aria-hidden=\"true\"" if k else ""}>' + "".join(frame(i, kind, x, k) for i, (kind, x) in enumerate(seq)) + '</div>' for k in (0, 1))
     return f'<section class="impressionen filmstrip{extra}" aria-label="{label}">\n  <div class="fs-track">{sets}</div>\n</section>'
 
 
@@ -397,7 +409,7 @@ page = f'''<!doctype html>
 </header>
 
 <main id="main">
-{filmstrip(list(reversed(STRIP[len(STRIP) // 2:] + STRIP[:len(STRIP) // 2])), " fs-top fs-rev", "Arbeiten und Eindrücke aus dem Atelier", True)}
+{filmstrip(list(reversed(STRIP[len(STRIP) // 2:] + STRIP[:len(STRIP) // 2])), " fs-top fs-rev", "Arbeiten und Eindrücke aus dem Atelier", True, SV[len(SV) // 2:] + SV[:len(SV) // 2])}
 
 <section id="top" class="hero wrap">
   <div class="hero-text">
@@ -416,7 +428,7 @@ page = f'''<!doctype html>
   </div>
 </section>
 
-{filmstrip(STRIP)}
+{filmstrip(STRIP, videos=SV)}
 
 <section id="artists" class="band">
   <div class="wrap">

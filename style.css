@@ -558,3 +558,5 @@ p{margin:0 0 1em}
   .hero .actions{display:grid;grid-template-columns:1fr 1fr}
   .hero .actions .btn{padding-left:10px;padding-right:10px}
 }
+/* Videos im Filmstreifen: 3:4, gleiche Höhe wie die Bilder */
+.fs-video video{display:block;height:clamp(220px,30vw,420px);width:auto;aspect-ratio:3/4;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.6);background:#1a1512}

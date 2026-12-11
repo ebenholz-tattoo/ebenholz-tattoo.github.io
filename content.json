@@ -1999,5 +1999,62 @@
       "alt": "Lila Trockenblumen im Atelier",
       "pos": "50% 50%"
     }
+  ],
+  "strip_videos": [
+    {
+      "video": "media/strip-video/kim.mp4",
+      "poster": "media/strip-video/kim.webp",
+      "alt": "Video: Kim tätowiert ein farbiges Anime-Motiv"
+    },
+    {
+      "video": "media/strip-video/halloween.mp4",
+      "poster": "media/strip-video/halloween.webp",
+      "alt": "Video: Halloween Walk-in Day im Ebenholz"
+    },
+    {
+      "video": "media/strip-video/facetattoo.mp4",
+      "poster": "media/strip-video/facetattoo.webp",
+      "alt": "Video: Facetattoo wird gestochen"
+    },
+    {
+      "video": "media/strip-video/teatime.mp4",
+      "poster": "media/strip-video/teatime.webp",
+      "alt": "Video: Tee wird im Atelier eingegossen"
+    },
+    {
+      "video": "media/strip-video/xxl-weekend.mp4",
+      "poster": "media/strip-video/xxl-weekend.webp",
+      "alt": "Video: Tattoo-Wochenende im Ebenholz"
+    },
+    {
+      "video": "media/strip-video/prank-stillstand.mp4",
+      "poster": "media/strip-video/prank-stillstand.webp",
+      "alt": "Video: Spaß im Atelier"
+    },
+    {
+      "video": "media/strip-video/mila.mp4",
+      "poster": "media/strip-video/mila.webp",
+      "alt": "Video: Mila tätowiert als Gast im Ebenholz"
+    },
+    {
+      "video": "media/strip-video/japanmarkt.mp4",
+      "poster": "media/strip-video/japanmarkt.webp",
+      "alt": "Video: Ebenholz auf dem Japanmarkt"
+    },
+    {
+      "video": "media/strip-video/bilder-aufhaengen.mp4",
+      "poster": "media/strip-video/bilder-aufhaengen.webp",
+      "alt": "Video: Linework wird gestochen"
+    },
+    {
+      "video": "media/strip-video/prank-tattoo.mp4",
+      "poster": "media/strip-video/prank-tattoo.webp",
+      "alt": "Video: Ich, mein Kontostand und ein neues Tattoo"
+    },
+    {
+      "video": "media/strip-video/prank-punch.mp4",
+      "poster": "media/strip-video/prank-punch.webp",
+      "alt": "Video: Spaß unter Kolleginnen im Ebenholz"
+    }
   ]
 }
