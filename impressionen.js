@@ -30,6 +30,15 @@
       if (rev) strip.style.animationDelay = (-innerWidth / v) + 's';
     };
     tune(); addEventListener('resize', tune); addEventListener('load', tune);
+    // unterer Streifen: steht still, bis er gleich ins Bild kommt (80 px Vorlauf), läuft dann für immer.
+    // So sieht man Platz 1 zuerst und der Streifen steht nie, wenn man ihn sieht. Ohne IntersectionObserver läuft er einfach sofort.
+    if (!rev && 'IntersectionObserver' in window) {
+      strip.style.animationPlayState = 'paused';
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (x) { return x.isIntersecting; })) { strip.style.animationPlayState = 'running'; io.disconnect(); }
+      }, { rootMargin: '80px 0px 80px 0px' });
+      io.observe(strip);
+    }
   });
   document.querySelectorAll('.js-slideshow').forEach(function (b) {
     run(b, [].slice.call(b.querySelectorAll('.ss-slide')), +b.getAttribute('data-interval') || 3500, null);
