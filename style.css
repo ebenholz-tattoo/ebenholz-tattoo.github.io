@@ -612,3 +612,13 @@ p{margin:0 0 1em}
 /* Videos: kein „Video speichern“-Menü beim langen Drücken (iPhone) */
 video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .filmstrip video,.gutschein-video,video[aria-hidden="true"]{pointer-events:none}
+
+/* Kopfzeile: immer sichtbar „Zu den Künstlern“ + „Tattoo anfragen“ */
+.header-ctas{display:flex;gap:10px;align-items:center}
+.header-ctas .header-artists{padding:10px 18px;font-size:14px;white-space:nowrap}
+.header-ctas .header-cta{white-space:nowrap}
+@media (max-width:720px){
+  .header-ctas{grid-column:1 / -1;grid-row:2;justify-self:center;gap:8px}
+  .header-ctas .header-artists,.header-right .header-ctas .header-cta{min-height:0;padding:8px 16px;font-size:13px}
+}
+@media (max-width:360px){.header-ctas .header-artists,.header-right .header-ctas .header-cta{padding:8px 11px;font-size:12px}}

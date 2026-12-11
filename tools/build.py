@@ -462,7 +462,7 @@ page = f'''<!doctype html>
   <div class="header-right">
     <div class="lang-switch" role="group" aria-label="Sprache / Language"><a href="{"../" if LANG == "en" else "./"}" lang="de" hreflang="de"{' aria-current="true"' if LANG == "de" else ""}>DE</a><a href="{"./" if LANG == "en" else "en/"}" lang="en" hreflang="en"{' aria-current="true"' if LANG == "en" else ""}>EN</a></div>
     <a class="ig-pill" href="{e(C["instagram"])}" target="_blank" rel="noopener" aria-label="Ebenholz auf Instagram: {e(ig_handle(C["instagram"]))}">{IG_ICON}<span class="ig-pill-handle">{e(ig_handle(C["instagram"]))}</span></a>
-    <a class="btn btn-gold header-cta js-anfrage" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a>
+    <div class="header-ctas"><a class="btn btn-outline header-artists" href="#artists">Zu den Künstlern</a><a class="btn btn-gold header-cta js-anfrage" href="{e(wa_link())}" target="_blank" rel="noopener">Tattoo anfragen</a></div>
   </div>
 </header>
 
