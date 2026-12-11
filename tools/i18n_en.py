@@ -20,7 +20,7 @@ PAIRS = [
     ("Tattoo anfragen", "Request a tattoo", True),
     # Startbereich
     ("Atelier &amp; Tattookunst · Leipzig-Stötteritz", "Atelier &amp; tattoo art · Leipzig-Stötteritz", False),
-    ("Willkommen im Ebenholz. Hier kannst du sein, wie du bist.", "Welcome to Ebenholz. Here you can be who you are.", False),
+    ('Willkommen im Ebenholz.<span class="h1-line">Hier kannst du sein, wie du bist.</span>', 'Welcome to Ebenholz.<span class="h1-line">Here you can be who you are.</span>', False),
     ("Blackwork, Realismus, Traditional, Illustrative, Fineline und vieles mehr. Individuelle Motive, gestochen nach deinen Wünschen und den höchsten Hygienestandards.",
      "Blackwork, realism, traditional, illustrative, fineline and much more. Custom designs, tattooed to your wishes and to the highest hygiene standards.", False),
     ("Zu den Künstlern", "Meet the artists", True),

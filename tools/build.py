@@ -389,7 +389,7 @@ page = f'''<!doctype html>
 <section id="top" class="hero wrap">
   <div class="hero-text">
     <p class="kicker">Atelier &amp; Tattookunst · Leipzig-Stötteritz</p>
-    <h1>Willkommen im Ebenholz. Hier kannst du sein, wie du bist.</h1>
+    <h1>Willkommen im Ebenholz.<span class="h1-line">Hier kannst du sein, wie du bist.</span></h1>
     <p class="lead">Blackwork, Realismus, Traditional, Illustrative, Fineline und vieles mehr. Individuelle Motive, gestochen nach deinen Wünschen und den höchsten Hygienestandards.</p>
     <div class="actions">
       <a class="btn btn-gold btn-lg" href="#artists">Zu den Künstlern</a>

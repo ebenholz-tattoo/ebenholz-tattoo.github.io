@@ -1594,20 +1594,10 @@
       "alt": "Halloween-Party im Ebenholz"
     },
     {
-      "url": "https://www.instagram.com/p/DfC60ERjaSK/",
-      "image": "media/insta/post-3.webp",
-      "alt": "Traditional-Drache mit GRL PWR von Stefanie Schreiter"
-    },
-    {
       "image": "media/insta/video/halloween-2026.webp",
       "video": "media/insta/video/halloween-2026.mp4",
       "url": "https://www.instagram.com/ebenholz_tattoo/",
       "alt": "Video: Halloween Walk-in Day 2026 im Ebenholz"
-    },
-    {
-      "url": "https://www.instagram.com/p/DeE9JgvjO2x/",
-      "image": "media/insta/post-4.webp",
-      "alt": "Lilia Effects im roten Schleier"
     },
     {
       "url": "https://www.instagram.com/ebenholz_tattoo/",
@@ -1616,9 +1606,9 @@
       "alt": "Video: Facetattoo von Eliza Báthory, vorher und nachher"
     },
     {
-      "url": "https://www.instagram.com/p/Dc1PZ-Bo23m/",
-      "image": "media/insta/post-5.webp",
-      "alt": "Fineline-Tattoo am Oberarm von Andi"
+      "url": "https://www.instagram.com/p/DfC60ERjaSK/",
+      "image": "media/insta/post-3.webp",
+      "alt": "Traditional-Drache mit GRL PWR von Stefanie Schreiter"
     },
     {
       "url": "https://www.instagram.com/ebenholz_tattoo/",
@@ -1627,14 +1617,14 @@
       "alt": "Video: Bilder aufhängen im Atelier"
     },
     {
-      "url": "https://www.instagram.com/p/DbGi71XMCz1/",
-      "image": "media/insta/post-6.webp",
-      "alt": "Illustration einer Frau mit Maske von Eliza Báthory"
+      "url": "https://www.instagram.com/p/DeE9JgvjO2x/",
+      "image": "media/insta/post-4.webp",
+      "alt": "Lilia Effects im roten Schleier"
     },
     {
-      "url": "https://www.instagram.com/reel/DfRnf77BtqK/",
-      "image": "media/insta/post-7.webp",
-      "alt": "Marlen (Coppercat Ink) an Halloween 2026 im Ebenholz"
+      "url": "https://www.instagram.com/p/Dc1PZ-Bo23m/",
+      "image": "media/insta/post-5.webp",
+      "alt": "Fineline-Tattoo am Oberarm von Andi"
     },
     {
       "image": "media/insta/video/prank-stillstand.webp",
@@ -1643,9 +1633,9 @@
       "alt": "Video: Spaß im Atelier – wer hält beim Tätowieren still?"
     },
     {
-      "url": "https://www.instagram.com/reel/De3-Nkashhm/",
-      "image": "media/insta/post-8.webp",
-      "alt": "Facetattoo von Eliza Báthory"
+      "url": "https://www.instagram.com/p/DbGi71XMCz1/",
+      "image": "media/insta/post-6.webp",
+      "alt": "Illustration einer Frau mit Maske von Eliza Báthory"
     },
     {
       "url": "https://www.instagram.com/ebenholz_tattoo/",
@@ -1654,25 +1644,15 @@
       "alt": "Video: XXL-Wochenende im Ebenholz"
     },
     {
-      "url": "https://www.instagram.com/reel/Dd4I6SKB5A9/",
-      "image": "media/insta/post-9.webp",
-      "alt": "Steps of a Tattoo Session mit Stefanie Schreiter"
-    },
-    {
       "image": "media/insta/video/prank-neues-tattoo.webp",
       "video": "media/insta/video/prank-neues-tattoo.mp4",
       "url": "https://www.instagram.com/ebenholz_tattoo/",
       "alt": "Video: Ich, mein Kontostand und ein neues Tattoo"
     },
     {
-      "url": "https://www.instagram.com/reel/DXUbfAuDNhW/",
-      "image": "media/insta/post-10.webp",
-      "alt": "Wildblumen-Strauß in Farbe von Gabriela Gädke"
-    },
-    {
-      "url": "https://www.instagram.com/p/DcyoB85jSki/",
-      "image": "media/insta/post-11.webp",
-      "alt": "Ansteck-Pin von Stefanie Schreiter auf einer Blüte"
+      "url": "https://www.instagram.com/reel/DfRnf77BtqK/",
+      "image": "media/insta/post-7.webp",
+      "alt": "Marlen (Coppercat Ink) an Halloween 2026 im Ebenholz"
     },
     {
       "image": "media/insta/video/prank-punch.webp",
@@ -1681,9 +1661,9 @@
       "alt": "Video: Spaß unter Kolleginnen im Ebenholz"
     },
     {
-      "url": "https://www.instagram.com/p/DOl9CGvDGkQ/",
-      "image": "media/insta/post-12.webp",
-      "alt": "Design mit Vogelfrau und Schlangen von Eliza Báthory"
+      "url": "https://www.instagram.com/reel/De3-Nkashhm/",
+      "image": "media/insta/post-8.webp",
+      "alt": "Facetattoo von Eliza Báthory"
     }
   ],
   "anfrage_text_guest": "Hallo Ebenholz! Ich interessiere mich für ein Tattoo bei {name} (Guest Artist). Wann ist {name} das nächste Mal bei euch?\n\nMotiv-Idee:\nStelle am Körper:\nGröße (ca. cm):\nFarbig oder Black/Grey:\nMein erstes Tattoo? (ja/nein)",

@@ -477,3 +477,43 @@ p{margin:0 0 1em}
   .swipe-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#4a3f36;cursor:pointer}
   .swipe-dots button[aria-current]{background:var(--gold-hi);transform:scale(1.35)}
 }
+
+/* Runde 2 Handy-Check (11.12.) */
+.h1-line{display:block;margin-top:.12em}
+/* Karten: goldene Outline überall, Bild blendet weich in die Karte über */
+.card{border-color:var(--gold)}
+.ig-band{background:linear-gradient(to top,var(--bg) 0%,rgba(14,12,11,.82) 38%,rgba(14,12,11,.35) 72%,rgba(14,12,11,0) 100%);padding-top:64px}
+.card-img{display:flex;flex-direction:column}
+/* Termin der Guests: als goldene Leiste über dem Bild statt aufs Gesicht */
+.card-img .status.status-date{position:static;order:-1;transform:none;width:auto;max-width:none;margin:0;text-align:center;font-size:13px;letter-spacing:.1em;padding:9px 12px;box-shadow:none;white-space:normal}
+.card-img.has-reel .status-date{max-width:none}
+/* Gutschein: helles Gold wie die Buttons statt dem Braun-Rot */
+.gold-band{background:linear-gradient(135deg,#e9c88a 0%,#d4a865 55%,#c99652 100%);color:#17110b}
+@media (max-width:720px){
+  .site-header{position:sticky;top:0}
+  .hero{padding-top:14px;padding-bottom:28px;gap:16px}
+  .hero h1{margin-bottom:12px}
+  .hero .kicker{margin-bottom:8px}
+  .hero .lead{margin-bottom:16px}
+  .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:none;margin-bottom:14px}
+  .hero .actions .btn{min-height:40px;padding:8px 10px;font-size:13.5px}
+  .hero .actions .btn:first-child{grid-column:1 / -1}
+  .ig-hero{margin:0;padding:10px 12px;gap:12px}
+  .ig-hero-icon{width:40px;height:40px;border-radius:11px}
+  .ig-hero-icon .ig{width:24px;height:24px}
+  .ig-hero-title{font-size:17px}
+  .ig-hero-sub{font-size:12px}
+  .impressionen.filmstrip{margin:0}
+  .band,.split,#faq{padding-top:40px;padding-bottom:40px}
+  .band h2{margin-bottom:20px}
+  .band .kicker{margin-bottom:6px}
+  .guests-sub{margin:18px 0 12px}
+  .swipe-dots{margin-top:10px}
+  .insta{padding-top:40px;padding-bottom:8px}
+  .insta-head{flex-direction:column;align-items:center;text-align:center;margin-bottom:18px;gap:12px}
+  .insta-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+  .insta-grid .insta-tile:nth-child(n+16){display:none}
+  .split{gap:24px}
+  .split>.studio-show{order:2;max-width:360px}
+  .gold-band{padding:40px 0}
+}
