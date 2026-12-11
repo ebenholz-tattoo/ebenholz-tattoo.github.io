@@ -178,6 +178,8 @@ PAIRS = [
 # Muster mit Namen
 REGEX = [
     (r'>Arbeiten von ([^<]+)<', r'>Work by \1<'),
+    (r'aria-label="Galerie von ([^"]+) öffnen"', r'aria-label="Open gallery of \1"'),
+    (r'<span>Zur Galerie</span>', r'<span>View gallery</span>'),
     (r'aria-label="Arbeiten von ([^"]+)"', r'aria-label="Work by \1"'),
     (r'<p class="kicker">Arbeiten von</p>', r'<p class="kicker">Work by</p>'),
     (r'>Anfrage an ([^<]+)<', r'>Ask \1<'),

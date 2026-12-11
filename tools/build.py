@@ -84,7 +84,9 @@ def artist_card(a):
     works_btn = works_dialog = ""
     if True:
         wid = "arbeiten-" + re.sub(r"[^a-z0-9]+", "-", a["short"].lower()).strip("-")
-        works_btn = f'<button type="button" class="btn btn-outline" data-works="{wid}">Arbeiten von {e(a["short"])}</button>'
+        works_btn = (f'<button type="button" class="btn btn-outline btn-gallery" data-works="{wid}" aria-label="Galerie von {e(a["short"])} öffnen">'
+                     f'<svg class="gal-ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1.5"/><rect x="11" y="1" width="8" height="8" rx="1.5"/><rect x="1" y="11" width="8" height="8" rx="1.5"/><rect x="11" y="11" width="8" height="8" rx="1.5"/></svg>'
+                     f'<span>Zur Galerie</span><span class="gal-arrow" aria-hidden="true">→</span></button>')
         imgs = "".join(
             f'<figure class="{"quer" if w.get("w", 1200) > w.get("h", 1500) * 1.1 else ""}"><img src="{e(w["image"])}" alt="{e(w["alt"])}" loading="lazy" width="{w.get("w", 1200)}" height="{w.get("h", 1500)}"></figure>'
             for w in a.get("works", []))

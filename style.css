@@ -592,3 +592,19 @@ p{margin:0 0 1em}
 .ci-crop{display:block;overflow:hidden;position:relative}
 .card-img .ci-crop img{object-position:var(--fx) var(--fy);transform:scale(var(--z));transform-origin:var(--fx) var(--fy)}
 @media (max-width:720px){.card-img .ci-crop img{object-position:var(--fxm) var(--fym);transform:scale(var(--zm));transform-origin:var(--fxm) var(--fym)}}
+
+/* Galerie-Button auf den Artist-Karten: fällt auch beim schnellen Scrollen auf */
+.card-actions .btn-gallery{position:relative;overflow:hidden;gap:10px;border:1.5px solid var(--gold);color:#f2bf6c;background:rgba(191,139,72,.1);letter-spacing:.06em;text-transform:uppercase;font-size:14px;animation:galPulse 2.8s ease-out infinite}
+.btn-gallery .gal-ic{width:17px;height:17px;fill:currentColor;flex:none}
+.btn-gallery .gal-arrow{transition:transform .25s}
+.btn-gallery::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,236,200,.35),transparent);transform:skewX(-20deg);animation:galShine 3.6s ease-in-out infinite;pointer-events:none}
+.card-actions .btn-gallery:hover{background:var(--gold);color:var(--bg)}
+.btn-gallery:hover .gal-arrow{transform:translateX(4px)}
+@keyframes galShine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes galPulse{0%{box-shadow:0 0 0 0 rgba(191,139,72,.45)}70%{box-shadow:0 0 0 12px rgba(191,139,72,0)}100%{box-shadow:0 0 0 0 rgba(191,139,72,0)}}
+@media (prefers-reduced-motion:reduce){.card-actions .btn-gallery{animation:none}.btn-gallery::after{display:none}}
+
+/* Filmstreifen: mit Finger/Maus selbst verschieben, beim Loslassen läuft er weiter */
+.filmstrip .fs-track{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.filmstrip .fs-track.fs-drag{cursor:grabbing}
+.filmstrip .fs-track img{-webkit-user-drag:none;pointer-events:none}

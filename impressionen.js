@@ -1,5 +1,5 @@
 /* Slideshows: laufen immer automatisch durch.
-   - Filmstreifen unter dem Hero: läuft per CSS von rechts nach links
+   - Filmstreifen: laufen per CSS, lassen sich aber mit Finger/Maus verschieben
    - .js-slideshow (z. B. Studio): ohne Bedienung, Takt aus data-interval */
 (function () {
   function run(box, slides, ms, dots) {
@@ -38,6 +38,41 @@
         if (es.some(function (x) { return x.isIntersecting; })) { strip.style.animationPlayState = 'running'; io.disconnect(); }
       }, { rootMargin: '80px 0px 80px 0px' });
       io.observe(strip);
+    }
+    // Selbst wischen: Antippen hält den Streifen an, Ziehen verschiebt ihn nach links/rechts,
+    // Loslassen lässt ihn an der neuen Stelle weiterlaufen. Senkrechtes Scrollen bleibt beim Browser (touch-action: pan-y).
+    if (strip.getAnimations) {
+      var drag = null;
+      var anim = function () { return strip.getAnimations()[0]; };
+      var end = function () {
+        if (!drag) return;
+        if (drag.moved) { try { strip.releasePointerCapture(drag.id); } catch (_) {} }
+        strip.classList.remove('fs-drag');
+        if (drag.wasRunning) drag.a.play();
+        drag = null;
+      };
+      strip.addEventListener('pointerdown', function (ev) {
+        var a = anim();
+        if (!a || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+        drag = { x: ev.clientX, t0: a.currentTime || 0, a: a, wasRunning: a.playState === 'running', moved: false, id: ev.pointerId };
+        a.pause();
+      });
+      strip.addEventListener('pointermove', function (ev) {
+        if (!drag || ev.pointerId !== drag.id) return;
+        var dx = ev.clientX - drag.x;
+        if (!drag.moved) {
+          if (Math.abs(dx) < 5) return;
+          drag.moved = true; strip.classList.add('fs-drag');
+          try { strip.setPointerCapture(drag.id); } catch (_) {}
+        }
+        var w = set.getBoundingClientRect().width, d = drag.a.effect.getComputedTiming().duration;
+        if (!w || !d) return;
+        var t = drag.t0 + (rev ? 1 : -1) * dx / w * d;
+        while (t < 0) t += d;
+        drag.a.currentTime = t;
+      });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { strip.addEventListener(n, end); });
+      strip.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
     }
   });
   document.querySelectorAll('.js-slideshow').forEach(function (b) {
