@@ -585,3 +585,6 @@ p{margin:0 0 1em}
   #artists .cards>.card{flex-basis:calc((100% - 48px) / 3);max-width:470px}
   #artists .card-img img{aspect-ratio:4/5}
 }
+/* Filmstreifen: unter Tattoo-Arbeiten steht statt der zweiten Nummer der Artist (Jonas 11.12.) */
+.fs-frame[data-artist]::after{content:attr(data-n) " ▸ " attr(data-artist);text-transform:uppercase;color:#f2bf6c;opacity:1;font-size:11px}
+@media (max-width:720px){.fs-frame[data-artist]::after{font-size:10px}}

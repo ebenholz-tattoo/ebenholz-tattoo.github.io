@@ -243,7 +243,8 @@ def filmstrip(items, extra="", label="Eindrücke aus dem Atelier", eager=False, 
             return (f'<figure class="fs-frame fs-video" data-n="{i + 1}"><video class="js-autoplay" muted loop playsinline preload="none" '
                     f'poster="{e(x["poster"])}" width="480" height="640"{" aria-hidden=\"true\"" if k else f" aria-label=\"{e(x['alt'])}\""}>'
                     f'<source src="{e(x["video"])}" type="video/mp4"></video></figure>')
-        return (f'<figure class="fs-frame" data-n="{i + 1}"><img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" '
+        art = f' data-artist="{e(x["artist"])}"' if x.get("artist") else ""
+        return (f'<figure class="fs-frame" data-n="{i + 1}"{art}><img src="{e(x["image"])}" alt="{"" if k else e(x["alt"])}" width="{x["w"]}" height="{x["h"]}" '
                 f'decoding="async"{dec if ((i >= len(seq) - 8 if rev else i < 4) and not k) else ""}></figure>')
     sets = "".join(f'<div class="fs-set"{" aria-hidden=\"true\"" if k else ""}>' + "".join(frame(i, kind, x, k) for i, (kind, x) in enumerate(seq)) + '</div>' for k in (0, 1))
     return f'<section class="impressionen filmstrip{extra}" aria-label="{label}">\n  <div class="fs-track">{sets}</div>\n</section>'
