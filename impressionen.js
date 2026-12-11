@@ -21,7 +21,14 @@
   // Filmstreifen unter dem Hero: Tempo nach Breite, damit es immer gleich flott läuft (~70 px/s)
   document.querySelectorAll('.filmstrip .fs-track').forEach(function (strip) {
     var set = strip.querySelector('.fs-set');
-    var tune = function () { var w = set.getBoundingClientRect().width; if (w) strip.style.animationDuration = (w / (innerWidth < 720 ? 50 : 70)) + 's'; };
+    var rev = strip.closest('.fs-rev');
+    var tune = function () {
+      var w = set.getBoundingClientRect().width, v = innerWidth < 720 ? 50 : 70;
+      if (!w) return;
+      strip.style.animationDuration = (w / v) + 's';
+      // nach rechts laufender Streifen: so starten, dass Platz 1 rechts im Bild steht
+      if (rev) strip.style.animationDelay = (-innerWidth / v) + 's';
+    };
     tune(); addEventListener('resize', tune); addEventListener('load', tune);
   });
   document.querySelectorAll('.js-slideshow').forEach(function (b) {
