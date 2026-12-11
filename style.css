@@ -572,3 +572,9 @@ p{margin:0 0 1em}
   .cards>.card{flex-basis:calc((100% - 24px) / 2)}
 }
 .card-img .status-date ~ .reel-btn{top:54px}
+/* Desktop: weniger Rand links/rechts, Karten wieder in Originalgröße (max. 380 px), 4 nebeneinander */
+@media (min-width:721px){
+  .wrap{max-width:1640px;padding-left:3%;padding-right:3%}
+  .site-header{padding-left:3%;padding-right:3%}
+  .cards>.card{max-width:380px}
+}
