@@ -1,6 +1,6 @@
 {
   "_hinweis": "Alle Inhalte der Startseite. Nach jeder Änderung tools/build.py ausführen, das schreibt index.html neu.",
-  "preview": true,
+  "preview": false,
   "whatsapp": "491778033553",
   "instagram": "https://www.instagram.com/ebenholz_tattoo/",
   "email": "info@ebenholz.shop",
@@ -172,7 +172,6 @@
       "alt": "Porträt von Coco in Schwarz-Weiß",
       "instagram": "https://www.instagram.com/noirstreets/",
       "status": "",
-      "placeholder": true,
       "works": [
         {
           "image": "media/works/coco-01.webp",
@@ -240,7 +239,6 @@
       "alt": "Porträt von Silvia",
       "instagram": "https://www.instagram.com/lcf.tattoos/",
       "status": "",
-      "placeholder": true,
       "works": [
         {
           "image": "media/works/silvia-01.webp",
@@ -326,7 +324,6 @@
       "alt": "Porträt von Marlen (Coppercat Ink) im Wald",
       "instagram": "https://www.instagram.com/coppercatink/",
       "status": "",
-      "placeholder": true,
       "works": [
         {
           "image": "media/works/marlen-01.webp",
@@ -406,7 +403,6 @@
       "alt": "Porträt von Iza (Bigos Ink)",
       "instagram": "https://www.instagram.com/bigos_ink/",
       "status": "",
-      "placeholder": true,
       "works": [
         {
           "image": "media/works/iza-neu-01.webp",
@@ -516,7 +512,6 @@
       "alt": "Porträt von Andi mit Hund",
       "instagram": "https://www.instagram.com/plantbvn/",
       "status": "",
-      "placeholder": true,
       "works": [
         {
           "image": "media/works/andi-01.webp",
@@ -596,7 +591,6 @@
       "alt": "Porträt von Stefanie Schreiter",
       "instagram": "https://www.instagram.com/stefanie_schreiter/",
       "status": "",
-      "placeholder": true,
       "works": [
         {
           "image": "media/works/stefanie-01.webp",
@@ -700,7 +694,6 @@
       "alt": "Porträt von Roxy",
       "instagram": "https://www.instagram.com/kidmapu/",
       "status": "",
-      "placeholder": true,
       "works": [
         {
           "image": "media/works/roxy-01.webp",
@@ -810,7 +803,6 @@
       "alt": "Porträt von Xia",
       "instagram": "https://www.instagram.com/poet.tattoo/",
       "status": "",
-      "placeholder": true,
       "works": [
         {
           "image": "media/works/xia-01.webp",
@@ -890,7 +882,6 @@
       "alt": "Porträt von Gabriela Gädke",
       "instagram": "https://www.instagram.com/thunderthestorm/",
       "status": "",
-      "placeholder": true,
       "works": [
         {
           "image": "media/works/gabriela-01.webp",
