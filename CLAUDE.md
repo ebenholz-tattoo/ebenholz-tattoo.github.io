@@ -34,7 +34,7 @@ Lies diese Datei zuerst, bevor du an der Seite arbeitest. Sie gilt für jede Cla
 | `media/insta/` | Instagram-Kacheln (Bild/Video) |
 
 ### Wichtige Felder in `content.json`
-- `artists[]`: `name`, `short`, `styles`, `text`, `image`, `alt`, `instagram`, `status`, `works[]` (`image`, `alt`, `w`, `h`), `guest: true` für Gäste, `visits[]` (`from`/`to` ISO-Datum) für Gastbesuche.
+- `artists[]`: `name`, `short`, `styles`, `text`, `image`, `alt`, `instagram`, optional `website`/`email` (eigene Kontaktwege), `status`, `works[]` (`image`, `alt`, `w`, `h`), `guest: true` für Gäste, `visits[]` (`from`/`to` ISO-Datum) für Gastbesuche.
 - Bildausschnitt der Karte: `focus`/`zoom` (Rechner) und `focus_m`/`zoom_m` (Handy), z. B. `"focus": "16% 13%", "zoom": 1.21`. Werkzeug dafür: `fokus.html` (wird mitgebaut).
 - `impressionen[]`: Filmstreifen-Bilder (`image`, `alt`, `w`, `h`, `tag`).
 - `strip_videos[]`: Filmstreifen-Videos (`video`, `poster`, `alt`, `artist`). `artist` erscheint als Beschriftung („03 ▸ KIM“), ohne Artist steht „Ebenholz-Vibes“.
@@ -69,6 +69,7 @@ Lies diese Datei zuerst, bevor du an der Seite arbeitest. Sie gilt für jede Cla
 - Links immer vollständig mit `https://`.
 - Die Shop-WhatsApp (+49 177 8033553) ist 24/7: nirgends schreiben, dass das Atelier gerade geschlossen oder nicht erreichbar ist. Anrufe gehen nicht, nur schreiben.
 - Anfragen: Weg über das Instagram des Artists ist bevorzugt, dann Shop-WhatsApp, dann Mail.
+- Artists mit eigener Website/Mail (Felder `website`/`email` im Artist, derzeit Marlen): Im Anfrage-Fenster erscheint ihre Website, und statt des Formulars (Web3Forms geht immer an die Shop-Mail) ein direkter Mail-Link an ihre Adresse. Die Shop-WhatsApp bleibt.
 - Nur Tattoos, auch Cover-ups – keine Piercings.
 - Videos nicht herunterladbar machen (kein Kontextmenü, `controlslist="nodownload"`).
 - Keine Cookies, kein Tracking, keine externen Schriften/Skripte ohne Rücksprache (Datenschutz).

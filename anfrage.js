@@ -15,6 +15,10 @@
   var waText = document.getElementById('weg-wa-text');
   var mailBtn = document.getElementById('weg-mail');
   var title = document.getElementById('anfrage-title');
+  var web = document.getElementById('weg-web');
+  var webText = document.getElementById('weg-web-text');
+  var mailDirekt = document.getElementById('weg-mail-direkt');
+  var mailDirektText = document.getElementById('weg-mail-direkt-text');
 
   function open(artist) {
     var a = artist && D.artists[artist];
@@ -27,6 +31,17 @@
     // Reihenfolge: bei Artist-Anfrage Instagram zuerst, bei allgemeiner Anfrage WhatsApp zuerst
     if (a) wa.parentNode.insertBefore(ig, wa); else wa.parentNode.insertBefore(wa, ig);
     waText.textContent = EN ? (a ? 'This takes you to our studio WhatsApp and we\'ll connect you.' : 'This takes you to our studio WhatsApp, and we\'ll help you from there.') : (a ? 'Hier landest du bei unserer Shop-WhatsApp und wir connecten euch.' : 'Hier landest du bei unserer Shop-WhatsApp, wir helfen dir weiter.');
+    // Artist mit eigener Website / Mail (z. B. Marlen): Website zeigen, Mail direkt an sie statt Formular an info@
+    var aWeb = a && a.web, aMail = a && a.mail;
+    web.hidden = !aWeb;
+    if (aWeb) { web.href = aWeb; webText.textContent = (EN ? 'Everything about ' + artist + ' on ' : 'Alles über ' + artist + ' auf ') + aWeb.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + '.'; }
+    mailDirekt.hidden = !aMail;
+    mailBtn.hidden = !!aMail;
+    if (aMail) {
+      mailDirekt.href = 'mailto:' + aMail + '?subject=' + encodeURIComponent((EN ? 'Tattoo request for ' : 'Tattoo-Anfrage an ') + artist);
+      mailDirektText.textContent = (EN ? 'Prefer email? Write to ' + artist + ' directly at ' : 'Lieber per Mail? Schreib ' + artist + ' direkt an ') + aMail + '.';
+    }
+    if (aWeb) wa.parentNode.insertBefore(web, wa);
     form.hidden = true; ok.hidden = true; err.hidden = true;
     mailBtn.classList.remove('active');
     form.elements.artist.value = a ? artist : '';
