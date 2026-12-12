@@ -22,40 +22,64 @@
       "status": "",
       "works": [
         {
-          "image": "media/works/eliza-01.webp",
-          "alt": "Großes Rückenstück, gestochen von Eliza Báthory",
-          "w": 1200,
-          "h": 1500
-        },
-        {
-          "image": "media/works/eliza-02.webp",
-          "alt": "Frauenporträt am Oberschenkel, gestochen von Eliza Báthory",
+          "image": "media/works/eliza-rueckenstueck-kitsune.webp",
+          "alt": "Großes Rückenstück mit Fuchsmaske und Frauengesicht zwischen Chrysanthemen, gestochen von Eliza Báthory",
           "w": 1200,
           "h": 1597
         },
         {
-          "image": "media/works/eliza-03.webp",
-          "alt": "Figur mit Helm am Oberschenkel, gestochen von Eliza Báthory",
-          "w": 1200,
-          "h": 1200
+          "image": "media/works/eliza-oberschenkel-spinnenfrau.webp",
+          "alt": "Frauenkopf mit Spinnenbeinen und Haarschleife am Oberschenkel, gestochen von Eliza Báthory",
+          "w": 990,
+          "h": 1457
         },
         {
-          "image": "media/works/eliza-04.webp",
-          "alt": "Blüten und Stern auf Brust und Schultern, gestochen von Eliza Báthory",
-          "w": 1200,
-          "h": 1199
-        },
-        {
-          "image": "media/works/eliza-05.webp",
-          "alt": "Facetattoo mit Blüten an Schläfe und Wange, gestochen von Eliza Báthory",
+          "image": "media/works/eliza-oberschenkel-portraet.webp",
+          "alt": "Frauenporträt mit Schleier am Oberschenkel, gestochen von Eliza Báthory",
           "w": 1200,
           "h": 1600
         },
         {
-          "image": "media/works/eliza-06.webp",
-          "alt": "Zwei Porträts an den Waden, gestochen von Eliza Báthory",
+          "image": "media/works/eliza-unterarme-spinnenfrau.webp",
+          "alt": "Frau mit Spinnenbeinen und Blüten auf beiden Unterarmen, gestochen von Eliza Báthory",
           "w": 1200,
-          "h": 1489
+          "h": 1697
+        },
+        {
+          "image": "media/works/eliza-schultern-pfingstrosen-1.webp",
+          "alt": "Pfingstrosen, Schlangen und Stern auf Schultern und Brust, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 777
+        },
+        {
+          "image": "media/works/eliza-oberarm-ruestungshand.webp",
+          "alt": "Rüstungshand mit Stern am Oberarm, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 2000
+        },
+        {
+          "image": "media/works/eliza-oberschenkel-helm.webp",
+          "alt": "Figur mit Helm am Oberschenkel, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "image": "media/works/eliza-wade-fledermausfrau.webp",
+          "alt": "Frauenporträt mit Fledermausflügel und Schleife an der Wade, gestochen von Eliza Báthory",
+          "w": 1126,
+          "h": 1695
+        },
+        {
+          "image": "media/works/eliza-schultern-pfingstrosen-2.webp",
+          "alt": "Pfingstrosen, Schlangen und Stern auf Schultern und Brust, zweite Ansicht, gestochen von Eliza Báthory",
+          "w": 1200,
+          "h": 825
+        },
+        {
+          "image": "media/works/eliza-wade-dolch.webp",
+          "alt": "Hände mit Dolch an der Wade, gestochen von Eliza Báthory",
+          "w": 1115,
+          "h": 1422
         },
         {
           "image": "media/works/eliza-07.webp",
@@ -64,16 +88,10 @@
           "h": 1592
         },
         {
-          "image": "media/works/eliza-08.webp",
-          "alt": "Rüstungshand am Oberarm, gestochen von Eliza Báthory",
-          "w": 1200,
-          "h": 1497
-        },
-        {
-          "image": "media/works/eliza-09.webp",
-          "alt": "Frauenporträt am Unterarm, gestochen von Eliza Báthory",
-          "w": 1200,
-          "h": 1200
+          "image": "media/works/eliza-wade-speer.webp",
+          "alt": "Speer mit Sonnenstern an der Wade, gestochen von Eliza Báthory",
+          "w": 887,
+          "h": 1365
         },
         {
           "image": "media/works/eliza-10.webp",
