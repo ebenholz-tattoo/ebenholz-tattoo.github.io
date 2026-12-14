@@ -69,7 +69,7 @@ Lies diese Datei zuerst, bevor du an der Seite arbeitest. Sie gilt für jede Cla
 - Links immer vollständig mit `https://`.
 - Die Shop-WhatsApp (+49 177 8033553) ist 24/7: nirgends schreiben, dass das Atelier gerade geschlossen oder nicht erreichbar ist. Anrufe gehen nicht, nur schreiben.
 - Anfragen: Weg über das Instagram des Artists ist bevorzugt, dann Shop-WhatsApp, dann Mail.
-- Artists mit eigener Website/Mail (Felder `website`/`email` im Artist, derzeit Marlen): Im Anfrage-Fenster erscheint ihre Website, und statt des Formulars (Web3Forms geht immer an die Shop-Mail) ein direkter Mail-Link an ihre Adresse. Die Shop-WhatsApp bleibt.
+- Artists mit eigener Website/Mail (Felder `website`/`email` im Artist, derzeit Marlen mit Website + Mail, Coco nur mit Mail): Im Anfrage-Fenster erscheint ihre Website, und statt des Formulars (Web3Forms geht immer an die Shop-Mail) ein direkter Mail-Link an ihre Adresse. Die Shop-WhatsApp bleibt.
 - Nur Tattoos, auch Cover-ups – keine Piercings.
 - Videos nicht herunterladbar machen (kein Kontextmenü, `controlslist="nodownload"`).
 - Keine Cookies, kein Tracking, keine externen Schriften/Skripte ohne Rücksprache (Datenschutz).
