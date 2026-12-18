@@ -38,6 +38,7 @@
 .gs-ov.f1{top:30.2%}.gs-ov.f2{top:38.95%}.gs-ov.f3{top:47.7%}
 .gs-ov.nr{left:5.24%;top:60.5%;font:600 1.05cqw/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#6d5636}
 .gs-ov.nr b{display:block;margin-top:.9cqw;font:600 2.1cqw/1 var(--sans);letter-spacing:.08em;text-transform:none;color:#1a1512}
+.gs-ov.nr em{display:block;margin-top:.8cqw;font:600 1.05cqw/1 var(--sans);font-style:normal;letter-spacing:.2em;color:#6d5636}
 .gs-ov.dig{left:37.14%;top:60.9%;padding:.7cqw 1.4cqw;border:1px solid #bf8b48;border-radius:99px;font:600 .95cqw/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#6d5636;background:rgba(191,139,72,.08)}
 .gs-ov.ded{left:43%;top:64.6%;width:51.8%;white-space:normal;font:italic 500 2.15cqw/4.31cqw var(--serif);color:#3b2d22;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 

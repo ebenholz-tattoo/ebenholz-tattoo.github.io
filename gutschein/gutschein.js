@@ -8,7 +8,7 @@ const film=/[?&]film\b/.test(location.search);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Angaben aus dem Link ---------- */
-const KEYS=['n','w','f','v','d','m','x']; // x=1: vom Käufer verschenkt
+const KEYS=['n','w','f','v','d','m','x','c']; // x=1: vom Käufer verschenkt, c: Prüfcode aus dem Werkzeug des Ateliers
 
 function readData(){
   const h=location.hash.slice(1);
@@ -55,7 +55,7 @@ function render(){
     if(data.f) f.appendChild(el('span','gs-ov ln f1',data.f));
     if(data.v) f.appendChild(el('span','gs-ov ln f2',data.v));
     if(date) f.appendChild(el('span','gs-ov ln f3',date));
-    if(data.n){const n=el('span','gs-ov nr','Gutschein-Nr.');n.appendChild(el('b',null,data.n));f.appendChild(n);}
+    if(data.n){const n=el('span','gs-ov nr','Gutschein-Nr.');n.appendChild(el('b',null,data.n));if(data.c){n.appendChild(el('em',null,'Prüfcode '+data.c));}f.appendChild(n);}
     f.appendChild(el('span','gs-ov dig','Digital gültig'));
   });
   if(data.m) document.querySelectorAll('[data-face="top"]').forEach(f=>f.appendChild(el('span','gs-ov ded',data.m)));
@@ -65,7 +65,7 @@ function render(){
     ? (data.v?`${data.v} schenkt dir ein Tattoo im Ebenholz. Ein Stück Kunst, das bleibt.`:'Hier ist dein Tattoo-Gutschein vom Ebenholz. Ein Stück Kunst, das bleibt.')
     : (data.v?`Danke für deinen Kauf, ${data.v}! Hier ist der Tattoo-Gutschein. Er ist digital genauso gültig wie die gedruckte Karte.`
              :'Hier ist dein Tattoo-Gutschein. Er ist digital genauso gültig wie die gedruckte Karte.');
-  [['Wert',val?val+' €':''],['Gutschein-Nr.',data.n],['Für',data.f],['Von',data.v],['Ausgestellt am',date]].forEach(([k,v])=>{
+  [['Wert',val?val+' €':''],['Gutschein-Nr.',data.n],['Prüfcode',data.c],['Für',data.f],['Von',data.v],['Ausgestellt am',date]].forEach(([k,v])=>{
     if(!v) return; const d=el('div');d.appendChild(el('dt',null,k));d.appendChild(el('dd',null,v));facts.appendChild(d);
   });
   if(data.n){
