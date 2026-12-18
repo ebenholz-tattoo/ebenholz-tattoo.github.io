@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="/media/favicon-48.png">
 <link rel="preload" as="image" href="/gutschein/karte-front.webp">
 <link rel="stylesheet" href="/style.css?v=70">
-<link rel="stylesheet" href="/gutschein/gutschein.css?v=1">
+<link rel="stylesheet" href="/gutschein/gutschein.css?v=2">
 </head>
 <body class="gs-page">
 <header class="site-header">
@@ -30,12 +30,12 @@
     <div class="gs-scene" id="gs-scene" aria-label="Gutschein in 3D. Ziehen zum Drehen, antippen zum Öffnen." role="img">
       <div class="gs-card" id="gs-card">
         <div class="gs-base">
-          <div class="gs-face gs-in-bot" data-face="bot"><img src="/gutschein/karte-inside-bot.webp" alt="" width="1586" height="1122" draggable="false"></div>
+          <div class="gs-face gs-in-bot" data-face="bot"><img src="/gutschein/karte-inside-bot.webp" alt="" width="1586" height="1122" draggable="false"><span class="gs-dim"></span></div>
           <div class="gs-face gs-back"><img src="/gutschein/karte-back.webp" alt="" width="1586" height="1122" draggable="false"></div>
         </div>
         <div class="gs-cover">
-          <div class="gs-face gs-front"><img src="/gutschein/karte-front.webp" alt="" width="1586" height="1122" draggable="false"><span class="gs-shine"></span></div>
-          <div class="gs-face gs-in-top" data-face="top"><img src="/gutschein/karte-inside-top.webp" alt="" width="1586" height="1122" draggable="false"></div>
+          <div class="gs-face gs-front"><img src="/gutschein/karte-front.webp" alt="" width="1586" height="1122" draggable="false"><span class="gs-shine"></span><span class="gs-dim"></span></div>
+          <div class="gs-face gs-in-top" data-face="top"><img src="/gutschein/karte-inside-top.webp" alt="" width="1586" height="1122" draggable="false"><span class="gs-dim"></span></div>
         </div>
       </div>
       <div class="gs-floor" aria-hidden="true"></div>
@@ -46,6 +46,38 @@
     </div>
     <p class="gs-hint">Zum Drehen ziehen oder wischen.</p>
   </div>
+
+
+  <section class="gs-who" id="gs-who" hidden aria-labelledby="gs-h-who">
+    <h2 id="gs-h-who" class="gs-h2">Für dich oder zum Verschenken?</h2>
+    <div class="gs-choice">
+      <button type="button" class="gs-btn" id="gs-me" aria-pressed="false">Der ist für mich</button>
+      <button type="button" class="gs-btn gs-pri" id="gs-give" aria-pressed="false">Ich verschenke ihn</button>
+    </div>
+    <p class="gs-ok" id="gs-me-ok" hidden>Perfekt, dann ist alles fertig. Zeig diese Seite oder die Mail einfach beim Termin.</p>
+    <form class="gs-form" id="gs-gift" hidden novalidate>
+      <p class="gs-flead">Trag ein, für wen er ist, und schreib ein paar persönliche Worte. Alles erscheint sofort auf der Karte oben. Danach bekommst du einen eigenen Link zum Weiterschicken.</p>
+      <label for="gs-gf">Für <small>Name der beschenkten Person</small></label>
+      <input id="gs-gf" maxlength="40" autocomplete="off" required>
+      <label for="gs-gv">Von <small>dein Name</small></label>
+      <input id="gs-gv" maxlength="40" autocomplete="off">
+      <label for="gs-gm">Persönliche Worte <small>optional, bis zu drei Zeilen</small></label>
+      <textarea id="gs-gm" maxlength="160" rows="3"></textarea>
+      <button type="submit" class="gs-btn gs-pri">Geschenk-Link erstellen</button>
+    </form>
+    <div class="gs-sharebox" id="gs-share" hidden>
+      <p class="gs-ok"><b>Fertig!</b> Mit diesem Link öffnet die beschenkte Person ihre eigene Karte:</p>
+      <p class="gs-glink" id="gs-glink"></p>
+      <div class="gs-actions">
+        <a class="gs-btn gs-pri" id="gs-sw" href="#" target="_blank" rel="noopener">Per WhatsApp schicken</a>
+        <a class="gs-btn" id="gs-sm" href="#">Per Mail schicken</a>
+        <button type="button" class="gs-btn" id="gs-sc">Link kopieren</button>
+        <button type="button" class="gs-btn" id="gs-sn" hidden>Teilen …</button>
+      </div>
+      <p class="gs-status" id="gs-sst" aria-live="polite"></p>
+      <p class="gs-flead">Lieber ausgedruckt überreichen? Ganz unten „Als PDF sichern“ antippen, dann ist die Widmung mit drauf.</p>
+    </div>
+  </section>
 
   <section class="gs-info" aria-labelledby="gs-h-info">
     <h2 id="gs-h-info" class="gs-h2">Dein Gutschein</h2>
@@ -81,6 +113,6 @@
 </div>
 
 <footer class="site-footer wrap"><p>Ebenholz · Sommerfelder Str. 34 · 04299 Leipzig</p><div class="f-links"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></div></footer>
-<script src="/gutschein/gutschein.js?v=1"></script>
+<script src="/gutschein/gutschein.js?v=2"></script>
 </body>
 </html>
