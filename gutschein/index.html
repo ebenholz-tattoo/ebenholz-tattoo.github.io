@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein Gutschein – Ebenholz</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Dein Tattoo-Gutschein vom Ebenholz">
+<meta property="og:description" content="Ein Stück Kunst, das bleibt. Öffne deinen Gutschein.">
+<meta property="og:image" content="https://ebenholz.shop/gutschein/karte-vorschau.jpg">
+<link rel="icon" type="image/png" href="/media/favicon-48.png">
+<link rel="preload" as="image" href="/gutschein/karte-front.webp">
+<link rel="stylesheet" href="/style.css?v=70">
+<link rel="stylesheet" href="/gutschein/gutschein.css?v=1">
+</head>
+<body class="gs-page">
+<header class="site-header">
+  <a class="logo" href="/" aria-label="Ebenholz – zur Startseite"><img src="/media/logo-fraktur-240.webp" alt="Ebenholz – Atelier &amp; Tattookunst" width="140" height="80"></a>
+  <nav aria-label="Hauptmenü"><a href="/#artists">Artists</a><a href="/#studio">Studio</a><a href="/#gutschein">Gutschein</a><a href="/#faq">FAQ</a><a href="/#kontakt">Kontakt</a></nav>
+</header>
+
+<main id="main" class="gs-wrap">
+  <p class="gs-kick">Ebenholz · Leipzig</p>
+  <h1 class="gs-title" id="gs-title">Danke für deinen Kauf!</h1>
+  <p class="gs-sub" id="gs-sub">Hier ist dein Tattoo-Gutschein. Er ist digital genauso gültig wie die gedruckte Karte.</p>
+
+  <div class="gs-stage" id="gs-stage">
+    <div class="gs-scene" id="gs-scene" aria-label="Gutschein in 3D. Ziehen zum Drehen, antippen zum Öffnen." role="img">
+      <div class="gs-card" id="gs-card">
+        <div class="gs-base">
+          <div class="gs-face gs-in-bot" data-face="bot"><img src="/gutschein/karte-inside-bot.webp" alt="" width="1586" height="1122" draggable="false"></div>
+          <div class="gs-face gs-back"><img src="/gutschein/karte-back.webp" alt="" width="1586" height="1122" draggable="false"></div>
+        </div>
+        <div class="gs-cover">
+          <div class="gs-face gs-front"><img src="/gutschein/karte-front.webp" alt="" width="1586" height="1122" draggable="false"><span class="gs-shine"></span></div>
+          <div class="gs-face gs-in-top" data-face="top"><img src="/gutschein/karte-inside-top.webp" alt="" width="1586" height="1122" draggable="false"></div>
+        </div>
+      </div>
+      <div class="gs-floor" aria-hidden="true"></div>
+    </div>
+    <div class="gs-ctrl">
+      <button type="button" class="gs-btn gs-pri" id="gs-open">Gutschein öffnen</button>
+      <button type="button" class="gs-btn" id="gs-turn">Umdrehen</button>
+    </div>
+    <p class="gs-hint">Zum Drehen ziehen oder wischen.</p>
+  </div>
+
+  <section class="gs-info" aria-labelledby="gs-h-info">
+    <h2 id="gs-h-info" class="gs-h2">Dein Gutschein</h2>
+    <dl class="gs-facts" id="gs-facts"></dl>
+    <div class="gs-valid">
+      <span class="gs-seal" aria-hidden="true">✓</span>
+      <p><b>Digital gültig.</b> Zeig diese Seite oder die Mail einfach beim Termin. Wir gleichen die Gutschein-Nummer ab und lösen ihn bei uns im Atelier ein. Kein Ablaufdatum, gilt bei allen unseren Artists.</p>
+    </div>
+  </section>
+
+  <section class="gs-next" aria-labelledby="gs-h-next">
+    <h2 id="gs-h-next" class="gs-h2">So geht es weiter</h2>
+    <ol class="gs-steps">
+      <li><i>1</i><div><b>Entdecken</b>Stöbere bei unseren Artists und finde den Stil, der dich berührt.</div></li>
+      <li><i>2</i><div><b>Erzählen</b>Schreib deinem Artist auf Instagram oder uns per WhatsApp, was dir vorschwebt.</div></li>
+      <li><i>3</i><div><b>Vorbeikommen</b>Zeig den Gutschein beim Termin, wir lösen ihn bei uns im Atelier ein.</div></li>
+    </ol>
+    <div class="gs-actions">
+      <a class="gs-btn gs-pri" href="/#artists">Zu den Künstlern</a>
+      <a class="gs-btn" id="gs-wa" href="https://wa.me/491778033553" target="_blank" rel="noopener">Termin per WhatsApp anfragen</a>
+      <button type="button" class="gs-btn" id="gs-print">Als PDF sichern</button>
+      <button type="button" class="gs-btn" id="gs-copy">Link kopieren</button>
+    </div>
+    <p class="gs-status" id="gs-status" aria-live="polite"></p>
+  </section>
+</main>
+
+<!-- Druckfassung: Vorderseite und Innenseite flach -->
+<div class="gs-print" aria-hidden="true">
+  <div class="gs-pface"><img src="/gutschein/karte-front.webp" alt=""></div>
+  <div class="gs-pface" data-face="bot"><img src="/gutschein/karte-inside-bot.webp" alt=""></div>
+  <div class="gs-pface gs-p2" data-face="top"><img src="/gutschein/karte-inside-top.webp" alt=""></div>
+</div>
+
+<footer class="site-footer wrap"><p>Ebenholz · Sommerfelder Str. 34 · 04299 Leipzig</p><div class="f-links"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></div></footer>
+<script src="/gutschein/gutschein.js?v=1"></script>
+</body>
+</html>
