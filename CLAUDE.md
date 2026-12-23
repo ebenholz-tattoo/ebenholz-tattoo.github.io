@@ -22,6 +22,7 @@ Lies diese Datei zuerst, bevor du an der Seite arbeitest. Sie gilt für jede Cla
 | `style.css` | Ganzes Design. Neue Regeln **unten anhängen**, mit kurzem deutschem Kommentar |
 | `impressionen.js` | Filmstreifen (Auto-Lauf, Start bei Sichtbarkeit, Wischen mit Finger/Maus), Slideshows, Kontextmenü auf Videos gesperrt |
 | `works.js` | Galerie-Lightbox („Zur Galerie“ auf den Karten) |
+| `wachsen.js` | Galerie wächst aus der Artist-Karte, Anfrage-Fenster aus dem Knopf (View Transitions; ältere Browser öffnen normal) |
 | `anfrage.js` | Fenster „Tattoo anfragen“ mit den 3 Wegen (Instagram des Artists bevorzugt, Shop-WhatsApp, Mail-Formular über Web3Forms) |
 | `guests.js`, `reel.js`, `feed.js`, `anfahrt.js`, `mobile.js` | Gastbesuche, Reel-Player, Instagram-Kacheln, Karte/Anfahrt, Handy-Menü |
 | `impressum.html`, `datenschutz.html`, `404.html` | Statische Seiten (Version dort per `sed` mitziehen, siehe unten) |
