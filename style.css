@@ -1,11 +1,10 @@
-@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Frank Ruhl Libre";src:url(fonts/frank-ruhl-libre-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Frank Ruhl Libre";src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 
-:root{--bg:#0e0c0b;--bg2:#15120f;--line:#2a2420;--gold:#bf8b48;--gold-hi:#d9a866;--text:#efe7dc;--muted:#c9bfb2;--soft:#a89c8e;--serif:"Playfair Display",Georgia,serif;--sans:Inter,system-ui,sans-serif}
+:root{--bg:#0e0c0b;--bg2:#15120f;--line:#2a2420;--gold:#bf8b48;--gold-hi:#d9a866;--text:#efe7dc;--muted:#c9bfb2;--soft:#a89c8e;--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Inter,system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -302,8 +301,8 @@ p{margin:0 0 1em}
 #gutschein .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px}
 @media (max-width:560px){#gutschein .actions{grid-template-columns:1fr}}
 /* Ladebildschirm (Logo-Animation siehe unten, .preloader-logo) */
-.preloader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
-.is-loading .preloader{opacity:1;visibility:visible;transition:none}
+.preloader{position:fixed;inset:0;z-index:100;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none}
+.is-loading .preloader{opacity:1;visibility:visible;pointer-events:auto;background:#000}
 .faq-btns{display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 24px}
 .guests-band{border-top:0}.guests-band .cards{grid-template-columns:repeat(auto-fit,minmax(280px,360px));justify-content:center}
 .guests-sub{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:center;margin:40px 0 22px}
@@ -618,7 +617,7 @@ video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 }
 @media (max-width:360px){.header-ctas .header-artists,.header-right .header-ctas .header-cta{padding:8px 11px;font-size:12px}}
 /* Ladeanimation: goldene Linie zeichnet das Fraktur-Logo wie beim Tätowieren, danach füllt es sich mit Gold */
-.preloader-logo{width:min(72vw,520px);height:auto;overflow:visible}
+.preloader-logo{position:absolute;top:50%;left:100%;width:min(72vw,520px);height:auto;overflow:visible;transform:translate(-50%,-50%)}
 .preloader-logo path{fill:url(#plGold);fill-rule:evenodd;fill-opacity:0;stroke:#e6bd82;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:plLinie 1.15s cubic-bezier(.5,.1,.4,1) forwards,plFuellung .5s ease-out forwards}
 .preloader-logo path:nth-of-type(1){animation-delay:0s,.8s}
 .preloader-logo path:nth-of-type(2){animation-delay:.1s,.92s}
@@ -629,3 +628,26 @@ video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 @keyframes plFuellung{to{fill-opacity:1;stroke-width:0}}
 @media (prefers-reduced-motion:reduce){.preloader-logo path{animation:none;fill-opacity:1;stroke:none}}
 @media (max-width:560px){.preloader-logo path{stroke-width:3}}
+/* Tor: zwei Flügel aus Ebenholz mit je einer Logohälfte, schwingen nach innen auf, die Kamera fliegt hindurch */
+.preloader{--tief:max(110vw,900px);perspective:var(--tief)}
+.preloader-tor{position:absolute;inset:0;transform-style:preserve-3d}
+.preloader-fluegel{position:absolute;top:0;bottom:0;left:0;width:50%;overflow:hidden;background:#000;transform-origin:0 50%;backface-visibility:visible}
+.preloader-fluegel+.preloader-fluegel{left:50%;transform-origin:100% 50%}
+.preloader-fluegel+.preloader-fluegel .preloader-logo{left:0}
+/* Holzmaserung und Goldkante, erst beim Öffnen sichtbar */
+.preloader-fluegel::before{content:"";position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(90deg,rgba(217,168,102,.13) 0 1px,transparent 1px 12.5vmin),linear-gradient(90deg,#0b0908,#1d1712)}
+.preloader-fluegel::after{content:"";position:absolute;top:0;bottom:0;right:0;width:2px;opacity:0;background:linear-gradient(#bf8b48,#f0cf98 50%,#bf8b48)}
+.preloader-fluegel+.preloader-fluegel::before{transform:scaleX(-1)}
+.preloader-fluegel+.preloader-fluegel::after{right:auto;left:0}
+.is-opening .preloader{opacity:1;visibility:visible;animation:torWeg .3s linear 1.15s forwards}
+.is-opening .preloader-tor{animation:torFlug 1.35s cubic-bezier(.6,0,.75,.6) .1s forwards}
+.is-opening .preloader-fluegel{animation:torLinks 1.15s cubic-bezier(.5,0,.25,1) forwards}
+.is-opening .preloader-fluegel+.preloader-fluegel{animation-name:torRechts}
+.is-opening .preloader-fluegel::before,.is-opening .preloader-fluegel::after{animation:torLicht .35s ease-out forwards}
+.is-opening .site-header,.is-opening main{animation:seiteNaeher 1.4s cubic-bezier(.3,0,.2,1) backwards}
+@keyframes torLinks{to{transform:rotateY(98deg)}}
+@keyframes torRechts{to{transform:rotateY(-98deg)}}
+@keyframes torFlug{to{transform:translateZ(calc(var(--tief)*.86))}}
+@keyframes torLicht{to{opacity:1}}
+@keyframes torWeg{to{opacity:0}}
+@keyframes seiteNaeher{from{transform:scale(.8);opacity:.25}60%{opacity:1}to{transform:none;opacity:1}}

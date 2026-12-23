@@ -445,13 +445,14 @@ page = f'''<!doctype html>
 <meta name="theme-color" content="#0e0c0b">
 <link rel="icon" type="image/png" href="media/favicon-48.png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-<link rel="preload" href="fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/frank-ruhl-libre-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={V}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
-<script>document.documentElement.classList.add('is-loading');setTimeout(function(){{document.documentElement.classList.remove('is-loading')}},3500);</script>
+<script>(function(){{var h=document.documentElement,auf;h.classList.add('is-loading');window.torAuf=function(){{if(auf)return;auf=1;if(matchMedia('(prefers-reduced-motion:reduce)').matches){{h.classList.remove('is-loading');return}}document.querySelectorAll('.site-header,main').forEach(function(x){{x.style.transformOrigin='50% '+(innerHeight/2-x.getBoundingClientRect().top)+'px'}});h.classList.add('is-opening');h.classList.remove('is-loading');setTimeout(function(){{h.classList.remove('is-opening');document.querySelectorAll('.site-header,main').forEach(function(x){{x.style.transformOrigin=''}})}},1500)}};setTimeout(window.torAuf,3500)}})();</script>
 </head>
 <body>
-<div class="preloader" aria-hidden="true">{PRELOADER_LOGO}</div>
+<div class="preloader" aria-hidden="true"><div class="preloader-tor"><div class="preloader-fluegel">{PRELOADER_LOGO}</div><div class="preloader-fluegel"></div></div></div>
+<script>(function(f){{f[1].appendChild(f[0].firstElementChild.cloneNode(true))}})(document.querySelectorAll('.preloader-fluegel'));</script>
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="site-header">
   <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="hauptmenue" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
@@ -637,7 +638,7 @@ page = f'''<!doctype html>
 <script src="anfahrt.js?v={V}" defer></script>
 <script src="impressionen.js?v={V}" defer></script>
 <script src="feed.js?v={V}" defer></script>
-<script>(function(){{var t0=Date.now();function done(){{setTimeout(function(){{document.documentElement.classList.remove('is-loading')}},Math.max(0,1800-(Date.now()-t0)))}}if(document.readyState==='complete')done();else addEventListener('load',done);}})();</script>
+<script>(function(){{var t0=Date.now();function done(){{setTimeout(window.torAuf,Math.max(0,1750-(Date.now()-t0)))}}if(document.readyState==='complete')done();else addEventListener('load',done);}})();</script>
 </body>
 </html>
 '''
