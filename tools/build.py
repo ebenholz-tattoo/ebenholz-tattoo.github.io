@@ -17,6 +17,7 @@ if LANG == "en":
     for _a in C["artists"]:
         _a.update(_en.get("artists", {}).get(_a["short"], {}))
 V = (ROOT / "tools" / "version.txt").read_text().strip() if (ROOT / "tools" / "version.txt").exists() else "1"
+PRELOADER_LOGO = (ROOT / "tools" / "logo-linie.svg").read_text(encoding="utf-8").strip()
 e = lambda s: html.escape(s or "", quote=True)
 
 
@@ -450,7 +451,7 @@ page = f'''<!doctype html>
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){{document.documentElement.classList.remove('is-loading')}},3500);</script>
 </head>
 <body>
-<div class="preloader" aria-hidden="true"><img class="preloader-e" src="{"../" if LANG == "en" else ""}media/logo-e-gold.webp" alt="" width="120" height="190"><span class="preloader-text">{"Page is loading …" if LANG == "en" else "Seite lädt …"}</span></div>
+<div class="preloader" aria-hidden="true">{PRELOADER_LOGO}</div>
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="site-header">
   <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="hauptmenue" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
@@ -636,7 +637,7 @@ page = f'''<!doctype html>
 <script src="anfahrt.js?v={V}" defer></script>
 <script src="impressionen.js?v={V}" defer></script>
 <script src="feed.js?v={V}" defer></script>
-<script>(function(){{var t0=Date.now();function done(){{setTimeout(function(){{document.documentElement.classList.remove('is-loading')}},Math.max(0,1100-(Date.now()-t0)))}}if(document.readyState==='complete')done();else addEventListener('load',done);}})();</script>
+<script>(function(){{var t0=Date.now();function done(){{setTimeout(function(){{document.documentElement.classList.remove('is-loading')}},Math.max(0,1800-(Date.now()-t0)))}}if(document.readyState==='complete')done();else addEventListener('load',done);}})();</script>
 </body>
 </html>
 '''
