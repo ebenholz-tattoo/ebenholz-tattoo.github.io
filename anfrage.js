@@ -20,6 +20,27 @@
   var mailDirekt = document.getElementById('weg-mail-direkt');
   var mailDirektText = document.getElementById('weg-mail-direkt-text');
 
+  // Absende-Knopf: füllt sich beim Senden gold, am Ende erscheint ein Haken
+  var sendText = send.textContent;
+  function sendReset() { send.disabled = false; send.classList.remove('laeuft', 'fertig'); send.textContent = sendText; }
+  function sendStart() {
+    var label = EN ? 'Sending …' : 'Wird gesendet …';
+    send.disabled = true;
+    send.innerHTML = '<span>' + label + '</span><span class="send-voll" aria-hidden="true"><span>' + label + '</span>' +
+      '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.4" pathLength="1"/></svg></span>';
+    send.classList.add('laeuft');
+  }
+  function sendFertig(danach) {
+    // Aktuellen Füllstand festhalten, damit die Füllung von dort weiterläuft statt zu springen
+    var voll = send.querySelector('.send-voll');
+    voll.style.clipPath = getComputedStyle(voll).clipPath;
+    voll.style.animation = 'none';
+    void voll.offsetWidth;
+    send.classList.add('fertig');
+    voll.style.clipPath = '';
+    setTimeout(danach, matchMedia('(prefers-reduced-motion:reduce)').matches ? 300 : 1250);
+  }
+
   function open(artist) {
     var a = artist && D.artists[artist];
     title.textContent = a ? (EN ? 'Your request to ' : 'Anfrage an ') + artist : (EN ? 'Your request to Ebenholz' : 'Anfrage ans Ebenholz');
@@ -91,7 +112,7 @@
       location.href = 'mailto:' + D.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text(f));
       return;
     }
-    send.disabled = true; send.textContent = EN ? 'Sending …' : 'Wird gesendet …';
+    sendStart();
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -101,10 +122,11 @@
       })
     }).then(function (r) { return r.json(); }).then(function (r) {
       if (!r.success) throw new Error(r.message || 'Fehler');
-      form.hidden = true; form.reset(); ok.hidden = false;
+      sendFertig(function () { form.hidden = true; form.reset(); ok.hidden = false; sendReset(); });
     }).catch(function () {
       err.textContent = (EN ? 'Sorry, that didn\'t work. Please message us on WhatsApp or write to ' : 'Das hat leider nicht geklappt. Schreib uns bitte per WhatsApp oder an ') + D.email + '.';
       err.hidden = false;
-    }).then(function () { send.disabled = false; send.textContent = EN ? 'Send request' : 'Anfrage absenden'; });
+      sendReset();
+    });
   });
 })();
