@@ -54,9 +54,12 @@
     if (!d || !d.showModal) return;
     var grid = d.querySelector('.works-grid');
     var lb = lightbox(d);
-    b.addEventListener('click', function () { d.showModal(); layout(grid); });
-    d.querySelector('.works-close').addEventListener('click', function () { d.close(); });
-    d.addEventListener('click', function (ev) { if (ev.target === d) d.close(); });
+    var karte = b.closest('.card') || b;
+    b.addEventListener('click', function () { fensterAuf(karte, d, function () { d.showModal(); layout(grid); }); });
+    function zu() { fensterZu(karte, d); }
+    d.querySelector('.works-close').addEventListener('click', zu);
+    d.addEventListener('click', function (ev) { if (ev.target === d) zu(); });
+    d.addEventListener('cancel', function (ev) { if (ev.target === d && !ev.defaultPrevented) { ev.preventDefault(); zu(); } });
     d.addEventListener('close', function () { if (lb) lb.classList.remove('on'); });
     grid.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', function () { if (d.open) layout(grid); }); });
     addEventListener('resize', function () { if (d.open) layout(grid); });

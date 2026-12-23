@@ -631,6 +631,7 @@ page = f'''<!doctype html>
   </div>
 </footer>
 {ANFRAGE_DIALOG}
+<script src="wachsen.js?v={V}" defer></script>
 <script src="works.js?v={V}" defer></script>
 <script src="guests.js?v={V}" defer></script>
 <script src="mobile.js?v={V}" defer></script>

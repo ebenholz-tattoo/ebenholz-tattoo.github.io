@@ -665,3 +665,20 @@ video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .fertig .send-voll path{stroke-dashoffset:0;transition:stroke-dashoffset .4s .35s ease-out}
 @keyframes sendFuellen{to{clip-path:inset(0 12% 0 0)}}
 @media (prefers-reduced-motion:reduce){.send-voll{animation:none}.fertig .send-voll,.fertig .send-voll span,.fertig .send-voll path{transition:none}}
+
+/* Galerie und Anfrage-Fenster wachsen aus Karte bzw. Knopf (gesteuert von wachsen.js) */
+::view-transition-group(fenster){animation-duration:.52s;animation-timing-function:cubic-bezier(.22,.9,.28,1);overflow:clip;background:var(--bg);border-radius:4px;box-shadow:0 0 0 1px var(--gold),0 24px 70px rgba(0,0,0,.6)}
+::view-transition-image-pair(fenster){isolation:auto}
+::view-transition-old(fenster),::view-transition-new(fenster){width:100%;height:100%;object-fit:cover;object-position:top;mix-blend-mode:normal}
+/* Das Neue blendet über dem Alten ein, das Alte bleibt so lange stehen: kein dunkles Loch dazwischen */
+::view-transition-old(fenster){animation:none}
+::view-transition-new(fenster){animation:fensterDa .32s .04s ease-out both}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+html[data-fenster="zu"]::view-transition-group(fenster){animation-duration:.4s}
+/* Aus dem Knopf: goldene Fläche wächst, die Knopfschrift bleibt in Originalgröße und verschwindet sofort */
+html.aus-knopf::view-transition-group(fenster){background:#d9ae69;border-radius:12px}
+html.aus-knopf[data-fenster="auf"]::view-transition-old(fenster){object-fit:none;object-position:center;animation:fensterWeg .1s ease-out both}
+html.aus-knopf[data-fenster="zu"]::view-transition-old(fenster){animation:fensterWeg .26s ease-out both}
+html.aus-knopf[data-fenster="zu"]::view-transition-new(fenster){object-fit:none;object-position:center;animation:fensterDa .14s .26s ease-out both}
+@keyframes fensterWeg{to{opacity:0}}
+@keyframes fensterDa{from{opacity:0}}

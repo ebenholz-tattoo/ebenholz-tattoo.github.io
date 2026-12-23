@@ -41,7 +41,8 @@
     setTimeout(danach, matchMedia('(prefers-reduced-motion:reduce)').matches ? 300 : 1250);
   }
 
-  function open(artist) {
+  var quelle = null;
+  function open(artist, knopf) {
     var a = artist && D.artists[artist];
     title.textContent = a ? (EN ? 'Your request to ' : 'Anfrage an ') + artist : (EN ? 'Your request to Ebenholz' : 'Anfrage ans Ebenholz');
     wa.href = a ? a.wa : D.general.wa;
@@ -66,15 +67,20 @@
     form.hidden = true; ok.hidden = true; err.hidden = true;
     mailBtn.classList.remove('active');
     form.elements.artist.value = a ? artist : '';
-    document.querySelectorAll('dialog[open]').forEach(function (d) { if (d !== dlg) d.close(); });
-    dlg.showModal();
+    quelle = knopf;
+    fensterAuf(knopf, dlg, function () {
+      document.querySelectorAll('dialog[open]').forEach(function (d) { if (d !== dlg) d.close(); });
+      dlg.showModal();
+    });
   }
 
   document.querySelectorAll('.js-anfrage').forEach(function (b) {
-    b.addEventListener('click', function (ev) { ev.preventDefault(); open(b.dataset.artist || ''); });
+    b.addEventListener('click', function (ev) { ev.preventDefault(); open(b.dataset.artist || '', b); });
   });
-  dlg.querySelector('.works-close').addEventListener('click', function () { dlg.close(); });
-  dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+  function zu() { fensterZu(quelle, dlg); }
+  dlg.querySelector('.works-close').addEventListener('click', zu);
+  dlg.addEventListener('click', function (ev) { if (ev.target === dlg) zu(); });
+  dlg.addEventListener('cancel', function (ev) { if (ev.target === dlg) { ev.preventDefault(); zu(); } });
   mailBtn.addEventListener('click', function () {
     form.hidden = !form.hidden;
     mailBtn.classList.toggle('active', !form.hidden);
