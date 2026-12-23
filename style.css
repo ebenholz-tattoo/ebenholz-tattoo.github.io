@@ -628,26 +628,21 @@ video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 @keyframes plFuellung{to{fill-opacity:1;stroke-width:0}}
 @media (prefers-reduced-motion:reduce){.preloader-logo path{animation:none;fill-opacity:1;stroke:none}}
 @media (max-width:560px){.preloader-logo path{stroke-width:3}}
-/* Tor: zwei Flügel aus Ebenholz mit je einer Logohälfte, schwingen nach innen auf, die Kamera fliegt hindurch */
-.preloader{--tief:max(110vw,900px);perspective:var(--tief)}
+/* Öffnen: das goldene Logo teilt sich in der Mitte, beide Hälften schwingen nach innen, die Kamera fliegt hindurch */
+.preloader{--tief:max(80vw,800px);--halb:min(36vw,260px);perspective:var(--tief)}
+.preloader::before{content:"";position:absolute;inset:0;background:#000}
 .preloader-tor{position:absolute;inset:0;transform-style:preserve-3d}
-.preloader-fluegel{position:absolute;top:0;bottom:0;left:0;width:50%;overflow:hidden;background:#000;transform-origin:0 50%;backface-visibility:visible}
-.preloader-fluegel+.preloader-fluegel{left:50%;transform-origin:100% 50%}
+.preloader-fluegel{position:absolute;top:0;bottom:0;left:calc(50% - var(--halb));width:var(--halb);clip-path:inset(0 0 0 -20px);transform-origin:0 50%}
+.preloader-fluegel+.preloader-fluegel{left:50%;clip-path:inset(0 -20px 0 0);transform-origin:100% 50%}
 .preloader-fluegel+.preloader-fluegel .preloader-logo{left:0}
-/* Holzmaserung und Goldkante, erst beim Öffnen sichtbar */
-.preloader-fluegel::before{content:"";position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(90deg,rgba(217,168,102,.13) 0 1px,transparent 1px 12.5vmin),linear-gradient(90deg,#0b0908,#1d1712)}
-.preloader-fluegel::after{content:"";position:absolute;top:0;bottom:0;right:0;width:2px;opacity:0;background:linear-gradient(#bf8b48,#f0cf98 50%,#bf8b48)}
-.preloader-fluegel+.preloader-fluegel::before{transform:scaleX(-1)}
-.preloader-fluegel+.preloader-fluegel::after{right:auto;left:0}
-.is-opening .preloader{opacity:1;visibility:visible;animation:torWeg .3s linear 1.15s forwards}
-.is-opening .preloader-tor{animation:torFlug 1.35s cubic-bezier(.6,0,.75,.6) .1s forwards}
-.is-opening .preloader-fluegel{animation:torLinks 1.15s cubic-bezier(.5,0,.25,1) forwards}
+.is-opening .preloader{opacity:1;visibility:visible}
+.is-opening .preloader::before{animation:torWeg .65s ease-in-out .2s forwards}
+.is-opening .preloader-tor{animation:torFlug .95s cubic-bezier(.55,0,.8,.5) .1s forwards,torWeg .3s linear .75s forwards}
+.is-opening .preloader-fluegel{animation:torLinks .9s cubic-bezier(.45,0,.4,1) forwards}
 .is-opening .preloader-fluegel+.preloader-fluegel{animation-name:torRechts}
-.is-opening .preloader-fluegel::before,.is-opening .preloader-fluegel::after{animation:torLicht .35s ease-out forwards}
-.is-opening .site-header,.is-opening main{animation:seiteNaeher 1.4s cubic-bezier(.3,0,.2,1) backwards}
-@keyframes torLinks{to{transform:rotateY(98deg)}}
-@keyframes torRechts{to{transform:rotateY(-98deg)}}
+.is-opening .site-header,.is-opening main{animation:seiteNaeher 1.1s cubic-bezier(.3,0,.2,1) backwards}
+@keyframes torLinks{to{transform:rotateY(82deg)}}
+@keyframes torRechts{to{transform:rotateY(-82deg)}}
 @keyframes torFlug{to{transform:translateZ(calc(var(--tief)*.86))}}
-@keyframes torLicht{to{opacity:1}}
 @keyframes torWeg{to{opacity:0}}
-@keyframes seiteNaeher{from{transform:scale(.8);opacity:.25}60%{opacity:1}to{transform:none;opacity:1}}
+@keyframes seiteNaeher{from{transform:scale(.9)}to{transform:none}}
