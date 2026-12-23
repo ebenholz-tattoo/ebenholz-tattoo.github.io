@@ -444,7 +444,7 @@ page = f'''<!doctype html>
 <meta name="theme-color" content="#0e0c0b">
 <link rel="icon" type="image/png" href="media/favicon-48.png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-<link rel="preload" href="fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/frank-ruhl-libre-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={V}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){{document.documentElement.classList.remove('is-loading')}},3500);</script>

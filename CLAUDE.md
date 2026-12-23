@@ -9,7 +9,7 @@ Lies diese Datei zuerst, bevor du an der Seite arbeitest. Sie gilt für jede Cla
 - Ansprechpartner für Änderungen: Jonas (Manager des Ateliers). Haupttätowiererin ist **Eliza Báthory**.
 - Live seit 11.12.2026 unter **https://ebenholz.shop** (GitHub Pages, Repo `ebenholz-tattoo/ebenholz-tattoo.github.io`, Branch `main`).
 - Ziel der Seite: **mehr Buchungen für die Artists.** Die zwei wichtigsten Wege stehen immer oben in der Kopfzeile: „Zu den Künstlern“ und „Tattoo anfragen“.
-- Design „Atelier“: Schwarz und Gold, Fraktur-Logo, Playfair Display + Inter (lokal in `fonts/`). Kein Baukasten, keine Cookies, kein Tracking.
+- Design „Atelier“: Schwarz und Gold, Fraktur-Logo, Frank Ruhl Libre (seit 23.12.2026) + Inter (lokal in `fonts/`; Playfair kursiv nur noch auf der virtuellen Gutschein-Karte). Kein Baukasten, keine Cookies, kein Tracking.
 
 ## Aufbau
 | Datei | Zweck |
