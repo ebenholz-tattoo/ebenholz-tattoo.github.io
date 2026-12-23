@@ -636,13 +636,14 @@ video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .preloader-fluegel+.preloader-fluegel{left:50%;clip-path:inset(0 -20px 0 0);transform-origin:100% 50%}
 .preloader-fluegel+.preloader-fluegel .preloader-logo{left:0}
 .is-opening .preloader{opacity:1;visibility:visible}
-.is-opening .preloader::before{animation:torWeg .65s ease-in-out .2s forwards}
-.is-opening .preloader-tor{animation:torFlug .95s cubic-bezier(.55,0,.8,.5) .1s forwards,torWeg .3s linear .75s forwards}
-.is-opening .preloader-fluegel{animation:torLinks .9s cubic-bezier(.45,0,.4,1) forwards}
-.is-opening .preloader-fluegel+.preloader-fluegel{animation-name:torRechts}
-.is-opening .site-header,.is-opening main{animation:seiteNaeher 1.1s cubic-bezier(.3,0,.2,1) backwards}
-@keyframes torLinks{to{transform:rotateY(82deg)}}
-@keyframes torRechts{to{transform:rotateY(-82deg)}}
-@keyframes torFlug{to{transform:translateZ(calc(var(--tief)*.86))}}
+.is-opening .preloader::before{will-change:opacity;animation:torWeg 1s cubic-bezier(.45,0,.55,1) .15s forwards}
+.is-opening .preloader-tor{animation:torFlug 1.5s cubic-bezier(.5,0,.6,.85) forwards}
+/* Ausblenden je Hälfte, nicht am Rahmen: Deckkraft am 3D-Rahmen würde die Perspektive plattdrücken */
+.is-opening .preloader-fluegel{will-change:transform,opacity;animation:torLinks 1.5s cubic-bezier(.5,0,.35,1) forwards,torWeg .8s cubic-bezier(.4,0,.6,1) .6s forwards}
+.is-opening .preloader-fluegel+.preloader-fluegel{animation-name:torRechts,torWeg}
+.is-opening .naeher{will-change:transform;animation:seiteNaeher 1.5s cubic-bezier(.35,0,.15,1) backwards}
+@keyframes torLinks{to{transform:rotateY(76deg)}}
+@keyframes torRechts{to{transform:rotateY(-76deg)}}
+@keyframes torFlug{to{transform:translateZ(calc(var(--tief)*.62))}}
 @keyframes torWeg{to{opacity:0}}
-@keyframes seiteNaeher{from{transform:scale(.9)}to{transform:none}}
+@keyframes seiteNaeher{from{transform:scale(.94)}to{transform:none}}
